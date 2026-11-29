@@ -4,603 +4,200 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matjar Kirdu | متجر كردو</title>
-
+<title>Matjar Kirdu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: #07050d;
-  color: #fff;
-  font-family: 'Cairo', sans-serif;
-  padding-bottom: 90px;
-}
-
-:root {
-  --purple: #8900ff;
-  --purple2: #c000ff;
-  --border: #6b13bb;
-  --card: #100b20;
-}
-
-header {
-  background: linear-gradient(110deg,#130624,#08050f);
-  border-bottom: 1px solid #57109b;
-  padding: 14px;
-}
-
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.logo-icon {
-  font-size: 40px;
-  filter: drop-shadow(0 0 10px #a000ff);
-}
-
-.logo-text {
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.logo-text span {
-  color: #bd38ff;
-}
-
-.logo-text small {
-  display: block;
-  font-size: 13px;
-  color: #d7b4ff;
-}
-
-.header-buttons {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.bell, .menu {
-  font-size: 22px;
-  background: none;
-  border: none;
-  color: white;
-}
-
-.wallet {
-  background: linear-gradient(90deg,#5700b9,#9700ff);
-  border: 1px solid #b65bff;
-  border-radius: 30px;
-  padding: 9px 13px;
-  font-weight: bold;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.nav-links {
-  display: flex;
-  justify-content: space-around;
-  overflow-x: auto;
-  padding-top: 15px;
-  gap: 8px;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #ddd;
-  font-size: 12px;
-  white-space: nowrap;
-  padding: 8px;
-}
-
-.nav-links a.active {
-  background: #7600e8;
-  border-radius: 14px;
-  color: white;
-}
-
-.container {
-  padding: 12px;
-  max-width: 1000px;
-  margin: auto;
-}
-
-/* Banner */
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 23px;
-  border: 1px solid #a000ff;
-  min-height: 245px;
-  padding: 22px 18px;
-  background:
-    radial-gradient(circle at 75% 50%,#6500c7 0%,transparent 42%),
-    linear-gradient(135deg,#100520,#05030b 60%,#250044);
-  box-shadow: 0 0 22px #6400a533;
-}
-
-.hero:after {
-  content: "🎮";
-  position: absolute;
-  left: 10px;
-  bottom: 8px;
-  font-size: 100px;
-  opacity: .8;
-  transform: rotate(-15deg);
-  filter: drop-shadow(0 0 20px #9a00ff);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 70%;
-}
-
-.hero h3 {
-  color: #d8a4ff;
-  font-size: 23px;
-}
-
-.hero h1 {
-  font-size: 36px;
-  line-height: 1.3;
-  font-weight: 800;
-}
-
-.hero h1 span {
-  color: #b900ff;
-}
-
-.hero p {
-  background: #5700b5;
-  border-radius: 30px;
-  display: inline-block;
-  padding: 4px 12px;
-  font-size: 13px;
-  margin-top: 8px;
-}
-
-.hero button {
-  display: block;
-  margin-top: 16px;
-  border: none;
-  border-radius: 30px;
-  background: #ffbf00;
-  color: #160b00;
-  padding: 10px 24px;
-  font-family: inherit;
-  font-size: 17px;
-  font-weight: 800;
-}
-
-.dots {
-  text-align: center;
-  margin-top: 10px;
-}
-
-.dots span {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  background: #555;
-  border-radius: 50%;
-  margin: 0 3px;
-}
-
-.dots span:first-child {
-  background: #b000ff;
-  box-shadow: 0 0 8px #c000ff;
-}
-
-/* Search */
-
-.search {
-  display: flex;
-  align-items: center;
-  margin: 17px 0;
-  background: #151122;
-  border: 1px solid #633b94;
-  border-radius: 35px;
-  overflow: hidden;
-}
-
-.search input {
-  flex: 1;
-  width: 50%;
-  background: transparent;
-  border: none;
-  color: white;
-  padding: 15px;
-  font-family: inherit;
-  outline: none;
-  font-size: 14px;
-}
-
-.search button {
-  background: #7800e6;
-  color: white;
-  border: none;
-  font-size: 21px;
-  padding: 10px 17px;
-}
-
-/* Categories */
-
-.section-title {
-  margin: 20px 4px 12px;
-  font-size: 19px;
-  font-weight: 800;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.category {
-  position: relative;
-  overflow: hidden;
-  min-height: 145px;
-  border: 1px solid #8a00ff;
-  border-radius: 19px;
-  padding: 15px 12px;
-  background:
-    radial-gradient(circle at 15% 50%,#43008b,transparent 65%),
-    linear-gradient(130deg,#171026,#080611);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 5px;
-  transition: .2s;
-}
-
-.category:active {
-  transform: scale(.97);
-}
-
-.category .emoji {
-  font-size: 45px;
-  filter: drop-shadow(0 0 10px #8000ff);
-}
-
-.category h3 {
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.category p {
-  color: #c7a6e9;
-  font-size: 11px;
-  margin-top: 4px;
-}
-
-.category button {
-  margin-top: 10px;
-  border: 0;
-  background: #7500db;
-  color: white;
-  border-radius: 20px;
-  padding: 6px 11px;
-  font-family: inherit;
-  font-size: 11px;
-}
-
-/* Features */
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  margin-top: 20px;
-  border: 1px solid #8c00ff;
-  border-radius: 18px;
-  background: #10091b;
-  padding: 12px 4px;
-}
-
-.feature {
-  text-align: center;
-  padding: 4px;
-  border-left: 1px solid #5b3184;
-}
-
-.feature:last-child {
-  border-left: none;
-}
-
-.feature div {
-  font-size: 22px;
-  color: #b500ff;
-}
-
-.feature p {
-  font-size: 10px;
-  line-height: 1.7;
-}
-
-/* Signup */
-
-.signup {
-  margin-top: 18px;
-  padding: 18px;
-  border: 1px solid #8300e9;
-  border-radius: 20px;
-  background: radial-gradient(circle at left,#5800a6,#10051d 75%);
-  text-align: center;
-}
-
-.signup h3 {
-  font-size: 18px;
-}
-
-.signup p {
-  color: #d3b4f3;
-  font-size: 12px;
-  margin: 5px 0 12px;
-}
-
-.signup button {
-  border: 0;
-  border-radius: 30px;
-  background: linear-gradient(90deg,#7800e6,#b100ff);
-  color: white;
-  font-family: inherit;
-  font-weight: bold;
-  padding: 10px 20px;
-}
-
-/* Bottom navigation */
-
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: space-around;
-  background: #0c0815;
-  border: 1px solid #6425a1;
-  border-radius: 22px 22px 0 0;
-  padding: 10px 2px 7px;
-  box-shadow: 0 -5px 25px #5000a522;
-}
-
-.bottom-nav a {
-  color: #c9b9de;
-  text-decoration: none;
-  text-align: center;
-  font-size: 11px;
-}
-
-.bottom-nav a.active {
-  color: #b800ff;
-}
-
-.bottom-nav div {
-  font-size: 22px;
-  margin-bottom: 2px;
-}
-
-/* Desktop */
-
-@media (min-width: 700px) {
-  .hero {
-    min-height: 350px;
-    padding: 40px;
-  }
-
-  .hero h1 {
-    font-size: 55px;
-  }
-
-  .hero:after {
-    font-size: 180px;
-  }
-
-  .categories {
-    grid-template-columns: repeat(3,1fr);
-  }
-
-  .category {
-    min-height: 190px;
-  }
-
-  .logo-text {
-    font-size: 28px;
-  }
-
-  .bottom-nav {
-    max-width: 850px;
-    margin: auto;
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:white;font-family:Cairo,sans-serif;padding-bottom:100px}
+:root{--purple:#8500ff;--light:#b52cff;--border:#5d19a9}
+
+/* رأس الموقع */
+header{height:150px;background:linear-gradient(110deg,#160528,#090313);display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #35105b}
+.header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-bag{width:64px;height:68px;border-radius:20px;background:linear-gradient(145deg,#c000ff,#4d00a8);display:flex;align-items:center;justify-content:center;font-size:45px;box-shadow:0 0 20px #8300ff66}
+.logo-name{font-family:Arial,sans-serif;font-weight:900;font-size:27px;white-space:nowrap}
+.logo-name span{color:#a400ff}
+.logo-sub{font-size:12px;text-align:center;color:#ddd}
+.header-actions{display:flex;align-items:center;gap:12px}
+.notification{font-size:27px;position:relative}
+.notification b{position:absolute;top:-7px;right:-5px;background:#ff1744;border-radius:50%;font:12px Arial;padding:4px 6px}
+.wallet{border-radius:28px;padding:10px 13px;background:linear-gradient(90deg,#4c00a6,#8500ff);border:1px solid #a000ff;font-size:14px;font-weight:bold;white-space:nowrap}
+.menu{font-size:28px}
+
+/* بانر */
+main{padding:18px 22px;max-width:1000px;margin:auto}
+.banner{height:375px;border:1px solid #7400e8;border-radius:24px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#4500aa 0%,#19003b 40%,#05020e 80%);box-shadow:0 0 15px #7500ff33}
+.banner:before{content:"✨　✦　✧　✦　✨";position:absolute;top:15px;right:5px;color:#ae00ff;font-size:22px;letter-spacing:5px;opacity:.7}
+.banner:after{content:"🎁";position:absolute;right:5px;bottom:2px;font-size:88px;filter:drop-shadow(0 0 15px #9900ff)}
+.banner-content{position:absolute;top:45px;left:5%;width:57%;z-index:2}
+.banner h3{font-size:32px;font-weight:800}
+.banner h1{font-family:Arial,sans-serif;font-size:44px;font-weight:900;white-space:nowrap}
+.banner h1 span{color:#a500ff}
+.banner p{display:inline-block;background:linear-gradient(90deg,#38008d,#7200e7);border-radius:22px;padding:8px 13px;font-size:17px;font-weight:bold;margin-top:12px}
+.start{margin-top:20px;background:#ffbd00;color:#111;border:0;border-radius:22px;padding:12px 26px;font-family:inherit;font-weight:900;font-size:20px}
+.controller{position:absolute;right:2%;bottom:22px;font-size:155px;filter:drop-shadow(0 0 16px #9900ff);transform:rotate(-8deg)}
+.platforms{position:absolute;right:8%;top:24px;display:flex;gap:10px;z-index:2}
+.platforms span{width:66px;height:70px;border-radius:17px;background:#111b47;border:2px solid #6300db;display:grid;place-items:center;font-size:34px;transform:rotate(5deg)}
+.dots{text-align:center;padding:12px}
+.dots i{display:inline-block;width:19px;height:19px;border-radius:50%;background:#555;margin:0 5px}
+.dots i:first-child{background:#9200ff;border:3px solid white}
+
+/* البحث */
+.search{height:75px;border-radius:50px;border:2px solid #29253c;background:#171521;display:flex;align-items:center;padding:0 20px;margin:12px 0 38px}
+.search input{flex:1;background:none;border:0;outline:0;color:white;font-family:inherit;font-size:20px}
+.search input::placeholder{color:#888}
+.search span{font-size:38px}
+
+/* بطاقات الخدمات */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{height:195px;border:1px solid #6914b7;border-radius:23px;overflow:hidden;position:relative;display:flex;align-items:center;padding:12px;background:radial-gradient(circle at 20% 60%,#5100ba,transparent 58%),linear-gradient(130deg,#080821,#0c0618);box-shadow:inset 0 0 20px #5100ff20}
+.card:before{content:"✦ ✧ ✦";position:absolute;left:5px;top:5px;color:#9500ff;opacity:.6}
+.card-art{width:47%;height:100%;display:grid;place-items:center;font-size:80px;filter:drop-shadow(0 0 12px #8500ff)}
+.card-text{flex:1;text-align:right;z-index:2}
+.card h2{font-size:21px;font-weight:800;line-height:1.45}
+.card p{font-size:14px;color:#c5b7df;margin-top:3px}
+.arrow{position:absolute;left:12px;bottom:12px;background:linear-gradient(135deg,#a500ff,#5a00c5);width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:bold;box-shadow:0 0 15px #8000ff55}
+.card:nth-child(2){background:radial-gradient(circle at 20% 60%,#0043a8,transparent 58%),linear-gradient(130deg,#080821,#0c0618)}
+.card:nth-child(3){background:radial-gradient(circle at 20% 60%,#0047b8,transparent 58%),linear-gradient(130deg,#080821,#0c0618)}
+.card:nth-child(4){background:radial-gradient(circle at 20% 60%,#5a00bb,transparent 58%),linear-gradient(130deg,#080821,#0c0618)}
+.card:nth-child(5){background:radial-gradient(circle at 20% 60%,#4500b0,transparent 58%),linear-gradient(130deg,#080821,#0c0618)}
+.card:nth-child(6){background:radial-gradient(circle at 20% 60%,#694400,transparent 58%),linear-gradient(130deg,#080821,#171006);border-color:#5c5036}
+
+/* شريط الأسفل */
+.bottom{position:fixed;bottom:0;left:0;right:0;height:95px;background:#0a0812;border-top:1px solid #292235;display:flex;align-items:center;justify-content:space-around;z-index:10}
+.bottom a{color:#c4c0d0;text-decoration:none;text-align:center;font-size:13px;flex:1}
+.bottom .icon{font-size:30px;display:block}
+.bottom .active{color:#a800ff}
+.bottom .active .icon{filter:drop-shadow(0 0 10px #9500ff)}
+.bottom .wallet-item{margin-top:-28px}
+.bottom .wallet-item .icon{height:65px;width:65px;border-radius:50%;margin:auto;background:linear-gradient(145deg,#a900ff,#5200c4);border:2px solid #c780ff;display:grid;place-items:center;font-size:32px;box-shadow:0 0 22px #8300ff}
+
+@media(max-width:500px){
+header{height:150px;padding:10px}
+.logo-bag{width:56px;height:58px;font-size:39px}
+.logo-name{font-size:23px}
+.logo-sub{font-size:10px}
+.header-actions{gap:7px}
+.wallet{padding:8px 10px;font-size:12px}
+main{padding:17px 15px}
+.banner{height:375px}
+.banner-content{top:43px;left:5%;width:58%}
+.banner h3{font-size:27px}
+.banner h1{font-size:38px}
+.banner p{font-size:15px}
+.controller{font-size:125px;right:0;bottom:25px}
+.banner:after{font-size:68px}
+.platforms span{width:54px;height:57px;font-size:28px}
+.search{height:67px;margin-bottom:32px}
+.search input{font-size:17px}
+.cards{gap:15px}
+.card{height:155px;padding:8px}
+.card-art{font-size:58px;width:43%}
+.card h2{font-size:17px}
+.card p{font-size:11px}
+.arrow{width:40px;height:40px;font-size:24px;left:8px;bottom:8px}
+.bottom{height:85px}
+.bottom a{font-size:11px}
+.bottom .icon{font-size:26px}
+.bottom .wallet-item .icon{width:58px;height:58px;font-size:28px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="top">
-    <div class="logo">
-      <div class="logo-icon">🎮</div>
-      <div class="logo-text">
-        MATJAR <span>KIRDU</span>
-        <small>متجر كردو</small>
-      </div>
-    </div>
-
-    <div class="header-buttons">
-      <button class="bell" onclick="alert('الإشعارات قريباً 🔔')">🔔</button>
-      <div class="wallet">💰 $ 0.00 ＋</div>
-      <button class="menu" onclick="alert('القائمة')">☰</button>
-    </div>
-  </div>
-
-  <div class="nav-links">
-    <a class="active" href="#">الرئيسية 🏠</a>
-    <a href="#games">الألعاب 🎮</a>
-    <a href="#services">الخدمات 🎁</a>
-    <a href="#wallet">المحفظة 💰</a>
-    <a href="#support">الدعم 🎧</a>
-  </div>
+<div class="header">
+<div class="logo">
+<div class="logo-bag">🎮</div>
+<div>
+<div class="logo-name">Kurdo <span>Store</span></div>
+<div class="logo-sub">كل ما تحتاجه في مكان واحد</div>
+</div>
+</div>
+<div class="header-actions">
+<div class="notification">🔔<b>3</b></div>
+<div class="wallet">▣ &nbsp;$ 12.50</div>
+<div class="menu">☰</div>
+</div>
+</div>
 </header>
 
-<main class="container">
+<main>
+<section class="banner">
+<div class="platforms"><span>▶️</span><span>🎮</span><span>🟢</span></div>
+<div class="banner-content">
+<h3>مرحباً في</h3>
+<h1>Kurdo <span>Store</span></h1>
+<p>تسوّق بسهولة .. اربح أكثر</p>
+<button class="start" onclick="document.querySelector('.cards').scrollIntoView({behavior:'smooth'})">ابدأ الآن　❯</button>
+</div>
+<div class="controller">🎮</div>
+</section>
+<div class="dots"><i></i><i></i><i></i></div>
 
-  <section class="hero">
-    <div class="hero-content">
-      <h3>مرحباً بك في</h3>
-      <h1>متجر <span>كردو</span></h1>
-      <p>كل ما تحتاجه في مكان واحد</p>
-      <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
-        ابدأ الآن ❯
-      </button>
-    </div>
-  </section>
+<div class="search">
+<input id="search" placeholder="ابحث عن خدمة..." oninput="searchCards()">
+<span>⌕</span>
+</div>
 
-  <div class="dots">
-    <span></span><span></span><span></span>
-  </div>
+<section class="cards">
+<div class="card" onclick="openCard('شحن الألعاب')">
+<div class="card-art">🎮</div>
+<div class="card-text"><h2>شحن الألعاب</h2><p>Free Fire - PUBG وغيرها</p></div>
+<div class="arrow">❯</div>
+</div>
 
-  <div class="search">
-    <button>🔍</button>
-    <input id="searchInput" type="search" placeholder="ابحث عن خدمة...">
-    <button onclick="searchServices()">☷</button>
-  </div>
+<div class="card" onclick="openCard('شحن الرصيد')">
+<div class="card-art">📱</div>
+<div class="card-text"><h2>شحن الرصيد</h2><p>جميع الشبكات</p></div>
+<div class="arrow">❯</div>
+</div>
 
-  <h2 class="section-title" id="services">أقسام المتجر</h2>
+<div class="card" onclick="openCard('خدمات سورية')">
+<div class="card-art">🇸🇾</div>
+<div class="card-text"><h2>خدمات سورية</h2><p>كل الخدمات</p></div>
+<div class="arrow">❯</div>
+</div>
 
-  <section class="categories" id="categoryList">
+<div class="card" onclick="openCard('بطاقات رقمية')">
+<div class="card-art">🎁</div>
+<div class="card-text"><h2>بطاقات رقمية</h2><p>Google Play - Amazon</p></div>
+<div class="arrow">❯</div>
+</div>
 
-    <article class="category" id="games">
-      <div class="emoji">🎮</div>
-      <div>
-        <h3>شحن الألعاب</h3>
-        <p>Free Fire - PUBG وغيرها</p>
-        <button onclick="openCategory('شحن الألعاب')">عرض المزيد ←</button>
-      </div>
-    </article>
+<div class="card" onclick="openCard('خدمات صيانة')">
+<div class="card-art">🛠️</div>
+<div class="card-text"><h2>خدمات صيانة</h2><p>بأسعار مناسبة</p></div>
+<div class="arrow">❯</div>
+</div>
 
-    <article class="category">
-      <div class="emoji">📱</div>
-      <div>
-        <h3>شحن الرصيد</h3>
-        <p>جميع الشبكات</p>
-        <button onclick="openCategory('شحن الرصيد')">عرض المزيد ←</button>
-      </div>
-    </article>
-
-    <article class="category">
-      <div class="emoji">🇸🇾</div>
-      <div>
-        <h3>خدمات سورية</h3>
-        <p>خدمات محلية متنوعة</p>
-        <button onclick="openCategory('الخدمات السورية')">عرض المزيد ←</button>
-      </div>
-    </article>
-
-    <article class="category">
-      <div class="emoji">🎁</div>
-      <div>
-        <h3>بطاقات رقمية</h3>
-        <p>Google Play وغيرها</p>
-        <button onclick="openCategory('البطاقات الرقمية')">عرض المزيد ←</button>
-      </div>
-    </article>
-
-    <article class="category">
-      <div class="emoji">🛠️</div>
-      <div>
-        <h3>خدمات صيانة</h3>
-        <p>خدمات متنوعة</p>
-        <button onclick="openCategory('خدمات الصيانة')">عرض المزيد ←</button>
-      </div>
-    </article>
-
-    <article class="category">
-      <div class="emoji">👑</div>
-      <div>
-        <h3>خدمات VIP</h3>
-        <p>عروض خاصة</p>
-        <button onclick="openCategory('خدمات VIP')">عرض المزيد ←</button>
-      </div>
-    </article>
-
-  </section>
-
-  <section class="features">
-    <div class="feature">
-      <div>🎧</div>
-      <p>دعم فني<br>متواصل</p>
-    </div>
-    <div class="feature">
-      <div>🛡️</div>
-      <p>أمان<br>وموثوقية</p>
-    </div>
-    <div class="feature">
-      <div>⚡</div>
-      <p>سرعة<br>التنفيذ</p>
-    </div>
-    <div class="feature">
-      <div>🎉</div>
-      <p>عروض<br>وخصومات</p>
-    </div>
-  </section>
-
-  <section class="signup">
-    <h3>انضم الآن إلى متجر كردو 💜</h3>
-    <p>واستمتع بأفضل الخدمات والعروض الحصرية</p>
-    <button onclick="alert('التسجيل سنضيفه بالمرحلة القادمة')">
-      إنشاء حساب مجاني
-    </button>
-  </section>
-
+<div class="card" onclick="openCard('خدمات مميزة')">
+<div class="card-art">👑</div>
+<div class="card-text"><h2>خدمات مميزة</h2><p>عروض خاصة</p></div>
+<div class="arrow">❯</div>
+</div>
+</section>
 </main>
 
-<nav class="bottom-nav">
-  <a class="active" href="#"><div>🏠</div>الرئيسية</a>
-  <a href="#services"><div>▦</div>الأقسام</a>
-  <a href="#wallet"><div>💰</div>محفظتي</a>
-  <a href="#"><div>📋</div>طلباتي</a>
-  <a href="#"><div>👤</div>حسابي</a>
+<nav class="bottom">
+<a href="#"><span class="icon">👤</span>حسابي</a>
+<a href="#"><span class="icon">📋</span>طلباتي</a>
+<a class="wallet-item" href="#"><span class="icon">▣</span>المحفظة</a>
+<a class="active" href="#"><span class="icon">🏠</span>الرئيسية</a>
+<a href="#"><span class="icon">🔔</span>الإشعارات</a>
 </nav>
 
 <script>
-function openCategory(name) {
-  alert("قسم " + name + " سيتم تجهيزه قريباً 💜");
+function openCard(title){
+alert("قسم "+title+" قيد التجهيز 💜");
 }
-
-function searchServices() {
-  let input = document.getElementById("searchInput").value.trim();
-  let cards = document.querySelectorAll(".category");
-
-  cards.forEach(card => {
-    let text = card.innerText;
-    card.style.display = text.includes(input) || input === ""
-      ? "flex"
-      : "none";
-  });
+function searchCards(){
+let value=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?"flex":"none";
+});
 }
-
-document.getElementById("searchInput").addEventListener("input", searchServices);
 </script>
-
 </body>
 </html>
