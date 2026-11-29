@@ -4,200 +4,418 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matjar Kirdu</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Matjar Kirdu | متجر كردو</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#000;color:white;font-family:Cairo,sans-serif;padding-bottom:100px}
-:root{--purple:#8500ff;--light:#b52cff;--border:#5d19a9}
+body{
+ background:#05030c;color:#fff;font-family:'Cairo',sans-serif;
+ padding-bottom:105px;overflow-x:hidden
+}
+:root{
+ --purple:#9200ff;--violet:#c000ff;--dark:#080414;
+ --line:#7500ce;--muted:#c6bdd9
+}
 
-/* رأس الموقع */
-header{height:150px;background:linear-gradient(110deg,#160528,#090313);display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #35105b}
-.header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-bag{width:64px;height:68px;border-radius:20px;background:linear-gradient(145deg,#c000ff,#4d00a8);display:flex;align-items:center;justify-content:center;font-size:45px;box-shadow:0 0 20px #8300ff66}
-.logo-name{font-family:Arial,sans-serif;font-weight:900;font-size:27px;white-space:nowrap}
-.logo-name span{color:#a400ff}
-.logo-sub{font-size:12px;text-align:center;color:#ddd}
-.header-actions{display:flex;align-items:center;gap:12px}
-.notification{font-size:27px;position:relative}
-.notification b{position:absolute;top:-7px;right:-5px;background:#ff1744;border-radius:50%;font:12px Arial;padding:4px 6px}
-.wallet{border-radius:28px;padding:10px 13px;background:linear-gradient(90deg,#4c00a6,#8500ff);border:1px solid #a000ff;font-size:14px;font-weight:bold;white-space:nowrap}
-.menu{font-size:28px}
+/* HEADER */
+.header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:13px 15px;height:110px;
+ background:linear-gradient(100deg,#080211,#16052b,#080211);
+ border-bottom:1px solid #32104f
+}
+.menu{font-size:30px;cursor:pointer}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+ font-size:50px;color:#c000ff;
+ filter:drop-shadow(0 0 12px #9d00ff)
+}
+.brand-title{font:800 28px Arial,sans-serif;direction:ltr}
+.brand-title span{color:#a500ff}
+.brand-sub{text-align:center;font-size:15px;color:#ddd}
+.brand-line{height:2px;background:#a000ff;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:12px}
+.bell{font-size:29px;position:relative}
+.badge{
+ position:absolute;top:-7px;right:-7px;
+ background:#f41446;color:white;font-size:13px;
+ border-radius:50%;width:26px;height:26px;
+ display:grid;place-items:center
+}
+.balance{
+ display:flex;align-items:center;gap:8px;
+ border:1px solid #ae00ff;border-radius:20px;
+ padding:9px 13px;background:linear-gradient(110deg,#22004f,#8000ff);
+ box-shadow:0 0 15px #8e00ff50;font:700 19px Arial
+}
+.balance-icon{font-size:27px}
 
-/* بانر */
-main{padding:18px 22px;max-width:1000px;margin:auto}
-.banner{height:375px;border:1px solid #7400e8;border-radius:24px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 45%,#4500aa 0%,#19003b 40%,#05020e 80%);box-shadow:0 0 15px #7500ff33}
-.banner:before{content:"✨　✦　✧　✦　✨";position:absolute;top:15px;right:5px;color:#ae00ff;font-size:22px;letter-spacing:5px;opacity:.7}
-.banner:after{content:"🎁";position:absolute;right:5px;bottom:2px;font-size:88px;filter:drop-shadow(0 0 15px #9900ff)}
-.banner-content{position:absolute;top:45px;left:5%;width:57%;z-index:2}
-.banner h3{font-size:32px;font-weight:800}
-.banner h1{font-family:Arial,sans-serif;font-size:44px;font-weight:900;white-space:nowrap}
-.banner h1 span{color:#a500ff}
-.banner p{display:inline-block;background:linear-gradient(90deg,#38008d,#7200e7);border-radius:22px;padding:8px 13px;font-size:17px;font-weight:bold;margin-top:12px}
-.start{margin-top:20px;background:#ffbd00;color:#111;border:0;border-radius:22px;padding:12px 26px;font-family:inherit;font-weight:900;font-size:20px}
-.controller{position:absolute;right:2%;bottom:22px;font-size:155px;filter:drop-shadow(0 0 16px #9900ff);transform:rotate(-8deg)}
-.platforms{position:absolute;right:8%;top:24px;display:flex;gap:10px;z-index:2}
-.platforms span{width:66px;height:70px;border-radius:17px;background:#111b47;border:2px solid #6300db;display:grid;place-items:center;font-size:34px;transform:rotate(5deg)}
-.dots{text-align:center;padding:12px}
-.dots i{display:inline-block;width:19px;height:19px;border-radius:50%;background:#555;margin:0 5px}
-.dots i:first-child{background:#9200ff;border:3px solid white}
+/* HERO */
+.hero{
+ margin:16px 16px 20px;height:390px;
+ border-radius:26px;overflow:hidden;position:relative;
+ border:2px solid #8a00ff;
+ background:
+ radial-gradient(ellipse at 75% 50%,#3b0078 0%,transparent 55%),
+ linear-gradient(120deg,#090018,#160038,#080018);
+ box-shadow:0 0 24px #8a00ff40
+}
+.hero::before{
+ content:"";position:absolute;inset:0;
+ background:
+ linear-gradient(130deg,transparent 10%,#8100ff22 25%,transparent 45%),
+ radial-gradient(circle at 20% 80%,#8200ff66,transparent 35%);
+}
+.hero::after{
+ content:"✦  ✧   ✦   ✧   ✦";
+ position:absolute;top:15px;left:15px;
+ color:#a900ff;font-size:23px;letter-spacing:7px
+}
+.hero-text{
+ position:absolute;z-index:2;right:5%;top:48px;
+ width:55%;text-align:right
+}
+.hero-text .welcome{font-size:27px;font-weight:800}
+.hero-text h1{font-size:48px;font-weight:900;line-height:1.3}
+.hero-text h1 span{color:#a500ff}
+.hero-text .tagline{font-size:19px;font-weight:bold;margin-top:10px}
+.hero-text .heart{color:#a800ff}
+.shop-button{
+ display:inline-flex;align-items:center;gap:10px;
+ background:linear-gradient(100deg,#5b00bd,#a900ff);
+ border:1px solid #d400ff;border-radius:40px;
+ padding:12px 25px;margin-top:24px;
+ font-size:19px;font-weight:bold;color:white;
+ box-shadow:0 0 18px #9b00ff80
+}
+.gamer{
+ position:absolute;left:0;bottom:-5px;
+ width:47%;height:90%;
+ display:flex;align-items:center;justify-content:center;
+ font-size:155px;
+ filter:drop-shadow(0 0 18px #9c00ff)
+}
+.hero-symbols{
+ position:absolute;left:5%;top:20px;
+ display:flex;gap:10px;align-items:center
+}
+.symbol{font-size:36px;filter:drop-shadow(0 0 10px #9000ff)}
+.crown{position:absolute;left:43%;top:30px;font-size:60px;color:#c000ff}
+.dots{position:absolute;bottom:10px;left:45%;display:flex;gap:12px}
+.dots i{width:20px;height:20px;border-radius:50%;background:#51436a}
+.dots i:first-child{background:#a000ff;border:3px solid white}
 
-/* البحث */
-.search{height:75px;border-radius:50px;border:2px solid #29253c;background:#171521;display:flex;align-items:center;padding:0 20px;margin:12px 0 38px}
-.search input{flex:1;background:none;border:0;outline:0;color:white;font-family:inherit;font-size:20px}
-.search input::placeholder{color:#888}
-.search span{font-size:38px}
+/* SEARCH */
+.search{
+ margin:0 16px 25px;height:76px;border-radius:50px;
+ border:1px solid #7730bb;background:#171324;
+ display:flex;align-items:center;overflow:hidden;
+ box-shadow:0 0 15px #8000ff30
+}
+.search input{
+ flex:1;background:none;border:none;outline:none;
+ color:white;font:18px Cairo;padding:0 22px
+}
+.search input::placeholder{color:#9286ac}
+.search-btn{
+ width:75px;height:75px;border-radius:50%;
+ background:linear-gradient(135deg,#7600dc,#b400ff);
+ display:grid;place-items:center;font-size:37px;
+ box-shadow:0 0 15px #a000ff
+}
 
-/* بطاقات الخدمات */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.card{height:195px;border:1px solid #6914b7;border-radius:23px;overflow:hidden;position:relative;display:flex;align-items:center;padding:12px;background:radial-gradient(circle at 20% 60%,#5100ba,transparent 58%),linear-gradient(130deg,#080821,#0c0618);box-shadow:inset 0 0 20px #5100ff20}
-.card:before{content:"✦ ✧ ✦";position:absolute;left:5px;top:5px;color:#9500ff;opacity:.6}
-.card-art{width:47%;height:100%;display:grid;place-items:center;font-size:80px;filter:drop-shadow(0 0 12px #8500ff)}
-.card-text{flex:1;text-align:right;z-index:2}
-.card h2{font-size:21px;font-weight:800;line-height:1.45}
-.card p{font-size:14px;color:#c5b7df;margin-top:3px}
-.arrow{position:absolute;left:12px;bottom:12px;background:linear-gradient(135deg,#a500ff,#5a00c5);width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:bold;box-shadow:0 0 15px #8000ff55}
-.card:nth-child(2){background:radial-gradient(circle at 20% 60%,#0043a8,transparent 58%),linear-gradient(130deg,#080821,#0c0618)}
-.card:nth-child(3){background:radial-gradient(circle at 20% 60%,#0047b8,transparent 58%),linear-gradient(130deg,#080821,#0c0618)}
-.card:nth-child(4){background:radial-gradient(circle at 20% 60%,#5a00bb,transparent 58%),linear-gradient(130deg,#080821,#0c0618)}
-.card:nth-child(5){background:radial-gradient(circle at 20% 60%,#4500b0,transparent 58%),linear-gradient(130deg,#080821,#0c0618)}
-.card:nth-child(6){background:radial-gradient(circle at 20% 60%,#694400,transparent 58%),linear-gradient(130deg,#080821,#171006);border-color:#5c5036}
+/* SERVICE CARDS */
+.services{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:14px;margin:0 16px
+}
+.service{
+ height:180px;border-radius:24px;position:relative;
+ overflow:hidden;border:1px solid #8b00ff;
+ background:radial-gradient(circle at 20% 50%,#310076,transparent 65%),
+ linear-gradient(120deg,#07041b,#0d0621);
+ display:flex;align-items:center;padding:10px;
+ box-shadow:inset 0 0 18px #8e00ff30
+}
+.service::before{
+ content:"✦ ✧ ✦";position:absolute;top:8px;left:8px;
+ color:#8c00ff;font-size:16px;opacity:.65
+}
+.service-art{
+ width:45%;font-size:67px;display:flex;
+ align-items:center;justify-content:center;
+ filter:drop-shadow(0 0 13px #9500ff);
+ z-index:1
+}
+.service-text{flex:1;text-align:right;z-index:2}
+.service h2{font-size:20px;font-weight:900;line-height:1.5}
+.service p{font-size:13px;color:#d0c4e7;margin-top:5px;line-height:1.6}
+.arrow{
+ position:absolute;bottom:10px;left:10px;
+ width:48px;height:48px;border-radius:50%;
+ display:grid;place-items:center;
+ font-size:27px;font-weight:bold;
+ background:linear-gradient(140deg,#b300ff,#6300d6);
+ border:1px solid #d500ff;
+ box-shadow:0 0 15px #8e00ff60
+}
+.service:nth-child(2){
+ background:radial-gradient(circle at 20% 50%,#002f88,transparent 65%),
+ linear-gradient(120deg,#07041b,#0d0621)
+}
+.service:nth-child(3){
+ background:radial-gradient(circle at 20% 50%,#003a8a,transparent 65%),
+ linear-gradient(120deg,#07041b,#0d0621)
+}
+.service:nth-child(4){
+ background:radial-gradient(circle at 20% 50%,#390076,transparent 65%),
+ linear-gradient(120deg,#07041b,#0d0621)
+}
+.service:nth-child(5){
+ background:radial-gradient(circle at 20% 50%,#350078,transparent 65%),
+ linear-gradient(120deg,#07041b,#0d0621)
+}
+.service:nth-child(6){
+ background:radial-gradient(circle at 20% 50%,#785000,transparent 65%),
+ linear-gradient(120deg,#07041b,#170c03);
+ border-color:#a88439
+}
 
-/* شريط الأسفل */
-.bottom{position:fixed;bottom:0;left:0;right:0;height:95px;background:#0a0812;border-top:1px solid #292235;display:flex;align-items:center;justify-content:space-around;z-index:10}
-.bottom a{color:#c4c0d0;text-decoration:none;text-align:center;font-size:13px;flex:1}
-.bottom .icon{font-size:30px;display:block}
-.bottom .active{color:#a800ff}
-.bottom .active .icon{filter:drop-shadow(0 0 10px #9500ff)}
-.bottom .wallet-item{margin-top:-28px}
-.bottom .wallet-item .icon{height:65px;width:65px;border-radius:50%;margin:auto;background:linear-gradient(145deg,#a900ff,#5200c4);border:2px solid #c780ff;display:grid;place-items:center;font-size:32px;box-shadow:0 0 22px #8300ff}
+/* OFFERS */
+.offer{
+ margin:20px 16px 20px;height:145px;border-radius:25px;
+ border:1px solid #9700ff;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 25% 60%,#6500c9,transparent 55%),
+ linear-gradient(100deg,#080018,#21004d);
+ display:flex;align-items:center;justify-content:space-between;padding:15px
+}
+.gift{font-size:95px;filter:drop-shadow(0 0 15px #a500ff)}
+.offer-text{text-align:right}
+.offer-text h2{font-size:27px}
+.offer-text p{color:#ce64ff;font-size:19px;font-weight:bold}
+.offer-btn{
+ border-radius:30px;background:linear-gradient(90deg,#6200ca,#a000ff);
+ padding:10px 20px;font-weight:bold;font-size:16px;
+ border:1px solid #c000ff
+}
 
-@media(max-width:500px){
-header{height:150px;padding:10px}
-.logo-bag{width:56px;height:58px;font-size:39px}
-.logo-name{font-size:23px}
-.logo-sub{font-size:10px}
-.header-actions{gap:7px}
-.wallet{padding:8px 10px;font-size:12px}
-main{padding:17px 15px}
-.banner{height:375px}
-.banner-content{top:43px;left:5%;width:58%}
-.banner h3{font-size:27px}
-.banner h1{font-size:38px}
-.banner p{font-size:15px}
-.controller{font-size:125px;right:0;bottom:25px}
-.banner:after{font-size:68px}
-.platforms span{width:54px;height:57px;font-size:28px}
-.search{height:67px;margin-bottom:32px}
-.search input{font-size:17px}
-.cards{gap:15px}
-.card{height:155px;padding:8px}
-.card-art{font-size:58px;width:43%}
-.card h2{font-size:17px}
-.card p{font-size:11px}
-.arrow{width:40px;height:40px;font-size:24px;left:8px;bottom:8px}
-.bottom{height:85px}
-.bottom a{font-size:11px}
-.bottom .icon{font-size:26px}
-.bottom .wallet-item .icon{width:58px;height:58px;font-size:28px}
+/* BOTTOM NAV */
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;height:96px;
+ display:flex;align-items:center;justify-content:space-around;
+ background:linear-gradient(180deg,#100b1b,#07050d);
+ border-top:1px solid #38254c;z-index:20
+}
+.nav-item{
+ flex:1;text-align:center;color:#c6bdd9;
+ text-decoration:none;font-size:13px;position:relative
+}
+.nav-icon{display:block;font-size:31px;margin-bottom:3px}
+.nav-item.active{color:#bb00ff;font-weight:bold}
+.nav-item.active::after{
+ content:"";position:absolute;bottom:-10px;left:18%;right:18%;
+ height:4px;background:#a900ff;border-radius:5px;
+ box-shadow:0 0 12px #a000ff
+}
+.wallet-nav{margin-top:-28px}
+.wallet-nav .nav-icon{
+ width:66px;height:66px;margin:auto auto 4px;
+ border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(140deg,#a500ff,#5a00c7);
+ border:2px solid #d300ff;
+ box-shadow:0 0 23px #9a00ff;
+ font-size:32px
+}
+
+/* SMALL SCREENS */
+@media(max-width:420px){
+ .header{height:100px;padding:10px}
+ .brand-title{font-size:23px}
+ .brand-icon{font-size:42px}
+ .brand-sub{font-size:13px}
+ .balance{font-size:15px;padding:8px}
+ .hero{height:350px;margin:13px 12px}
+ .hero-text{top:43px;width:57%;right:4%}
+ .hero-text .welcome{font-size:22px}
+ .hero-text h1{font-size:40px}
+ .hero-text .tagline{font-size:15px}
+ .shop-button{font-size:16px;padding:10px 17px;margin-top:20px}
+ .gamer{font-size:120px;width:48%}
+ .hero-symbols{left:4%}
+ .symbol{font-size:27px}
+ .crown{font-size:48px}
+ .search{height:68px;margin:0 12px 22px}
+ .search-btn{width:65px;height:65px;font-size:33px}
+ .services{margin:0 12px;gap:11px}
+ .service{height:158px;padding:7px;border-radius:20px}
+ .service-art{font-size:54px;width:42%}
+ .service h2{font-size:17px}
+ .service p{font-size:11px}
+ .arrow{width:40px;height:40px;font-size:23px;left:7px;bottom:7px}
+ .offer{margin:17px 12px;height:125px;padding:10px}
+ .gift{font-size:70px}
+ .offer-text h2{font-size:22px}
+ .offer-text p{font-size:15px}
+ .offer-btn{font-size:13px;padding:8px 13px}
+ .bottom-nav{height:87px}
+ .nav-icon{font-size:26px}
+ .nav-item{font-size:11px}
+ .wallet-nav .nav-icon{width:58px;height:58px;font-size:27px}
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<div class="header">
-<div class="logo">
-<div class="logo-bag">🎮</div>
-<div>
-<div class="logo-name">Kurdo <span>Store</span></div>
-<div class="logo-sub">كل ما تحتاجه في مكان واحد</div>
-</div>
-</div>
-<div class="header-actions">
-<div class="notification">🔔<b>3</b></div>
-<div class="wallet">▣ &nbsp;$ 12.50</div>
-<div class="menu">☰</div>
-</div>
-</div>
+<!-- HEADER -->
+<header class="header">
+ <div class="menu">☰</div>
+
+ <div class="brand">
+  <div class="brand-icon">🛒</div>
+  <div>
+   <div class="brand-title">Matjar <span>Kirdu</span></div>
+   <div class="brand-line"></div>
+   <div class="brand-sub">متجر كردو</div>
+  </div>
+ </div>
+
+ <div class="header-right">
+  <div class="bell">🔔<span class="badge">3</span></div>
+  <div class="balance"><span class="balance-icon">▣</span> $ 12.50</div>
+ </div>
 </header>
 
-<main>
-<section class="banner">
-<div class="platforms"><span>▶️</span><span>🎮</span><span>🟢</span></div>
-<div class="banner-content">
-<h3>مرحباً في</h3>
-<h1>Kurdo <span>Store</span></h1>
-<p>تسوّق بسهولة .. اربح أكثر</p>
-<button class="start" onclick="document.querySelector('.cards').scrollIntoView({behavior:'smooth'})">ابدأ الآن　❯</button>
-</div>
-<div class="controller">🎮</div>
-</section>
-<div class="dots"><i></i><i></i><i></i></div>
+<!-- HERO BANNER -->
+<section class="hero">
+ <div class="hero-symbols">
+  <span class="symbol">🎮</span>
+  <span class="symbol">🟢</span>
+ </div>
+ <div class="crown">♕</div>
 
+ <div class="hero-text">
+  <div class="welcome">مرحباً بك في</div>
+  <h1>متجر <span>كردو</span></h1>
+  <div class="tagline"><span class="heart">♥</span> كل ما تحتاجه في مكان واحد</div>
+  <button class="shop-button" onclick="goServices()">ابدأ التسوق الآن 🛒</button>
+ </div>
+
+ <div class="gamer">🎧</div>
+ <div class="dots"><i></i><i></i><i></i></div>
+</section>
+
+<!-- SEARCH -->
 <div class="search">
-<input id="search" placeholder="ابحث عن خدمة..." oninput="searchCards()">
-<span>⌕</span>
+ <input id="searchBox" type="search" placeholder="ابحث عن خدمة..." oninput="filterServices()">
+ <div class="search-btn">⌕</div>
 </div>
 
-<section class="cards">
-<div class="card" onclick="openCard('شحن الألعاب')">
-<div class="card-art">🎮</div>
-<div class="card-text"><h2>شحن الألعاب</h2><p>Free Fire - PUBG وغيرها</p></div>
-<div class="arrow">❯</div>
-</div>
+<!-- SERVICES -->
+<section class="services" id="services">
 
-<div class="card" onclick="openCard('شحن الرصيد')">
-<div class="card-art">📱</div>
-<div class="card-text"><h2>شحن الرصيد</h2><p>جميع الشبكات</p></div>
-<div class="arrow">❯</div>
-</div>
+ <div class="service" onclick="openService('شحن الألعاب')">
+  <div class="service-art">🎮</div>
+  <div class="service-text">
+   <h2>شحن الألعاب</h2>
+   <p>Free Fire - PUBG وغيرها</p>
+  </div>
+  <div class="arrow">❯</div>
+ </div>
 
-<div class="card" onclick="openCard('خدمات سورية')">
-<div class="card-art">🇸🇾</div>
-<div class="card-text"><h2>خدمات سورية</h2><p>كل الخدمات</p></div>
-<div class="arrow">❯</div>
-</div>
+ <div class="service" onclick="openService('شحن الرصيد')">
+  <div class="service-art">📱</div>
+  <div class="service-text">
+   <h2>شحن الرصيد</h2>
+   <p>جميع الشبكات</p>
+  </div>
+  <div class="arrow">❯</div>
+ </div>
 
-<div class="card" onclick="openCard('بطاقات رقمية')">
-<div class="card-art">🎁</div>
-<div class="card-text"><h2>بطاقات رقمية</h2><p>Google Play - Amazon</p></div>
-<div class="arrow">❯</div>
-</div>
+ <div class="service" onclick="openService('خدمات سورية')">
+  <div class="service-art">🇸🇾</div>
+  <div class="service-text">
+   <h2>خدمات سورية</h2>
+   <p>كل الخدمات المحلية</p>
+  </div>
+  <div class="arrow">❯</div>
+ </div>
 
-<div class="card" onclick="openCard('خدمات صيانة')">
-<div class="card-art">🛠️</div>
-<div class="card-text"><h2>خدمات صيانة</h2><p>بأسعار مناسبة</p></div>
-<div class="arrow">❯</div>
-</div>
+ <div class="service" onclick="openService('بطاقات رقمية')">
+  <div class="service-art">🎁</div>
+  <div class="service-text">
+   <h2>بطاقات رقمية</h2>
+   <p>Google Play - Amazon</p>
+  </div>
+  <div class="arrow">❯</div>
+ </div>
 
-<div class="card" onclick="openCard('خدمات مميزة')">
-<div class="card-art">👑</div>
-<div class="card-text"><h2>خدمات مميزة</h2><p>عروض خاصة</p></div>
-<div class="arrow">❯</div>
-</div>
+ <div class="service" onclick="openService('خدمات صيانة')">
+  <div class="service-art">🛠️</div>
+  <div class="service-text">
+   <h2>خدمات صيانة</h2>
+   <p>بأسعار مناسبة</p>
+  </div>
+  <div class="arrow">❯</div>
+ </div>
+
+ <div class="service" onclick="openService('خدمات مميزة')">
+  <div class="service-art">👑</div>
+  <div class="service-text">
+   <h2>خدمات مميزة</h2>
+   <p>عروض خاصة</p>
+  </div>
+  <div class="arrow">❯</div>
+ </div>
+
 </section>
-</main>
 
-<nav class="bottom">
-<a href="#"><span class="icon">👤</span>حسابي</a>
-<a href="#"><span class="icon">📋</span>طلباتي</a>
-<a class="wallet-item" href="#"><span class="icon">▣</span>المحفظة</a>
-<a class="active" href="#"><span class="icon">🏠</span>الرئيسية</a>
-<a href="#"><span class="icon">🔔</span>الإشعارات</a>
+<!-- EXCLUSIVE OFFER -->
+<section class="offer">
+ <div class="gift">🎁</div>
+ <div class="offer-text">
+  <h2>عروض حصرية</h2>
+  <p>لا تفوت الفرصة!</p>
+ </div>
+ <button class="offer-btn" onclick="openService('العروض')">← عرض العروض</button>
+</section>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+ <a href="#" class="nav-item">
+  <span class="nav-icon">👤</span>حسابي
+ </a>
+ <a href="#" class="nav-item">
+  <span class="nav-icon">📋</span>طلباتي
+ </a>
+ <a href="#" class="nav-item wallet-nav">
+  <span class="nav-icon">▣</span>المحفظة
+ </a>
+ <a href="#" class="nav-item active">
+  <span class="nav-icon">🏠</span>الرئيسية
+ </a>
+ <a href="#" class="nav-item">
+  <span class="nav-icon">🔔</span>الإشعارات
+ </a>
 </nav>
 
 <script>
-function openCard(title){
-alert("قسم "+title+" قيد التجهيز 💜");
+function goServices(){
+ document.getElementById('services').scrollIntoView({behavior:'smooth'});
 }
-function searchCards(){
-let value=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".card").forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(value)?"flex":"none";
-});
+
+function openService(name){
+ alert('قسم '+name+' سيتم تفعيله قريباً 💜');
+}
+
+function filterServices(){
+ let q=document.getElementById('searchBox').value.trim().toLowerCase();
+ document.querySelectorAll('.service').forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(q)?'flex':'none';
+ });
 }
 </script>
+
 </body>
 </html>
