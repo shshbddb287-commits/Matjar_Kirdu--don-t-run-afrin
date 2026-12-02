@@ -532,6 +532,146 @@ button:focus-visible,input:focus-visible{
  right:13px;
 }
 
+/* RECHARGE MODAL */
+
+.recharge-overlay{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:rgba(0,0,0,.78);
+ backdrop-filter:blur(8px);
+}
+
+.recharge-overlay.show{
+ display:flex;
+}
+
+.recharge-box{
+ position:relative;
+ width:min(100%,390px);
+ padding:27px 20px 23px;
+ text-align:center;
+ border:1px solid #d02aff;
+ border-radius:27px;
+ background:radial-gradient(ellipse at 50% 0,#39005f,#10091e 70%);
+ box-shadow:0 0 30px #a000ff;
+ animation:modalIn .25s ease;
+}
+
+@keyframes modalIn{
+ from{opacity:0;transform:translateY(20px) scale(.95)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.recharge-close{
+ position:absolute;
+ top:12px;
+ left:14px;
+ width:36px;
+ height:36px;
+ border:1px solid #74349c;
+ border-radius:50%;
+ background:#241035;
+ font-size:19px;
+}
+
+.recharge-icon{
+ width:75px;
+ height:75px;
+ margin:0 auto 12px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:linear-gradient(135deg,#a000ff,#510080);
+ box-shadow:0 0 20px #a000ff;
+ font-size:34px;
+}
+
+.recharge-box h2{
+ margin:8px 0 5px;
+ font-size:25px;
+ font-weight:900;
+}
+
+.recharge-description{
+ margin:0 0 22px;
+ color:#cbb9dc;
+ font-size:14px;
+}
+
+.payment-option{
+ width:100%;
+ min-height:76px;
+ margin:9px 0;
+ padding:12px 15px;
+ display:flex;
+ align-items:center;
+ gap:14px;
+ text-align:right;
+ border:1px solid #8130b0;
+ border-radius:17px;
+ background:linear-gradient(110deg,#241034,#160b24);
+ transition:.2s;
+}
+
+.payment-option:active{
+ transform:scale(.97);
+ background:#35104d;
+}
+
+.payment-logo{
+ flex-shrink:0;
+ width:48px;
+ height:48px;
+ display:grid;
+ place-items:center;
+ border-radius:13px;
+ background:#fff;
+ color:#181020;
+ font-size:25px;
+}
+
+.payment-option.sham .payment-logo{
+ color:#087c62;
+}
+
+.payment-option.binance .payment-logo{
+ color:#e5a900;
+ background:#211b0b;
+}
+
+.payment-details{
+ flex:1;
+}
+
+.payment-details strong{
+ display:block;
+ font-size:17px;
+ font-weight:900;
+}
+
+.payment-details small{
+ display:block;
+ color:#cbb9dc;
+ font-size:12px;
+}
+
+.payment-arrow{
+ color:#d52cff;
+ font-size:19px;
+}
+
+.recharge-footnote{
+ margin:15px 0 0;
+ color:#a997b9;
+ font-size:11px;
+ line-height:1.8;
+}
+
 /* TABLET */
 
 @media(min-width:700px){
@@ -961,31 +1101,27 @@ button:focus-visible,input:focus-visible{
 
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
 
- <!-- حسابي -->
  <button onclick="message('قسم حسابي قيد التجهيز')">
   <span><i class="fa-solid fa-user"></i></span>
   حسابي
  </button>
 
- <!-- طلباتي -->
  <button onclick="message('قسم طلباتي قيد التجهيز')">
   <span><i class="fa-solid fa-clipboard-list"></i></span>
   طلباتي
  </button>
 
- <!-- زر الشحن في المنتصف -->
+ <!-- زر الشحن في المنتصف: بقي كما هو -->
  <button class="nav-wallet" onclick="openRecharge()">
   <span><i class="fa-solid fa-wallet"></i></span>
   شحن
  </button>
 
- <!-- الرئيسية -->
  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <span><i class="fa-solid fa-house"></i></span>
   الرئيسية
  </button>
 
- <!-- الإشعارات -->
  <button onclick="message('لا توجد إشعارات جديدة')">
   <span><i class="fa-solid fa-bell"></i></span>
   الإشعارات
@@ -993,6 +1129,67 @@ button:focus-visible,input:focus-visible{
  </button>
 
 </nav>
+
+<!-- نافذة اختيار طريقة الشحن -->
+
+<div class="recharge-overlay" id="rechargeModal"
+ role="dialog" aria-modal="true" aria-labelledby="rechargeTitle"
+ onclick="closeRechargeOutside(event)">
+
+ <div class="recharge-box">
+
+  <button class="recharge-close"
+   onclick="closeRecharge()"
+   aria-label="إغلاق">
+   <i class="fa-solid fa-xmark"></i>
+  </button>
+
+  <div class="recharge-icon">
+   <i class="fa-solid fa-wallet"></i>
+  </div>
+
+  <h2 id="rechargeTitle">اختر طريقة الشحن</h2>
+
+  <p class="recharge-description">
+   اختر وسيلة الدفع المناسبة لك
+  </p>
+
+  <button class="payment-option sham"
+   onclick="selectPayment('شام كاش')">
+
+   <span class="payment-logo">
+    <i class="fa-solid fa-money-bill-transfer"></i>
+   </span>
+
+   <span class="payment-details">
+    <strong>شام كاش</strong>
+    <small>الدفع عبر Sham Cash</small>
+   </span>
+
+   <i class="fa-solid fa-chevron-left payment-arrow"></i>
+  </button>
+
+  <button class="payment-option binance"
+   onclick="selectPayment('Binance')">
+
+   <span class="payment-logo">
+    <i class="fa-brands fa-bitcoin"></i>
+   </span>
+
+   <span class="payment-details">
+    <strong>Binance (باينانس)</strong>
+    <small>الدفع عبر Binance</small>
+   </span>
+
+   <i class="fa-solid fa-chevron-left payment-arrow"></i>
+  </button>
+
+  <p class="recharge-footnote">
+   اختيار طريقة الدفع لا ينفذ أي تحويل مالي حالياً.
+  </p>
+
+ </div>
+</div>
 
 <script>
 
@@ -1019,11 +1216,42 @@ function openCategory(name){
  message('اخترت قسم: '+name+' — سيتم عرض المنتجات هنا قريباً');
 }
 
-/* زر الشحن */
+/* فتح نافذة الشحن */
 
 function openRecharge(){
- message('قسم الشحن: سيتم تجهيز خيارات الشحن وإضافة وسائل الدفع الآمنة هنا.');
+ document.getElementById('rechargeModal').classList.add('show');
+ document.body.style.overflow='hidden';
 }
+
+/* إغلاق نافذة الشحن */
+
+function closeRecharge(){
+ document.getElementById('rechargeModal').classList.remove('show');
+ document.body.style.overflow='';
+}
+
+/* الإغلاق عند الضغط خارج النافذة */
+
+function closeRechargeOutside(event){
+ if(event.target.id==='rechargeModal'){
+  closeRecharge();
+ }
+}
+
+/* اختيار طريقة الدفع */
+
+function selectPayment(method){
+ closeRecharge();
+ message('اخترت طريقة الدفع: '+method+' — سيتم تجهيز تفاصيل الدفع قريباً');
+}
+
+/* إغلاق النافذة بزر الرجوع في الهاتف */
+
+document.addEventListener('keydown',function(event){
+ if(event.key==='Escape'){
+  closeRecharge();
+ }
+});
 
 /* البحث */
 
