@@ -1,93 +1,109 @@
+
 (function () {
-  const style = document.createElement("style");
-  style.textContent = `
-    .kirdu-menu-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.65);
-      z-index: 9998;
-      display: none;
-    }
+  const styleId = "kirdu-menu-style";
 
-    .kirdu-side-menu {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: min(85%, 350px);
-      height: 100vh;
-      background: linear-gradient(160deg,#160b29,#080313);
-      color: white;
-      z-index: 9999;
-      transform: translateX(-110%);
-      transition: transform .3s ease;
-      padding: 25px 18px;
-      box-sizing: border-box;
-      overflow-y: auto;
-      box-shadow: 5px 0 30px rgba(0,0,0,.5);
-      direction: rtl;
-    }
+  // منع تكرار إضافة التنسيقات
+  if (!document.getElementById(styleId)) {
+    const style = document.createElement("style");
+    style.id = styleId;
 
-    .kirdu-side-menu.open {
-      transform: translateX(0);
-    }
+    style.textContent = `
+      .kirdu-menu-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(0,0,0,.7) !important;
+        z-index: 99998 !important;
+        display: none;
+      }
 
-    .kirdu-menu-overlay.open {
-      display: block;
-    }
+      .kirdu-menu-overlay.open {
+        display: block !important;
+      }
 
-    .kirdu-menu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #ffffff25;
-      padding-bottom: 20px;
-      margin-bottom: 20px;
-    }
+      .kirdu-side-menu {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: auto !important;
+        width: min(85%, 350px) !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        background: linear-gradient(160deg,#160b29,#080313) !important;
+        color: white !important;
+        z-index: 99999 !important;
+        transform: translateX(-110%) !important;
+        transition: transform .3s ease !important;
+        padding: 25px 18px !important;
+        box-sizing: border-box !important;
+        overflow-y: auto !important;
+        box-shadow: 5px 0 30px rgba(0,0,0,.5) !important;
+        direction: rtl !important;
+        display: block !important;
+      }
 
-    .kirdu-menu-header h2 {
-      color: #d6a8ff;
-      margin: 0;
-      font-size: 22px;
-    }
+      .kirdu-side-menu.open {
+        transform: translateX(0) !important;
+      }
 
-    .kirdu-menu-close {
-      background: #ffffff15;
-      color: white;
-      border: 0;
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 22px;
-      cursor: pointer;
-    }
+      .kirdu-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #ffffff25;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+      }
 
-    .kirdu-menu-item {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      width: 100%;
-      padding: 15px;
-      margin: 8px 0;
-      color: white;
-      background: #ffffff0d;
-      border: 1px solid #ffffff12;
-      border-radius: 13px;
-      font-size: 16px;
-      text-align: right;
-      cursor: pointer;
-    }
+      .kirdu-menu-header h2 {
+        color: #d6a8ff;
+        margin: 0;
+        font-size: 22px;
+      }
 
-    .kirdu-menu-item:active {
-      background: #7139a5;
-    }
+      .kirdu-menu-close {
+        background: #ffffff15;
+        color: white;
+        border: 0;
+        border-radius: 10px;
+        padding: 8px 13px;
+        font-size: 22px;
+        cursor: pointer;
+      }
 
-    .kirdu-menu-item span {
-      font-size: 20px;
-    }
-  `;
-  document.head.appendChild(style);
+      .kirdu-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        width: 100%;
+        padding: 15px;
+        margin: 8px 0;
+        color: white;
+        background: #ffffff0d;
+        border: 1px solid #ffffff12;
+        border-radius: 13px;
+        font-size: 16px;
+        text-align: right;
+        cursor: pointer;
+      }
+
+      .kirdu-menu-item:active {
+        background: #7139a5;
+      }
+
+      .kirdu-menu-item span {
+        font-size: 20px;
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
 
   function createMenu() {
-    if (document.querySelector(".kirdu-side-menu")) return;
+    // إزالة نسخة سابقة من القائمة التي أنشأها هذا الملف
+    document.querySelectorAll(".kirdu-side-menu, .kirdu-menu-overlay")
+      .forEach(function (element) {
+        element.remove();
+      });
 
     const overlay = document.createElement("div");
     overlay.className = "kirdu-menu-overlay";
@@ -133,57 +149,51 @@
     document.body.appendChild(overlay);
     document.body.appendChild(menu);
 
-    function closeMenu() {
-      menu.classList.remove("open");
-      overlay.classList.remove("open");
-    }
-
     function openMenu() {
       menu.classList.add("open");
       overlay.classList.add("open");
     }
 
+    function closeMenu() {
+      menu.classList.remove("open");
+      overlay.classList.remove("open");
+    }
+
     overlay.addEventListener("click", closeMenu);
-    menu.querySelector(".kirdu-menu-close").addEventListener("click", closeMenu);
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeMenu();
+    menu.querySelector(".kirdu-menu-close")
+      .addEventListener("click", closeMenu);
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeMenu();
     });
 
-    document.querySelectorAll(".menu-btn").forEach(function (button) {
-      button.onclick = function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        openMenu();
-      };
-    });
+    // التقاط الضغط على زر القائمة دون تشغيل الوظيفة القديمة
+    document.addEventListener("click", function (event) {
+      const button = event.target.closest(".menu-btn");
 
+      if (!button) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+
+      openMenu();
+    }, true);
+
+    // وظائف عناصر القائمة
     menu.querySelectorAll("[data-action]").forEach(function (button) {
       button.addEventListener("click", function () {
         const action = button.dataset.action;
+
         closeMenu();
 
-        const actions = {
-          home: ["showPage", "goHome", "showHome"],
-          categories: ["showCategories", "openCategories"],
-          orders: ["showOrders", "openOrders"],
-          wallet: ["showWallet", "openWallet"],
-          notifications: ["showNotifications", "openNotifications"],
-          account: ["showAccount", "openAccount"],
-          contact: ["contactUs", "showContact"]
-        };
-
         if (action === "home") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+          });
           return;
-        }
-
-        const names = actions[action] || [];
-        for (const name of names) {
-          if (typeof window[name] === "function") {
-            window[name]();
-            return;
-          }
         }
 
         if (typeof window.message === "function") {
