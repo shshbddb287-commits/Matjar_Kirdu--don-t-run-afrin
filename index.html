@@ -57,8 +57,7 @@ select:focus-visible{
   gap:10px
 }
 
-.menu-btn,
-.bell{
+.menu-btn,.bell{
   position:relative;
   flex-shrink:0;
   border:0;
@@ -163,15 +162,8 @@ select:focus-visible{
   pointer-events:none
 }
 
-.hero:before{
-  left:-190px;
-  top:-180px
-}
-
-.hero:after{
-  right:-210px;
-  bottom:-230px
-}
+.hero:before{left:-190px;top:-180px}
+.hero:after{right:-210px;bottom:-230px}
 
 .hero-copy{
   direction:rtl;
@@ -688,54 +680,36 @@ select:focus-visible{
   overflow-wrap:anywhere
 }
 
-/* بيانات التحويل */
 .payment-address{
-  width:100%;
-  margin:12px 0 15px;
-  padding:13px;
-  border:1px solid #a000ff;
-  border-radius:15px;
-  background:linear-gradient(135deg,#1d0c2d,#12081d);
-  text-align:right;
-  box-shadow:inset 0 0 15px rgba(160,0,255,.15)
-}
-
-.payment-address-title{
-  font-size:14px;
-  color:#d52cff;
-  font-weight:900;
-  margin-bottom:7px
-}
-
-.payment-address-value{
   direction:ltr;
-  display:flex;
-  align-items:center;
-  gap:7px
+  width:100%;
+  padding:11px;
+  margin:8px 0 13px;
+  border:1px dashed #b64be8;
+  border-radius:12px;
+  background:#0d0717;
+  text-align:left;
+  color:#fff;
+  font-size:12px;
+  overflow-wrap:anywhere
 }
 
-.payment-address-value code{
-  flex:1;
-  min-width:0;
-  padding:9px;
-  border-radius:9px;
-  background:#0b0612;
-  border:1px solid #49245f;
-  color:#fff;
-  font-size:11px;
-  overflow-wrap:anywhere;
-  text-align:left
+.address-title{
+  text-align:right;
+  font-size:12px;
+  color:#cbb9dc;
+  margin-top:10px
 }
 
-.copy-address{
-  flex-shrink:0;
-  border:1px solid #e19aff;
-  border-radius:9px;
-  padding:9px 11px;
-  background:linear-gradient(135deg,#8500eb,#d000ff);
-  color:#fff;
-  font-weight:900;
-  font-size:11px
+.currency-box{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:8px 0
+}
+
+.currency-box .field{
+  margin:0
 }
 
 @media(min-width:700px){
@@ -744,7 +718,6 @@ select:focus-visible{
 }
 
 @media(max-width:600px){
-
   .topbar{
     height:105px;
     padding:8px 10px;
@@ -755,19 +728,10 @@ select:focus-visible{
   .brand{gap:5px}
   .brand-name{font-size:clamp(14px,4vw,19px)}
   .brand small{font-size:12px}
-  .wallet{
-    font-size:14px;
-    padding:10px 9px
-  }
+  .wallet{font-size:14px;padding:10px 9px}
+  .menu-btn,.bell{font-size:23px}
 
-  .menu-btn,
-  .bell{
-    font-size:23px
-  }
-
-  .page{
-    width:calc(100% - 28px)
-  }
+  .page{width:calc(100% - 28px)}
 
   .hero{
     min-height:370px;
@@ -776,20 +740,10 @@ select:focus-visible{
 
   .hero-copy{width:56%}
   .hero-art{width:44%}
-
   .hero-copy .welcome{font-size:21px}
-
-  .hero h1{
-    font-size:clamp(30px,8vw,48px)
-  }
-
+  .hero h1{font-size:clamp(30px,8vw,48px)}
   .hero-copy h3{font-size:14px}
-
-  .primary-btn{
-    font-size:14px;
-    padding:11px 10px
-  }
-
+  .primary-btn{font-size:14px;padding:11px 10px}
   .crown{font-size:43px}
   .platforms{font-size:26px}
 
@@ -805,13 +759,8 @@ select:focus-visible{
   }
 
   .category-icon{min-width:48px}
-
-  .category-info strong{
-    font-size:clamp(15px,3.8vw,21px)
-  }
-
+  .category-info strong{font-size:clamp(15px,3.8vw,21px)}
   .category-info small{font-size:11px}
-
   .arrow{
     width:38px;
     height:38px;
@@ -829,14 +778,8 @@ select:focus-visible{
   }
 
   .bottom-nav{height:90px}
-
-  .bottom-nav button{
-    font-size:12px
-  }
-
-  .bottom-nav button span{
-    font-size:26px
-  }
+  .bottom-nav button{font-size:12px}
+  .bottom-nav button span{font-size:26px}
 
   .nav-wallet span:first-child{
     width:64px;
@@ -846,7 +789,6 @@ select:focus-visible{
 }
 
 @media(max-width:370px){
-
   .topbar{
     padding:7px;
     gap:4px
@@ -855,16 +797,8 @@ select:focus-visible{
   .brand-icon{font-size:31px}
   .brand-name{font-size:13px}
   .brand small{font-size:10px}
-
-  .wallet{
-    font-size:12px;
-    padding:8px 6px
-  }
-
-  .menu-btn,
-  .bell{
-    font-size:21px
-  }
+  .wallet{font-size:12px;padding:8px 6px}
+  .menu-btn,.bell{font-size:21px}
 
   .hero{min-height:340px}
   .hero-copy{width:57%}
@@ -872,11 +806,7 @@ select:focus-visible{
   .hero h1{font-size:29px}
   .hero-copy .welcome{font-size:18px}
   .hero-copy h3{font-size:12px}
-
-  .primary-btn{
-    font-size:12px;
-    padding:10px 7px
-  }
+  .primary-btn{font-size:12px;padding:10px 7px}
 
   .category-card{min-height:130px}
   .category-icon{
@@ -894,6 +824,10 @@ select:focus-visible{
 
   .bottom-nav button{font-size:10px}
   .bottom-nav button span{font-size:23px}
+
+  .currency-box{
+    grid-template-columns:1fr
+  }
 }
 </style>
 </head>
@@ -902,36 +836,36 @@ select:focus-visible{
 
 <header class="topbar">
 
-  <button class="menu-btn" aria-label="القائمة" onclick="message('القائمة قيد التجهيز')">
-    <i class="fa-solid fa-bars"></i>
-  </button>
+<button class="menu-btn" aria-label="القائمة" onclick="message('القائمة قيد التجهيز')">
+<i class="fa-solid fa-bars"></i>
+</button>
 
-  <div class="brand">
-    <div class="brand-icon">
-      <i class="fa-solid fa-cart-shopping"></i>
-    </div>
+<div class="brand">
+<div class="brand-icon">
+<i class="fa-solid fa-cart-shopping"></i>
+</div>
 
-    <div>
-      <div class="brand-name">
-        Matjar <span>Kirdu</span>
-      </div>
-      <small>متجر كردو</small>
-    </div>
-  </div>
+<div>
+<div class="brand-name">
+Matjar <span>Kirdu</span>
+</div>
+<small>متجر كردو</small>
+</div>
+</div>
 
-  <button class="login-top" id="topLogin" onclick="openAccount()">
-    تسجيل الدخول
-  </button>
+<button class="login-top" id="topLogin" onclick="openAccount()">
+تسجيل الدخول
+</button>
 
-  <button class="bell" aria-label="الإشعارات" onclick="message('لا توجد إشعارات جديدة')">
-    <i class="fa-solid fa-bell"></i>
-    <span class="count">3</span>
-  </button>
+<button class="bell" aria-label="الإشعارات" onclick="message('لا توجد إشعارات جديدة')">
+<i class="fa-solid fa-bell"></i>
+<span class="count">3</span>
+</button>
 
-  <button class="wallet" onclick="openRecharge()">
-    <i class="fa-solid fa-wallet"></i>
-    <b id="balance">$ 0.00</b>
-  </button>
+<button class="wallet" onclick="openRecharge()">
+<i class="fa-solid fa-wallet"></i>
+<b id="balance">$ 0.00</b>
+</button>
 
 </header>
 
@@ -939,770 +873,792 @@ select:focus-visible{
 
 <section class="hero">
 
-  <div class="hero-copy">
+<div class="hero-copy">
 
-    <p class="welcome">مرحباً بك في</p>
+<p class="welcome">مرحباً بك في</p>
 
-    <h1>
-      متجر <span>كردو</span>
-    </h1>
+<h1>
+متجر <span>كردو</span>
+</h1>
 
-    <h3>💜 كل ما تحتاجه في مكان واحد</h3>
+<h3>💜 كل ما تحتاجه في مكان واحد</h3>
 
-    <button class="primary-btn" onclick="goToCategories()">
-      ابدأ التسوق الآن
-      <i class="fa-solid fa-cart-shopping"></i>
-    </button>
+<button class="primary-btn" onclick="goToCategories()">
+ابدأ التسوق الآن
+<i class="fa-solid fa-cart-shopping"></i>
+</button>
 
-  </div>
+</div>
 
-  <div class="hero-art">
+<div class="hero-art">
 
-    <div class="crown">♕</div>
+<div class="crown">♕</div>
 
-    <div class="platforms">
-      <i class="fa-brands fa-playstation"></i>
-      <i class="fa-brands fa-xbox"></i>
-    </div>
+<div class="platforms">
+<i class="fa-brands fa-playstation"></i>
+<i class="fa-brands fa-xbox"></i>
+</div>
 
-    <svg class="gamer-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+<svg class="gamer-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
 
-      <defs>
+<defs>
 
-        <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#8b18ff"/>
-          <stop offset=".5" stop-color="#230044"/>
-          <stop offset="1" stop-color="#080014"/>
-        </linearGradient>
+<linearGradient id="hood" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#8b18ff"/>
+<stop offset=".5" stop-color="#230044"/>
+<stop offset="1" stop-color="#080014"/>
+</linearGradient>
 
-        <linearGradient id="mask">
-          <stop stop-color="#18052b"/>
-          <stop offset="1" stop-color="#030008"/>
-        </linearGradient>
+<linearGradient id="mask">
+<stop stop-color="#18052b"/>
+<stop offset="1" stop-color="#030008"/>
+</linearGradient>
 
-      </defs>
+</defs>
 
-      <path d="M75 400 Q35 315 55 210 Q45 80 145 35 Q245 50 252 170 Q275 290 290 400Z"
-            fill="url(#hood)" stroke="#9e20ff" stroke-width="5"/>
+<path d="M75 400 Q35 315 55 210 Q45 80 145 35 Q245 50 252 170 Q275 290 290 400Z"
+fill="url(#hood)" stroke="#9e20ff" stroke-width="5"/>
 
-      <path d="M88 205 Q72 85 151 55 Q232 67 236 190 Q220 300 150 318 Q100 285 88 205Z"
-            fill="#090314" stroke="#6210b4" stroke-width="7"/>
+<path d="M88 205 Q72 85 151 55 Q232 67 236 190 Q220 300 150 318 Q100 285 88 205Z"
+fill="#090314" stroke="#6210b4" stroke-width="7"/>
 
-      <path d="M77 180 Q65 30 151 30 Q238 30 229 180"
-            fill="none" stroke="#a52bff" stroke-width="18" stroke-linecap="round"/>
+<path d="M77 180 Q65 30 151 30 Q238 30 229 180"
+fill="none" stroke="#a52bff" stroke-width="18" stroke-linecap="round"/>
 
-      <path d="M77 155 L65 235 Q62 260 92 265 L105 205Z M229 155 L243 235 Q246 260 217 265 L204 205Z"
-            fill="#24004a" stroke="#b42bff" stroke-width="7"/>
+<path d="M77 155 L65 235 Q62 260 92 265 L105 205Z M229 155 L243 235 Q246 260 217 265 L204 205Z"
+fill="#24004a" stroke="#b42bff" stroke-width="7"/>
 
-      <circle cx="83" cy="213" r="12" fill="#d000ff"/>
-      <circle cx="224" cy="213" r="12" fill="#d000ff"/>
+<circle cx="83" cy="213" r="12" fill="#d000ff"/>
+<circle cx="224" cy="213" r="12" fill="#d000ff"/>
 
-      <path d="M105 125 Q150 93 205 125 L193 235 Q155 285 117 235Z"
-            fill="url(#mask)" stroke="#45106f" stroke-width="4"/>
+<path d="M105 125 Q150 93 205 125 L193 235 Q155 285 117 235Z"
+fill="url(#mask)" stroke="#45106f" stroke-width="4"/>
 
-      <path d="M117 166 L140 191 M140 166 L117 191 M167 166 L190 191 M190 166 L167 191"
-            stroke="#ee50ff" stroke-width="7" stroke-linecap="round"/>
+<path d="M117 166 L140 191 M140 166 L117 191 M167 166 L190 191 M190 166 L167 191"
+stroke="#ee50ff" stroke-width="7" stroke-linecap="round"/>
 
-      <path d="M124 218 Q154 248 187 218"
-            fill="none" stroke="#d92cff" stroke-width="5"/>
+<path d="M124 218 Q154 248 187 218"
+fill="none" stroke="#d92cff" stroke-width="5"/>
 
-      <path d="M70 285 Q25 305 20 370 L95 400 L150 350 L130 300Z M235 285 Q280 305 287 370 L215 400 L157 350 L180 300Z"
-            fill="url(#hood)" stroke="#7718cf" stroke-width="5"/>
+<path d="M70 285 Q25 305 20 370 L95 400 L150 350 L130 300Z M235 285 Q280 305 287 370 L215 400 L157 350 L180 300Z"
+fill="url(#hood)" stroke="#7718cf" stroke-width="5"/>
 
-    </svg>
+</svg>
 
-  </div>
+</div>
 
-  <div class="dots">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
+<div class="dots">
+<span></span>
+<span></span>
+<span></span>
+</div>
 
 </section>
 
 <form class="search" id="searchForm">
 
-  <input
-    id="searchInput"
-    type="search"
-    placeholder="ابحث عن خدمة..."
-    aria-label="ابحث عن خدمة">
+<input
+id="searchInput"
+type="search"
+placeholder="ابحث عن خدمة..."
+aria-label="ابحث عن خدمة">
 
-  <button type="submit" aria-label="بحث">
-    <i class="fa-solid fa-magnifying-glass"></i>
-  </button>
+<button type="submit" aria-label="بحث">
+<i class="fa-solid fa-magnifying-glass"></i>
+</button>
 
 </form>
 
 <section class="categories" id="categories">
 
-  <button class="category-card" onclick="openCategory('شحن الألعاب')">
+<button class="category-card" onclick="openCategory('شحن الألعاب')">
+<div class="category-icon">
+<i class="fa-solid fa-gamepad"></i>
+</div>
 
-    <div class="category-icon">
-      <i class="fa-solid fa-gamepad"></i>
-    </div>
+<div class="category-info">
+<strong>شحن الألعاب</strong>
+<small>Free Fire - PUBG وغيرها</small>
+</div>
 
-    <div class="category-info">
-      <strong>شحن الألعاب</strong>
-      <small>Free Fire - PUBG وغيرها</small>
-    </div>
+<span class="arrow">
+<i class="fa-solid fa-chevron-right"></i>
+</span>
+</button>
 
-    <span class="arrow">
-      <i class="fa-solid fa-chevron-right"></i>
-    </span>
 
-  </button>
+<button class="category-card" onclick="openCategory('شحن الرصيد')">
 
-  <button class="category-card" onclick="openCategory('شحن الرصيد')">
+<div class="category-icon">
+<i class="fa-solid fa-mobile-screen-button"></i>
+</div>
 
-    <div class="category-icon">
-      <i class="fa-solid fa-mobile-screen-button"></i>
-    </div>
+<div class="category-info">
+<strong>شحن الرصيد</strong>
+<small>جميع الشبكات</small>
+</div>
 
-    <div class="category-info">
-      <strong>شحن الرصيد</strong>
-      <small>جميع الشبكات</small>
-    </div>
+<span class="arrow">
+<i class="fa-solid fa-chevron-right"></i>
+</span>
 
-    <span class="arrow">
-      <i class="fa-solid fa-chevron-right"></i>
-    </span>
+</button>
 
-  </button>
 
-  <button class="category-card" onclick="openCategory('خدمات سورية')">
+<button class="category-card" onclick="openCategory('خدمات سورية')">
 
-    <div class="category-icon">🇸🇾</div>
+<div class="category-icon">🇸🇾</div>
 
-    <div class="category-info">
-      <strong>خدمات سورية</strong>
-      <small>كل الخدمات المحلية</small>
-    </div>
+<div class="category-info">
+<strong>خدمات سورية</strong>
+<small>كل الخدمات المحلية</small>
+</div>
 
-    <span class="arrow">
-      <i class="fa-solid fa-chevron-right"></i>
-    </span>
+<span class="arrow">
+<i class="fa-solid fa-chevron-right"></i>
+</span>
 
-  </button>
+</button>
 
-  <button class="category-card" onclick="openCategory('بطاقات رقمية')">
 
-    <div class="category-icon">
-      <i class="fa-solid fa-credit-card"></i>
-    </div>
+<button class="category-card" onclick="openCategory('بطاقات رقمية')">
 
-    <div class="category-info">
-      <strong>بطاقات رقمية</strong>
-      <small>Google Play - Amazon</small>
-    </div>
+<div class="category-icon">
+<i class="fa-solid fa-credit-card"></i>
+</div>
 
-    <span class="arrow">
-      <i class="fa-solid fa-chevron-right"></i>
-    </span>
+<div class="category-info">
+<strong>بطاقات رقمية</strong>
+<small>Google Play - Amazon</small>
+</div>
 
-  </button>
+<span class="arrow">
+<i class="fa-solid fa-chevron-right"></i>
+</span>
 
-  <button class="category-card" onclick="openCategory('خدمات صيانة')">
+</button>
 
-    <div class="category-icon">
-      <i class="fa-solid fa-screwdriver-wrench"></i>
-    </div>
 
-    <div class="category-info">
-      <strong>خدمات صيانة</strong>
-      <small>بأسعار مناسبة</small>
-    </div>
+<button class="category-card" onclick="openCategory('خدمات صيانة')">
 
-    <span class="arrow">
-      <i class="fa-solid fa-chevron-right"></i>
-    </span>
+<div class="category-icon">
+<i class="fa-solid fa-screwdriver-wrench"></i>
+</div>
 
-  </button>
+<div class="category-info">
+<strong>خدمات صيانة</strong>
+<small>بأسعار مناسبة</small>
+</div>
 
-  <button class="category-card vip" onclick="openCategory('خدمات مميزة')">
+<span class="arrow">
+<i class="fa-solid fa-chevron-right"></i>
+</span>
 
-    <div class="category-icon">
-      <i class="fa-solid fa-crown"></i>
-    </div>
+</button>
 
-    <div class="category-info">
-      <strong>خدمات مميزة</strong>
-      <small>عروض خاصة</small>
-    </div>
 
-    <span class="arrow">
-      <i class="fa-solid fa-chevron-right"></i>
-    </span>
+<button class="category-card vip" onclick="openCategory('خدمات مميزة')">
 
-  </button>
+<div class="category-icon">
+<i class="fa-solid fa-crown"></i>
+</div>
+
+<div class="category-info">
+<strong>خدمات مميزة</strong>
+<small>عروض خاصة</small>
+</div>
+
+<span class="arrow">
+<i class="fa-solid fa-chevron-right"></i>
+</span>
+
+</button>
 
 </section>
 
 <section class="offer">
 
-  <div class="gift">
-    <i class="fa-solid fa-gift"></i>
-  </div>
+<div class="gift">
+<i class="fa-solid fa-gift"></i>
+</div>
 
-  <div>
-    <h2>عروض حصرية</h2>
-    <p>لا تفوت الفرصة!</p>
-  </div>
+<div>
+<h2>عروض حصرية</h2>
+<p>لا تفوت الفرصة!</p>
+</div>
 
-  <button onclick="message('سيتم إضافة العروض قريباً')">
-    عرض العروض ←
-  </button>
+<button onclick="message('سيتم إضافة العروض قريباً')">
+عرض العروض ←
+</button>
 
 </section>
 
 <p class="notice" id="notice" role="status">
-  مرحباً بك في متجر كردو
+مرحباً بك في متجر كردو
 </p>
 
 </main>
 
+
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
 
-  <button onclick="openAccount()">
-    <span>
-      <i class="fa-solid fa-user"></i>
-    </span>
-    حسابي
-  </button>
+<button onclick="openAccount()">
+<span><i class="fa-solid fa-user"></i></span>
+حسابي
+</button>
 
-  <button onclick="showMyOrders()">
-    <span>
-      <i class="fa-solid fa-clipboard-list"></i>
-    </span>
-    طلباتي
-  </button>
+<button onclick="showMyOrders()">
+<span><i class="fa-solid fa-clipboard-list"></i></span>
+طلباتي
+</button>
 
-  <button class="nav-wallet" onclick="openRecharge()">
-    <span>
-      <i class="fa-solid fa-wallet"></i>
-    </span>
-    شحن
-  </button>
+<button class="nav-wallet" onclick="openRecharge()">
+<span><i class="fa-solid fa-wallet"></i></span>
+شحن
+</button>
 
-  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <span>
-      <i class="fa-solid fa-house"></i>
-    </span>
-    الرئيسية
-  </button>
+<button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<span><i class="fa-solid fa-house"></i></span>
+الرئيسية
+</button>
 
-  <button onclick="message('لا توجد إشعارات جديدة')">
-    <span>
-      <i class="fa-solid fa-bell"></i>
-    </span>
-    الإشعارات
-    <span class="count">3</span>
-  </button>
+<button onclick="message('لا توجد إشعارات جديدة')">
+<span><i class="fa-solid fa-bell"></i></span>
+الإشعارات
+<span class="count">3</span>
+</button>
 
 </nav>
+
 
 <!-- نافذة الحساب -->
 
 <div class="overlay" id="accountModal" role="dialog" aria-modal="true">
 
-  <div class="modal">
+<div class="modal">
 
-    <button class="close" onclick="closeModal('accountModal')">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
+<button class="close" onclick="closeModal('accountModal')">
+<i class="fa-solid fa-xmark"></i>
+</button>
 
-    <div class="modal-icon">
-      <i class="fa-solid fa-user"></i>
-    </div>
+<div class="modal-icon">
+<i class="fa-solid fa-user"></i>
+</div>
 
-    <h2 id="accountTitle">حسابي في متجر كردو</h2>
+<h2 id="accountTitle">
+حسابي في متجر كردو
+</h2>
 
-    <p class="muted" id="accountDescription">
-      سجّل الدخول لحفظ طلباتك ومتابعتها
-    </p>
+<p class="muted" id="accountDescription">
+سجّل الدخول لحفظ طلباتك ومتابعتها
+</p>
 
-    <div id="loggedOut">
+<div id="loggedOut">
 
-      <button class="google-btn" id="googleLoginButton" onclick="loginWithGoogle()">
-        <i class="fa-brands fa-google"></i>
-        تسجيل الدخول باستخدام Google
-      </button>
-
-    </div>
-
-    <div id="loggedIn" style="display:none">
-
-      <div class="user-profile">
-
-        <img
-          id="userPhoto"
-          src="https://www.gravatar.com/avatar/?d=mp"
-          alt="صورة المستخدم">
-
-        <div style="text-align:right">
-
-          <b id="userName"></b>
-
-          <small
-            id="userEmail"
-            style="display:block;color:#cbb9dc">
-          </small>
-
-        </div>
-
-      </div>
-
-      <button class="submit-btn" onclick="showMyOrders()">
-        طلباتي
-      </button>
-
-      <button class="payment-card" onclick="logoutUser()">
-        <i class="fa-solid fa-right-from-bracket"></i>
-        تسجيل الخروج
-      </button>
-
-    </div>
-
-  </div>
+<button class="google-btn" id="googleLoginButton" onclick="loginWithGoogle()">
+<i class="fa-brands fa-google"></i>
+تسجيل الدخول باستخدام Google
+</button>
 
 </div>
+
+
+<div id="loggedIn" style="display:none">
+
+<div class="user-profile">
+
+<img id="userPhoto"
+src="https://www.gravatar.com/avatar/?d=mp"
+alt="صورة المستخدم">
+
+<div style="text-align:right">
+
+<b id="userName"></b>
+
+<small id="userEmail" style="display:block;color:#cbb9dc"></small>
+
+</div>
+
+</div>
+
+<button class="submit-btn" onclick="showMyOrders()">
+طلباتي
+</button>
+
+<button class="payment-card" onclick="logoutUser()">
+<i class="fa-solid fa-right-from-bracket"></i>
+تسجيل الخروج
+</button>
+
+</div>
+
+</div>
+</div>
+
 
 <!-- نافذة طلباتي -->
 
 <div class="overlay" id="ordersModal" role="dialog" aria-modal="true">
 
-  <div class="modal">
+<div class="modal">
 
-    <button class="close" onclick="closeModal('ordersModal')">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
+<button class="close" onclick="closeModal('ordersModal')">
+<i class="fa-solid fa-xmark"></i>
+</button>
 
-    <div class="modal-icon">
-      <i class="fa-solid fa-clipboard-list"></i>
-    </div>
+<div class="modal-icon">
+<i class="fa-solid fa-clipboard-list"></i>
+</div>
 
-    <h2>طلباتي</h2>
+<h2>طلباتي</h2>
 
-    <p class="muted">
-      طلبات الشحن المرتبطة بحسابك
-    </p>
+<p class="muted">
+طلبات الشحن المرتبطة بحسابك
+</p>
 
-    <div id="ordersList">
-      جارٍ تحميل الطلبات...
-    </div>
-
-  </div>
+<div id="ordersList">
+جارٍ تحميل الطلبات...
+</div>
 
 </div>
+</div>
+
 
 <!-- نافذة الشحن -->
 
-<div
-  class="overlay"
-  id="rechargeModal"
-  role="dialog"
-  aria-modal="true"
-  onclick="closeOutside(event,'rechargeModal')">
+<div class="overlay" id="rechargeModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'rechargeModal')">
 
-  <div class="modal">
+<div class="modal">
 
-    <button class="close" onclick="closeModal('rechargeModal')">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
+<button class="close" onclick="closeModal('rechargeModal')">
+<i class="fa-solid fa-xmark"></i>
+</button>
 
-    <div class="modal-icon">
-      <i class="fa-solid fa-wallet"></i>
-    </div>
+<div class="modal-icon">
+<i class="fa-solid fa-wallet"></i>
+</div>
 
-    <h2>شحن المحفظة</h2>
+<h2>شحن المحفظة</h2>
 
-    <p class="muted">
-      اختر وسيلة الدفع المناسبة لك
-    </p>
+<p class="muted">
+اختر وسيلة الدفع المناسبة لك
+</p>
 
-    <button class="payment-card" onclick="showShamForm()">
 
-      <i class="fa-solid fa-money-bill-transfer"></i>
+<button class="payment-card" onclick="showShamForm()">
 
-      <span>
-        <b>شام كاش</b><br>
-        <small>الدفع عبر Sham Cash</small>
-      </span>
+<i class="fa-solid fa-money-bill-transfer"></i>
 
-    </button>
+<span>
+<b>شام كاش</b>
+<br>
+<small>الدفع عبر Sham Cash</small>
+</span>
 
-    <button class="payment-card" onclick="showBinanceForm()">
+</button>
 
-      <i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i>
 
-      <span>
-        <b>Binance Pay</b><br>
-        <small>الدفع عبر Binance Pay - USDT</small>
-      </span>
+<button class="payment-card" onclick="showBinanceForm()">
 
-    </button>
+<i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i>
 
-    <p class="small-note">
-      سيتم إرسال طلب الشحن للمراجعة، ولن يضاف الرصيد تلقائياً قبل التأكد من التحويل.
-    </p>
+<span>
+<b>Binance Pay</b>
+<br>
+<small>الدفع عبر Binance Pay - USDT</small>
+</span>
 
-  </div>
+</button>
+
+
+<p class="small-note">
+سيتم إرسال طلب الشحن للمراجعة، ولن يضاف الرصيد تلقائياً قبل التأكد من التحويل.
+</p>
 
 </div>
+</div>
+
 
 <!-- نافذة شام كاش -->
 
-<div
-  class="overlay"
-  id="shamModal"
-  role="dialog"
-  aria-modal="true"
-  onclick="closeOutside(event,'shamModal')">
+<div class="overlay" id="shamModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'shamModal')">
 
-  <div class="modal">
+<div class="modal">
 
-    <button class="close" type="button" onclick="closeModal('shamModal')">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
+<button class="close" type="button" onclick="closeModal('shamModal')">
+<i class="fa-solid fa-xmark"></i>
+</button>
 
-    <div class="modal-icon">
-      <i class="fa-solid fa-money-bill-transfer"></i>
-    </div>
+<div class="modal-icon">
+<i class="fa-solid fa-money-bill-transfer"></i>
+</div>
 
-    <h2>شحن عبر شام كاش</h2>
+<h2>شحن عبر شام كاش</h2>
 
-    <p class="muted">
-      حوّل المبلغ إلى حساب شام كاش التالي، ثم أدخل معلومات التحويل لإرسال طلب الشحن.
-    </p>
+<p class="muted">
+الحد الأدنى للشحن هو 1 دولار.
+أدخل مبلغ الدولار والمبلغ بالليرة السورية ومعلومات التحويل.
+</p>
 
-    <!-- عنوان شام كاش -->
 
-    <div class="payment-address">
+<!-- عنوان شام كاش -->
 
-      <div class="payment-address-title">
-        <i class="fa-solid fa-wallet"></i>
-        حساب شام كاش
-      </div>
+<div class="address-title">
+عنوان / حساب شام كاش
+</div>
 
-      <div class="payment-address-value">
+<div class="payment-address" id="shamAddress">
+ضع عنوان شام كاش هنا
+</div>
 
-        <code id="shamAddress">
-          23f1f2ddf2725dd30eb4f7b9c376c32e
-        </code>
 
-        <button
-          class="copy-address"
-          type="button"
-          onclick="copyPaymentAddress('shamAddress')">
-          نسخ
-        </button>
+<form id="shamForm">
 
-      </div>
+<div class="currency-box">
 
-      <div style="margin-top:8px;font-size:12px;color:#cbb9dc">
+<label class="field">
 
-        اسم صاحب الحساب:
-        <b style="color:#fff">
-          Sabri Mohammad Mohammad
-        </b>
+المبلغ بالدولار
 
-      </div>
+<input
+id="shamAmountUSD"
+type="number"
+min="1"
+step="0.01"
+placeholder="مثلاً 1.00"
+required>
 
-    </div>
+</label>
 
-    <form id="shamForm">
 
-      <label class="field">
+<label class="field">
 
-        المبلغ
+المبلغ بالليرة السورية
 
-        <input
-          id="shamAmount"
-          type="number"
-          min="1"
-          step="0.01"
-          placeholder="مثلاً 10"
-          required>
+<input
+id="shamAmountSYP"
+type="number"
+min="0"
+step="1"
+placeholder="مثلاً 15000"
+required>
 
-      </label>
-
-      <label class="field">
-
-        رقم العملية
-
-        <input
-          id="shamTransaction"
-          type="text"
-          placeholder="أدخل رقم العملية"
-          required>
-
-      </label>
-
-      <label class="field">
-
-        رقم الهاتف
-
-        <input
-          id="shamPhone"
-          type="tel"
-          placeholder="09xxxxxxxx"
-          required>
-
-      </label>
-
-      <button class="submit-btn" type="submit">
-        إرسال طلب الشحن
-      </button>
-
-    </form>
-
-  </div>
+</label>
 
 </div>
+
+
+<label class="field">
+
+رقم العملية
+
+<input
+id="shamTransaction"
+type="text"
+placeholder="أدخل رقم العملية"
+required>
+
+</label>
+
+
+<label class="field">
+
+رقم الهاتف
+
+<input
+id="shamPhone"
+type="tel"
+placeholder="09xxxxxxxx"
+required>
+
+</label>
+
+
+<button class="submit-btn" type="submit">
+إرسال طلب الشحن
+</button>
+
+</form>
+
+</div>
+</div>
+
 
 <!-- نافذة Binance -->
 
-<div
-  class="overlay"
-  id="binanceModal"
-  role="dialog"
-  aria-modal="true"
-  onclick="closeOutside(event,'binanceModal')">
+<div class="overlay" id="binanceModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'binanceModal')">
 
-  <div class="modal">
+<div class="modal">
 
-    <button class="close" type="button" onclick="closeModal('binanceModal')">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
+<button class="close" type="button" onclick="closeModal('binanceModal')">
+<i class="fa-solid fa-xmark"></i>
+</button>
 
-    <div class="modal-icon">
-      <i class="fa-brands fa-bitcoin"></i>
-    </div>
+<div class="modal-icon">
+<i class="fa-brands fa-bitcoin"></i>
+</div>
 
-    <h2>شحن عبر Binance Pay</h2>
+<h2>شحن عبر Binance Pay</h2>
 
-    <p class="muted">
-      حوّل المبلغ عبر Binance Pay إلى المعرّف التالي، ثم أدخل معلومات التحويل.
-    </p>
+<p class="muted">
+الحد الأدنى للشحن هو 1 دولار.
+أدخل معلومات التحويل لإرسال طلب الشحن.
+</p>
 
-    <!-- Binance Pay ID -->
 
-    <div class="payment-address">
+<!-- عنوان Binance -->
 
-      <div class="payment-address-title">
-        <i class="fa-brands fa-bitcoin"></i>
-        Binance Pay ID
-      </div>
+<div class="address-title">
+عنوان / Binance Pay ID
+</div>
 
-      <div class="payment-address-value">
+<div class="payment-address" id="binanceAddress">
+ضع عنوان Binance هنا
+</div>
 
-        <code id="binanceAddress">
-          948735630
-        </code>
 
-        <button
-          class="copy-address"
-          type="button"
-          onclick="copyPaymentAddress('binanceAddress')">
-          نسخ
-        </button>
+<form id="binanceForm">
 
-      </div>
+<label class="field">
 
-    </div>
+المبلغ بالدولار
 
-    <form id="binanceForm">
+<input
+id="binanceAmount"
+type="number"
+min="1"
+step="0.01"
+placeholder="مثلاً 1.00"
+required>
 
-      <label class="field">
+</label>
 
-        المبلغ بالدولار
 
-        <input
-          id="binanceAmount"
-          type="number"
-          min="1"
-          step="0.01"
-          placeholder="مثلاً 10"
-          required>
+<label class="field">
 
-      </label>
+رقم العملية TXID
 
-      <label class="field">
+<input
+id="binanceTxid"
+type="text"
+placeholder="أدخل TXID"
+required>
 
-        رقم العملية TXID
+</label>
 
-        <input
-          id="binanceTxid"
-          type="text"
-          placeholder="أدخل TXID"
-          required>
 
-      </label>
+<label class="field">
 
-      <label class="field">
+Binance ID
 
-        Binance ID
+<input
+id="binanceUser"
+type="text"
+placeholder="أدخل Binance ID"
+required>
 
-        <input
-          id="binanceUser"
-          type="text"
-          placeholder="أدخل Binance ID"
-          required>
+</label>
 
-      </label>
 
-      <button class="submit-btn" type="submit">
-        إرسال طلب الشحن
-      </button>
+<button class="submit-btn" type="submit">
+إرسال طلب الشحن
+</button>
 
-    </form>
-
-  </div>
+</form>
 
 </div>
+</div>
+
 
 <!-- نافذة الأقسام -->
 
-<div
-  class="overlay"
-  id="categoryModal"
-  role="dialog"
-  aria-modal="true"
-  onclick="closeOutside(event,'categoryModal')">
+<div class="overlay" id="categoryModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'categoryModal')">
 
-  <div class="modal">
+<div class="modal">
 
-    <button class="close" type="button" onclick="closeModal('categoryModal')">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
+<button class="close" type="button" onclick="closeModal('categoryModal')">
+<i class="fa-solid fa-xmark"></i>
+</button>
 
-    <div class="modal-icon" id="categoryModalIcon">
-      <i class="fa-solid fa-store"></i>
-    </div>
+<div class="modal-icon" id="categoryModalIcon">
+<i class="fa-solid fa-store"></i>
+</div>
 
-    <h2 id="categoryTitle">الخدمات</h2>
+<h2 id="categoryTitle">
+الخدمات
+</h2>
 
-    <p class="muted" id="categoryDescription">
-      اختر الخدمة التي تريدها.
-    </p>
+<p class="muted" id="categoryDescription">
+اختر الخدمة التي تريدها.
+</p>
 
-    <div id="categoryProducts"></div>
-
-  </div>
+<div id="categoryProducts"></div>
 
 </div>
+</div>
+
 
 <!-- نافذة الرسائل -->
 
-<div
-  class="overlay"
-  id="messageModal"
-  role="dialog"
-  aria-modal="true"
-  onclick="closeOutside(event,'messageModal')">
+<div class="overlay" id="messageModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'messageModal')">
 
-  <div class="modal">
+<div class="modal">
 
-    <button class="close" type="button" onclick="closeModal('messageModal')">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
+<button class="close" type="button" onclick="closeModal('messageModal')">
+<i class="fa-solid fa-xmark"></i>
+</button>
 
-    <div class="modal-icon">
-      <i class="fa-solid fa-circle-info"></i>
-    </div>
+<div class="modal-icon">
+<i class="fa-solid fa-circle-info"></i>
+</div>
 
-    <h2>متجر كردو</h2>
+<h2>متجر كردو</h2>
 
-    <p class="muted" id="messageText"></p>
+<p class="muted" id="messageText"></p>
 
-    <button
-      class="submit-btn"
-      type="button"
-      onclick="closeModal('messageModal')">
-      حسناً
-    </button>
-
-  </div>
+<button class="submit-btn" type="button" onclick="closeModal('messageModal')">
+حسناً
+</button>
 
 </div>
+</div>
+
 
 <script>
 "use strict";
 
-const STORAGE = {
-  balance: "kirdu_balance",
-  user: "kirdu_user",
-  orders: "kirdu_orders"
+
+/*
+=========================================
+إعدادات الدفع
+=========================================
+
+ضع عنوان شام كاش الحقيقي مكان النص:
+"ضع عنوان شام كاش هنا"
+
+وضع Binance Pay ID الحقيقي مكان:
+"ضع عنوان Binance هنا"
+
+لا تضع أي بيانات وهمية.
+*/
+
+const PAYMENT_SETTINGS = {
+
+  shamCashAddress: "ضع عنوان شام كاش هنا",
+
+  binanceAddress: "ضع عنوان Binance هنا"
+
 };
+
+
+const STORAGE = {
+
+  balance: "kirdu_balance",
+
+  user: "kirdu_user",
+
+  orders: "kirdu_orders"
+
+};
+
 
 const categoryData = {
 
   "شحن الألعاب": {
+
     icon: '<i class="fa-solid fa-gamepad"></i>',
+
     description: "اختر لعبة لشحن الرصيد أو العملات.",
+
     products: [
       "Free Fire",
       "PUBG Mobile",
       "Call of Duty Mobile",
       "Mobile Legends"
     ]
+
   },
 
+
   "شحن الرصيد": {
+
     icon: '<i class="fa-solid fa-mobile-screen-button"></i>',
+
     description: "خدمات شحن رصيد الهاتف.",
+
     products: [
       "سيريتل",
       "MTN",
       "باقات الإنترنت"
     ]
+
   },
 
+
   "خدمات سورية": {
+
     icon: "🇸🇾",
+
     description: "الخدمات الرقمية والمحلية السورية.",
+
     products: [
       "خدمات إلكترونية",
       "شحن محلي",
       "بطاقات سورية"
     ]
+
   },
 
+
   "بطاقات رقمية": {
+
     icon: '<i class="fa-solid fa-credit-card"></i>',
+
     description: "بطاقات رقمية وخدمات إلكترونية.",
+
     products: [
       "Google Play",
       "Amazon",
       "Apple Gift Card",
       "Steam"
     ]
+
   },
 
+
   "خدمات صيانة": {
+
     icon: '<i class="fa-solid fa-screwdriver-wrench"></i>',
+
     description: "خدمات صيانة ودعم.",
+
     products: [
       "صيانة برمجية",
       "تثبيت برامج",
       "دعم فني"
     ]
+
   },
 
+
   "خدمات مميزة": {
+
     icon: '<i class="fa-solid fa-crown"></i>',
+
     description: "عروض وخدمات خاصة.",
+
     products: [
       "عضوية VIP",
       "عروض خاصة",
       "خدمات سريعة"
     ]
+
   }
 
 };
 
-function getBalance() {
+
+function getBalance(){
 
   const value = Number(
     localStorage.getItem(STORAGE.balance)
@@ -1711,27 +1667,33 @@ function getBalance() {
   return Number.isFinite(value) && value >= 0
     ? value
     : 0;
+
 }
 
-function updateBalance() {
+
+function updateBalance(){
 
   const el = document.getElementById("balance");
 
-  if (el) {
-    el.textContent = "$ " + getBalance().toFixed(2);
+  if(el){
+
+    el.textContent =
+      "$ " + getBalance().toFixed(2);
+
   }
 
 }
 
-function getUser() {
 
-  try {
+function getUser(){
+
+  try{
 
     return JSON.parse(
       localStorage.getItem(STORAGE.user)
     );
 
-  } catch {
+  }catch{
 
     return null;
 
@@ -1739,19 +1701,21 @@ function getUser() {
 
 }
 
-function getOrders() {
 
-  try {
+function getOrders(){
 
-    const orders = JSON.parse(
-      localStorage.getItem(STORAGE.orders)
-    );
+  try{
+
+    const orders =
+      JSON.parse(
+        localStorage.getItem(STORAGE.orders)
+      );
 
     return Array.isArray(orders)
       ? orders
       : [];
 
-  } catch {
+  }catch{
 
     return [];
 
@@ -1759,7 +1723,8 @@ function getOrders() {
 
 }
 
-function saveOrders(orders) {
+
+function saveOrders(orders){
 
   localStorage.setItem(
     STORAGE.orders,
@@ -1768,98 +1733,59 @@ function saveOrders(orders) {
 
 }
 
-function message(text) {
 
-  document.getElementById("messageText").textContent = text;
+function message(text){
 
-  document
-    .getElementById("messageModal")
-    .classList.add("show");
+  document.getElementById(
+    "messageText"
+  ).textContent = text;
+
+  document.getElementById(
+    "messageModal"
+  ).classList.add("show");
 
 }
 
-function closeModal(id) {
 
-  const modal = document.getElementById(id);
+function closeModal(id){
 
-  if (modal) {
+  const modal =
+    document.getElementById(id);
+
+  if(modal){
+
     modal.classList.remove("show");
+
   }
 
 }
 
-function closeOutside(event, id) {
 
-  if (event.target.id === id) {
+function closeOutside(event,id){
+
+  if(event.target.id === id){
+
     closeModal(id);
+
   }
 
 }
 
-function closeAllModals() {
+
+function closeAllModals(){
 
   document
     .querySelectorAll(".overlay")
-    .forEach(function(modal) {
+    .forEach(function(modal){
+
       modal.classList.remove("show");
+
     });
 
 }
 
-function copyPaymentAddress(id) {
 
-  const element = document.getElementById(id);
-
-  if (!element) return;
-
-  const value = element.textContent.trim();
-
-  if (
-    navigator.clipboard &&
-    window.isSecureContext
-  ) {
-
-    navigator.clipboard
-      .writeText(value)
-      .then(function() {
-        message("تم نسخ عنوان التحويل بنجاح.");
-      })
-      .catch(function() {
-        message("تعذر النسخ تلقائياً، يمكنك نسخ العنوان يدوياً.");
-      });
-
-  } else {
-
-    const textarea = document.createElement("textarea");
-
-    textarea.value = value;
-
-    textarea.style.position = "fixed";
-    textarea.style.opacity = "0";
-
-    document.body.appendChild(textarea);
-
-    textarea.focus();
-    textarea.select();
-
-    try {
-
-      document.execCommand("copy");
-      message("تم نسخ عنوان التحويل بنجاح.");
-
-    } catch {
-
-      message("تعذر النسخ تلقائياً، يمكنك نسخ العنوان يدوياً.");
-
-    }
-
-    textarea.remove();
-
-  }
-
-}
-
-function openAccount() {
+function openAccount(){
 
   closeAllModals();
 
@@ -1874,38 +1800,47 @@ function openAccount() {
   const topLogin =
     document.getElementById("topLogin");
 
-  if (user) {
+
+  if(user){
 
     loggedOut.style.display = "none";
+
     loggedIn.style.display = "block";
 
-    document.getElementById("userName").textContent =
-      user.name;
+    document.getElementById(
+      "userName"
+    ).textContent = user.name;
 
-    document.getElementById("userEmail").textContent =
-      user.email;
+    document.getElementById(
+      "userEmail"
+    ).textContent = user.email;
 
-    document.getElementById("userPhoto").src =
-      user.photo;
+    document.getElementById(
+      "userPhoto"
+    ).src = user.photo;
 
     topLogin.textContent = "حسابي";
 
-  } else {
+  }else{
 
     loggedOut.style.display = "block";
+
     loggedIn.style.display = "none";
 
-    topLogin.textContent = "تسجيل الدخول";
+    topLogin.textContent =
+      "تسجيل الدخول";
 
   }
 
-  document
-    .getElementById("accountModal")
-    .classList.add("show");
+
+  document.getElementById(
+    "accountModal"
+  ).classList.add("show");
 
 }
 
-function loginWithGoogle() {
+
+function loginWithGoogle(){
 
   const user = {
 
@@ -1913,32 +1848,43 @@ function loginWithGoogle() {
 
     email: "demo@kirdu.store",
 
-    photo: "https://www.gravatar.com/avatar/?d=mp"
+    photo:
+      "https://www.gravatar.com/avatar/?d=mp"
 
   };
+
 
   localStorage.setItem(
     STORAGE.user,
     JSON.stringify(user)
   );
 
-  closeModal("accountModal");
-
-  message("تم تسجيل الدخول بنجاح.");
-
-}
-
-function logoutUser() {
-
-  localStorage.removeItem(STORAGE.user);
 
   closeModal("accountModal");
 
-  message("تم تسجيل الخروج.");
+  message(
+    "تم تسجيل الدخول بنجاح."
+  );
 
 }
 
-function showMyOrders() {
+
+function logoutUser(){
+
+  localStorage.removeItem(
+    STORAGE.user
+  );
+
+  closeModal("accountModal");
+
+  message(
+    "تم تسجيل الخروج."
+  );
+
+}
+
+
+function showMyOrders(){
 
   closeAllModals();
 
@@ -1947,7 +1893,8 @@ function showMyOrders() {
 
   const orders = getOrders();
 
-  if (!orders.length) {
+
+  if(!orders.length){
 
     list.innerHTML = `
       <div class="order-item">
@@ -1955,215 +1902,281 @@ function showMyOrders() {
       </div>
     `;
 
-  } else {
+  }else{
 
     list.innerHTML =
       orders
-        .slice()
-        .reverse()
-        .map(function(order) {
-
-          return `
-            <div class="order-item">
-
-              <b>${escapeHTML(order.title)}</b>
-              <br>
-
-              المبلغ:
-              $${Number(order.amount).toFixed(2)}
-
-              <br>
-
-              طريقة الدفع:
-              ${escapeHTML(order.method)}
-
-              <br>
-
-              الحالة:
-
-              <b style="color:#f3ba2f">
-                ${escapeHTML(order.status)}
-              </b>
-
-              <br>
-
-              <small>
-                ${escapeHTML(order.date)}
-              </small>
-
-            </div>
-          `;
-
-        })
-        .join("");
-
-  }
-
-  document
-    .getElementById("ordersModal")
-    .classList.add("show");
-
-}
-
-function addOrder(title, amount, method) {
-
-  const orders = getOrders();
-
-  orders.push({
-
-    title: title,
-
-    amount: Number(amount),
-
-    method: method,
-
-    status: "قيد المراجعة",
-
-    date: new Date().toLocaleString("ar-SY")
-
-  });
-
-  saveOrders(orders);
-
-}
-
-function openRecharge() {
-
-  closeAllModals();
-
-  document
-    .getElementById("rechargeModal")
-    .classList.add("show");
-
-}
-
-function showShamForm() {
-
-  closeAllModals();
-
-  document
-    .getElementById("shamModal")
-    .classList.add("show");
-
-}
-
-function showBinanceForm() {
-
-  closeAllModals();
-
-  document
-    .getElementById("binanceModal")
-    .classList.add("show");
-
-}
-
-function goToCategories() {
-
-  document
-    .getElementById("categories")
-    .scrollIntoView({
-      behavior:"smooth"
-    });
-
-}
-
-function openCategory(category) {
-
-  const data = categoryData[category];
-
-  if (!data) {
-
-    message("الخدمة غير متوفرة حالياً.");
-
-    return;
-
-  }
-
-  closeAllModals();
-
-  document
-    .getElementById("categoryTitle")
-    .textContent = category;
-
-  document
-    .getElementById("categoryDescription")
-    .textContent = data.description;
-
-  document
-    .getElementById("categoryModalIcon")
-    .innerHTML = data.icon;
-
-  document
-    .getElementById("categoryProducts")
-    .innerHTML =
-
-    data.products
-      .map(function(product) {
+      .slice()
+      .reverse()
+      .map(function(order){
 
         return `
-          <button
-            type="button"
-            class="payment-card"
-            onclick="selectService('${product.replace(/'/g, "\\'")}')">
+          <div class="order-item">
 
-            <i
-              class="fa-solid fa-circle-check"
-              style="color:#d52cff">
-            </i>
+            <b>
+              ${escapeHTML(order.title)}
+            </b>
 
-            <span>
+            <br>
 
-              <b>
-                ${escapeHTML(product)}
-              </b>
+            المبلغ بالدولار:
+            $${Number(order.amountUSD).toFixed(2)}
 
-              <br>
+            ${
+              order.amountSYP
+              ? `
+                <br>
+                المبلغ بالليرة:
+                ${Number(order.amountSYP).toLocaleString("ar-SY")} ل.س
+              `
+              : ""
+            }
 
-              <small>
-                اضغط لاختيار هذه الخدمة
-              </small>
+            <br>
 
-            </span>
+            طريقة الدفع:
+            ${escapeHTML(order.method)}
 
-          </button>
+            <br>
+
+            الحالة:
+
+            <b style="color:#f3ba2f">
+              ${escapeHTML(order.status)}
+            </b>
+
+            <br>
+
+            <small>
+              ${escapeHTML(order.date)}
+            </small>
+
+          </div>
         `;
 
       })
       .join("");
 
-  document
-    .getElementById("categoryModal")
-    .classList.add("show");
+  }
+
+
+  document.getElementById(
+    "ordersModal"
+  ).classList.add("show");
 
 }
 
-function selectService(service) {
 
-  closeModal("categoryModal");
+function addOrder(
+  title,
+  amountUSD,
+  method,
+  amountSYP = 0
+){
 
-  message("تم اختيار: " + service);
+  const orders = getOrders();
+
+
+  orders.push({
+
+    title:title,
+
+    amountUSD:Number(amountUSD),
+
+    amountSYP:Number(amountSYP),
+
+    method:method,
+
+    status:"قيد المراجعة",
+
+    date:
+      new Date().toLocaleString("ar-SY")
+
+  });
+
+
+  saveOrders(orders);
 
 }
 
-function searchServices(query) {
 
-  const value =
-    query.trim().toLowerCase();
+function openRecharge(){
 
-  if (!value) {
+  closeAllModals();
 
-    message("اكتب اسم الخدمة التي تبحث عنها.");
+  document.getElementById(
+    "rechargeModal"
+  ).classList.add("show");
+
+}
+
+
+function showShamForm(){
+
+  closeAllModals();
+
+  document.getElementById(
+    "shamAddress"
+  ).textContent =
+    PAYMENT_SETTINGS.shamCashAddress;
+
+
+  document.getElementById(
+    "shamModal"
+  ).classList.add("show");
+
+}
+
+
+function showBinanceForm(){
+
+  closeAllModals();
+
+  document.getElementById(
+    "binanceAddress"
+  ).textContent =
+    PAYMENT_SETTINGS.binanceAddress;
+
+
+  document.getElementById(
+    "binanceModal"
+  ).classList.add("show");
+
+}
+
+
+function goToCategories(){
+
+  document.getElementById(
+    "categories"
+  ).scrollIntoView({
+
+    behavior:"smooth"
+
+  });
+
+}
+
+
+function openCategory(category){
+
+  const data =
+    categoryData[category];
+
+
+  if(!data){
+
+    message(
+      "الخدمة غير متوفرة حالياً."
+    );
 
     return;
 
   }
 
-  for (const category in categoryData) {
+
+  closeAllModals();
+
+
+  document.getElementById(
+    "categoryTitle"
+  ).textContent = category;
+
+
+  document.getElementById(
+    "categoryDescription"
+  ).textContent =
+    data.description;
+
+
+  document.getElementById(
+    "categoryModalIcon"
+  ).innerHTML = data.icon;
+
+
+  document.getElementById(
+    "categoryProducts"
+  ).innerHTML =
+
+    data.products
+    .map(function(product){
+
+      return `
+
+        <button
+          type="button"
+          class="payment-card"
+          onclick="selectService('${product.replace(/'/g,"\\'")}')">
+
+          <i
+            class="fa-solid fa-circle-check"
+            style="color:#d52cff">
+          </i>
+
+          <span>
+
+            <b>
+              ${escapeHTML(product)}
+            </b>
+
+            <br>
+
+            <small>
+              اضغط لاختيار هذه الخدمة
+            </small>
+
+          </span>
+
+        </button>
+
+      `;
+
+    })
+    .join("");
+
+
+  document.getElementById(
+    "categoryModal"
+  ).classList.add("show");
+
+}
+
+
+function selectService(service){
+
+  closeModal("categoryModal");
+
+  message(
+    "تم اختيار: " + service
+  );
+
+}
+
+
+function searchServices(query){
+
+  const value =
+    query.trim().toLowerCase();
+
+
+  if(!value){
+
+    message(
+      "اكتب اسم الخدمة التي تبحث عنها."
+    );
+
+    return;
+
+  }
+
+
+  for(const category in categoryData){
 
     const data =
       categoryData[category];
 
-    if (
+
+    if(
 
       category
         .toLowerCase()
@@ -2171,15 +2184,17 @@ function searchServices(query) {
 
       ||
 
-      data.products.some(function(product) {
+      data.products.some(
+        function(product){
 
-        return product
-          .toLowerCase()
-          .includes(value);
+          return product
+            .toLowerCase()
+            .includes(value);
 
-      })
+        }
+      )
 
-    ) {
+    ){
 
       openCategory(category);
 
@@ -2189,11 +2204,15 @@ function searchServices(query) {
 
   }
 
-  message("لم نجد خدمة مطابقة للبحث.");
+
+  message(
+    "لم نجد خدمة مطابقة للبحث."
+  );
 
 }
 
-function escapeHTML(value) {
+
+function escapeHTML(value){
 
   return String(value)
 
@@ -2209,91 +2228,156 @@ function escapeHTML(value) {
 
 }
 
+
 document.addEventListener(
   "DOMContentLoaded",
-  function() {
+  function(){
 
     updateBalance();
+
 
     document
       .getElementById("searchForm")
       .addEventListener(
         "submit",
-        function(e) {
+        function(e){
 
           e.preventDefault();
 
           searchServices(
-            document
-              .getElementById("searchInput")
-              .value
+            document.getElementById(
+              "searchInput"
+            ).value
           );
 
         }
       );
+
+
+    /*
+    =========================================
+    نموذج شام كاش
+    =========================================
+    */
 
     document
       .getElementById("shamForm")
       .addEventListener(
         "submit",
-        function(e) {
+        function(e){
 
           e.preventDefault();
 
-          const amount =
+
+          const amountUSD =
             Number(
-              document
-                .getElementById("shamAmount")
-                .value
+              document.getElementById(
+                "shamAmountUSD"
+              ).value
             );
 
-          if (!amount || amount <= 0) {
 
-            message("أدخل مبلغاً صحيحاً.");
+          const amountSYP =
+            Number(
+              document.getElementById(
+                "shamAmountSYP"
+              ).value
+            );
+
+
+          /*
+          أقل مبلغ هو 1 دولار
+          */
+
+          if(
+            !Number.isFinite(amountUSD) ||
+            amountUSD < 1
+          ){
+
+            message(
+              "أقل مبلغ للشحن عبر شام كاش هو 1 دولار."
+            );
 
             return;
 
           }
 
+
+          if(
+            !Number.isFinite(amountSYP) ||
+            amountSYP <= 0
+          ){
+
+            message(
+              "أدخل المبلغ بالليرة السورية."
+            );
+
+            return;
+
+          }
+
+
           addOrder(
             "شحن المحفظة - شام كاش",
-            amount,
-            "شام كاش"
+            amountUSD,
+            "شام كاش",
+            amountSYP
           );
+
 
           this.reset();
 
           closeModal("shamModal");
 
+
           message(
-            "تم إرسال طلب شحن شام كاش بنجاح."
+            "تم إرسال طلب شحن شام كاش بنجاح، وسيتم مراجعته."
           );
 
         }
       );
 
+
+    /*
+    =========================================
+    نموذج Binance
+    =========================================
+    */
+
     document
       .getElementById("binanceForm")
       .addEventListener(
         "submit",
-        function(e) {
+        function(e){
 
           e.preventDefault();
 
+
           const amount =
             Number(
-              document
-                .getElementById("binanceAmount")
-                .value
+              document.getElementById(
+                "binanceAmount"
+              ).value
             );
 
-          if (!amount || amount <= 0) {
 
-            message("أدخل مبلغاً صحيحاً.");
+          /*
+          أقل مبلغ Binance = 1$
+          */
+
+          if(
+            !Number.isFinite(amount) ||
+            amount < 1
+          ){
+
+            message(
+              "أقل مبلغ للشحن عبر Binance هو 1 دولار."
+            );
 
             return;
 
           }
+
 
           addOrder(
             "شحن المحفظة - Binance Pay",
@@ -2301,23 +2385,28 @@ document.addEventListener(
             "Binance Pay"
           );
 
+
           this.reset();
 
           closeModal("binanceModal");
 
+
           message(
-            "تم إرسال طلب شحن Binance بنجاح."
+            "تم إرسال طلب شحن Binance بنجاح، وسيتم مراجعته."
           );
 
         }
       );
 
+
     document.addEventListener(
       "keydown",
-      function(e) {
+      function(e){
 
-        if (e.key === "Escape") {
+        if(e.key === "Escape"){
+
           closeAllModals();
+
         }
 
       }
