@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080313">
 <title>Matjar Kirdu | متجر كردو</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -106,18 +107,31 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </head>
 
 <body>
+
 <header class="topbar">
  <button class="menu-btn" aria-label="القائمة" onclick="message('القائمة قيد التجهيز')"><i class="fa-solid fa-bars"></i></button>
+
  <div class="brand">
   <div class="brand-icon"><i class="fa-solid fa-cart-shopping"></i></div>
-  <div><div class="brand-name">Matjar <span>Kirdu</span></div><small>متجر كردو</small></div>
+  <div>
+   <div class="brand-name">Matjar <span>Kirdu</span></div>
+   <small>متجر كردو</small>
+  </div>
  </div>
+
  <button class="login-top" id="topLogin" onclick="openAccount()">تسجيل الدخول</button>
- <button class="bell" aria-label="الإشعارات" onclick="message('لا توجد إشعارات جديدة')"><i class="fa-solid fa-bell"></i><span class="count">3</span></button>
- <button class="wallet" onclick="openRecharge()"><i class="fa-solid fa-wallet"></i> <b id="balance">$ 0.00</b></button>
+
+ <button class="bell" aria-label="الإشعارات" onclick="message('لا توجد إشعارات جديدة')">
+  <i class="fa-solid fa-bell"></i><span class="count">3</span>
+ </button>
+
+ <button class="wallet" onclick="openRecharge()">
+  <i class="fa-solid fa-wallet"></i> <b id="balance">$ 0.00</b>
+ </button>
 </header>
 
 <main class="page">
+
 <section class="hero">
  <div class="hero-copy">
   <p class="welcome">مرحباً بك في</p>
@@ -125,25 +139,39 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <h3>💜 كل ما تحتاجه في مكان واحد</h3>
   <button class="primary-btn" onclick="goToCategories()">ابدأ التسوق الآن <i class="fa-solid fa-cart-shopping"></i></button>
  </div>
+
  <div class="hero-art">
   <div class="crown">♕</div>
-  <div class="platforms"><i class="fa-brands fa-playstation"></i><i class="fa-brands fa-xbox"></i></div>
+  <div class="platforms">
+   <i class="fa-brands fa-playstation"></i>
+   <i class="fa-brands fa-xbox"></i>
+  </div>
+
   <svg class="gamer-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
    <defs>
-    <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b18ff"/><stop offset=".5" stop-color="#230044"/><stop offset="1" stop-color="#080014"/></linearGradient>
-    <linearGradient id="mask"><stop stop-color="#18052b"/><stop offset="1" stop-color="#030008"/></linearGradient>
+    <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0" stop-color="#8b18ff"/>
+     <stop offset=".5" stop-color="#230044"/>
+     <stop offset="1" stop-color="#080014"/>
+    </linearGradient>
+    <linearGradient id="mask">
+     <stop stop-color="#18052b"/>
+     <stop offset="1" stop-color="#030008"/>
+    </linearGradient>
    </defs>
    <path d="M75 400 Q35 315 55 210 Q45 80 145 35 Q245 50 252 170 Q275 290 290 400Z" fill="url(#hood)" stroke="#9e20ff" stroke-width="5"/>
    <path d="M88 205 Q72 85 151 55 Q232 67 236 190 Q220 300 150 318 Q100 285 88 205Z" fill="#090314" stroke="#6210b4" stroke-width="7"/>
    <path d="M77 180 Q65 30 151 30 Q238 30 229 180" fill="none" stroke="#a52bff" stroke-width="18" stroke-linecap="round"/>
    <path d="M77 155 L65 235 Q62 260 92 265 L105 205Z M229 155 L243 235 Q246 260 217 265 L204 205Z" fill="#24004a" stroke="#b42bff" stroke-width="7"/>
-   <circle cx="83" cy="213" r="12" fill="#d000ff"/><circle cx="224" cy="213" r="12" fill="#d000ff"/>
+   <circle cx="83" cy="213" r="12" fill="#d000ff"/>
+   <circle cx="224" cy="213" r="12" fill="#d000ff"/>
    <path d="M105 125 Q150 93 205 125 L193 235 Q155 285 117 235Z" fill="url(#mask)" stroke="#45106f" stroke-width="4"/>
    <path d="M117 166 L140 191 M140 166 L117 191 M167 166 L190 191 M190 166 L167 191" stroke="#ee50ff" stroke-width="7" stroke-linecap="round"/>
    <path d="M124 218 Q154 248 187 218" fill="none" stroke="#d92cff" stroke-width="5"/>
    <path d="M70 285 Q25 305 20 370 L95 400 L150 350 L130 300Z M235 285 Q280 305 287 370 L215 400 L157 350 L180 300Z" fill="url(#hood)" stroke="#7718cf" stroke-width="5"/>
   </svg>
  </div>
+
  <div class="dots"><span></span><span></span><span></span></div>
 </section>
 
@@ -153,12 +181,41 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </form>
 
 <section class="categories" id="categories">
- <button class="category-card" onclick="openCategory('شحن الألعاب')"><div class="category-icon"><i class="fa-solid fa-gamepad"></i></div><div class="category-info"><strong>شحن الألعاب</strong><small>Free Fire - PUBG وغيرها</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
- <button class="category-card" onclick="openCategory('شحن الرصيد')"><div class="category-icon"><i class="fa-solid fa-mobile-screen-button"></i></div><div class="category-info"><strong>شحن الرصيد</strong><small>جميع الشبكات</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
- <button class="category-card" onclick="openCategory('خدمات سورية')"><div class="category-icon">🇸🇾</div><div class="category-info"><strong>خدمات سورية</strong><small>كل الخدمات المحلية</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
- <button class="category-card" onclick="openCategory('بطاقات رقمية')"><div class="category-icon"><i class="fa-solid fa-credit-card"></i></div><div class="category-info"><strong>بطاقات رقمية</strong><small>Google Play - Amazon</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
- <button class="category-card" onclick="openCategory('خدمات صيانة')"><div class="category-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><div class="category-info"><strong>خدمات صيانة</strong><small>بأسعار مناسبة</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
- <button class="category-card vip" onclick="openCategory('خدمات مميزة')"><div class="category-icon"><i class="fa-solid fa-crown"></i></div><div class="category-info"><strong>خدمات مميزة</strong><small>عروض خاصة</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+ <button class="category-card" onclick="openCategory('شحن الألعاب')">
+  <div class="category-icon"><i class="fa-solid fa-gamepad"></i></div>
+  <div class="category-info"><strong>شحن الألعاب</strong><small>Free Fire - PUBG وغيرها</small></div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+ <button class="category-card" onclick="openCategory('شحن الرصيد')">
+  <div class="category-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+  <div class="category-info"><strong>شحن الرصيد</strong><small>جميع الشبكات</small></div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+ <button class="category-card" onclick="openCategory('خدمات سورية')">
+  <div class="category-icon">🇸🇾</div>
+  <div class="category-info"><strong>خدمات سورية</strong><small>كل الخدمات المحلية</small></div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+ <button class="category-card" onclick="openCategory('بطاقات رقمية')">
+  <div class="category-icon"><i class="fa-solid fa-credit-card"></i></div>
+  <div class="category-info"><strong>بطاقات رقمية</strong><small>Google Play - Amazon</small></div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+ <button class="category-card" onclick="openCategory('خدمات صيانة')">
+  <div class="category-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+  <div class="category-info"><strong>خدمات صيانة</strong><small>بأسعار مناسبة</small></div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+ <button class="category-card vip" onclick="openCategory('خدمات مميزة')">
+  <div class="category-icon"><i class="fa-solid fa-crown"></i></div>
+  <div class="category-info"><strong>خدمات مميزة</strong><small>عروض خاصة</small></div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
 </section>
 
 <section class="offer">
@@ -166,6 +223,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  <div><h2>عروض حصرية</h2><p>لا تفوت الفرصة!</p></div>
  <button onclick="message('سيتم إضافة العروض قريباً')">عرض العروض ←</button>
 </section>
+
 <p class="notice" id="notice" role="status">مرحباً بك في متجر كردو</p>
 </main>
 
@@ -184,11 +242,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="modal-icon"><i class="fa-solid fa-user"></i></div>
   <h2 id="accountTitle">حسابي في متجر كردو</h2>
   <p class="muted" id="accountDescription">سجّل الدخول لحفظ طلباتك ومتابعتها</p>
+
   <div id="loggedOut">
    <button class="google-btn" id="googleLoginButton" onclick="loginWithGoogle()">
     <i class="fa-brands fa-google"></i> تسجيل الدخول باستخدام Google
    </button>
   </div>
+
   <div id="loggedIn" style="display:none">
    <div class="user-profile">
     <img id="userPhoto" src="https://www.gravatar.com/avatar/?d=mp" alt="صورة المستخدم">
@@ -219,9 +279,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  <div class="modal">
   <button class="close" onclick="closeModal('rechargeModal')"><i class="fa-solid fa-xmark"></i></button>
   <div class="modal-icon"><i class="fa-solid fa-wallet"></i></div>
-  <h2>شحن المحفظة</h2><p class="muted">اختر وسيلة الدفع المناسبة لك</p>
-  <button class="payment-card" onclick="showShamForm()"><i class="fa-solid fa-money-bill-transfer"></i><span><b>شام كاش</b><br><small>الدفع عبر Sham Cash</small></span></button>
-  <button class="payment-card" onclick="showBinanceForm()"><i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i><span><b>Binance Pay</b><br><small>الدفع عبر Binance Pay - USDT</small></span></button>
+  <h2>شحن المحفظة</h2>
+  <p class="muted">اختر وسيلة الدفع المناسبة لك</p>
+
+  <button class="payment-card" onclick="showShamForm()">
+   <i class="fa-solid fa-money-bill-transfer"></i>
+   <span><b>شام كاش</b><br><small>الدفع عبر Sham Cash</small></span>
+  </button>
+
+  <button class="payment-card" onclick="showBinanceForm()">
+   <i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i>
+   <span><b>Binance Pay</b><br><small>الدفع عبر Binance Pay - USDT</small></span>
+  </button>
+
   <p class="small-note">سيتم إرسال طلب الشحن للمراجعة، ولن يضاف الرصيد تلقائياً قبل التأكد من التحويل.</p>
  </div>
 </div>
@@ -233,19 +303,39 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="modal-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
   <h2>الشحن عبر شام كاش</h2>
   <p class="muted">حوّل المبلغ ثم أدخل بيانات العملية.</p>
+
   <div style="text-align:right;font-size:13px">اسم صاحب الحساب</div>
   <div class="payment-card"><b style="direction:ltr">Sabri Mohammad Mohammad</b></div>
+
   <div style="text-align:right;font-size:13px">معرّف شام كاش</div>
-  <div class="account"><code id="shamId">23f1f2ddf2725dd30eb4f7b9c376c32e</code><button class="copy-btn" onclick="copyText('shamId')">نسخ</button></div>
+  <div class="account">
+   <code id="shamId">23f1f2ddf2725dd30eb4f7b9c376c32e</code>
+   <button class="copy-btn" onclick="copyText('shamId')">نسخ</button>
+  </div>
+
   <form id="shamForm">
    <label class="field">عملة التحويل
-    <select id="currency" required><option value="USD">دولار أمريكي (USD)</option><option value="SYP">ليرة سورية (SYP)</option></select>
+    <select id="currency" required>
+     <option value="USD">دولار أمريكي (USD)</option>
+     <option value="SYP">ليرة سورية (SYP)</option>
+    </select>
    </label>
-   <label class="field">المبلغ المحوّل<input id="amount" type="number" min="1" step="0.01" placeholder="اكتب المبلغ" required></label>
-   <label class="field">رقم العملية / مرجع التحويل<input id="transactionId" type="text" maxlength="100" required></label>
-   <label class="field">ملاحظة (اختياري)<input id="customerNote" type="text" maxlength="250"></label>
+
+   <label class="field">المبلغ المحوّل
+    <input id="amount" type="number" min="1" step="0.01" placeholder="اكتب المبلغ" required>
+   </label>
+
+   <label class="field">رقم العملية / مرجع التحويل
+    <input id="transactionId" type="text" maxlength="100" required>
+   </label>
+
+   <label class="field">ملاحظة (اختياري)
+    <input id="customerNote" type="text" maxlength="250">
+   </label>
+
    <button class="submit-btn" id="submitOrder" type="submit">إرسال طلب الشحن</button>
   </form>
+
   <p class="small-note">لن يضاف الرصيد قبل مراجعة التحويل.</p>
  </div>
 </div>
@@ -257,15 +347,34 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="modal-icon"><i class="fa-brands fa-bitcoin"></i></div>
   <h2>الشحن عبر Binance Pay</h2>
   <p class="muted">حوّل USDT إلى المعرّف التالي ثم أدخل بيانات التحويل.</p>
+
   <div style="text-align:right;font-size:13px">Binance Pay ID</div>
-  <div class="account"><code id="binanceId">948735630</code><button class="copy-btn" onclick="copyText('binanceId')">نسخ</button></div>
-  <div class="payment-card"><i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i><b>عملة التحويل: USDT</b></div>
+  <div class="account">
+   <code id="binanceId">948735630</code>
+   <button class="copy-btn" onclick="copyText('binanceId')">نسخ</button>
+  </div>
+
+  <div class="payment-card">
+   <i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i>
+   <b>عملة التحويل: USDT</b>
+  </div>
+
   <form id="binanceForm">
-   <label class="field">المبلغ المحوّل (USDT)<input id="binanceAmount" type="number" min="0.01" step="0.01" required></label>
-   <label class="field">رقم العملية / مرجع التحويل<input id="binanceTransactionId" type="text" maxlength="100" required></label>
-   <label class="field">ملاحظة (اختياري)<input id="binanceNote" type="text" maxlength="250"></label>
+   <label class="field">المبلغ المحوّل (USDT)
+    <input id="binanceAmount" type="number" min="0.01" step="0.01" required>
+   </label>
+
+   <label class="field">رقم العملية / مرجع التحويل
+    <input id="binanceTransactionId" type="text" maxlength="100" required>
+   </label>
+
+   <label class="field">ملاحظة (اختياري)
+    <input id="binanceNote" type="text" maxlength="250">
+   </label>
+
    <button class="submit-btn" id="submitBinanceOrder" type="submit">إرسال طلب الشحن</button>
   </form>
+
   <p class="small-note">لن يضاف الرصيد قبل التحقق من التحويل.</p>
  </div>
 </div>
@@ -275,6 +384,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
+"use strict";
+
+// إعدادات Firebase
 const firebaseConfig = {
  apiKey:"AIzaSyAV3eOAOtZv0f3Xw9b-rcnR5AVUlH1tStg",
  authDomain:"matjar-kirdu.firebaseapp.com",
@@ -285,319 +397,411 @@ const firebaseConfig = {
  measurementId:"G-S02BGB8P6X"
 };
 
-let db=null;
-let auth=null;
-let firebaseReady=false;
-let currentUser=null;
+let db = null;
+let auth = null;
+let googleProvider = null;
+let firebaseReady = false;
+let currentUser = null;
 
-try{
- if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
- auth=firebase.auth();
- db=firebase.firestore();
- firebaseReady=true;
-}catch(error){
- console.error("Firebase error:",error);
+function message(text) {
+ const notice = document.getElementById('notice');
+ if (notice) notice.textContent = text;
 }
 
-const googleProvider=new firebase.auth.GoogleAuthProvider();
-googleProvider.setCustomParameters({prompt:'select_account'});
-
-function message(text){
- document.getElementById('notice').textContent=text;
-}
-
-function openAccount(){
+function openAccount() {
  document.getElementById('accountModal').classList.add('show');
- document.body.style.overflow='hidden';
+ document.body.style.overflow = 'hidden';
 }
 
-function openRecharge(){
+function openRecharge() {
  document.getElementById('rechargeModal').classList.add('show');
- document.body.style.overflow='hidden';
+ document.body.style.overflow = 'hidden';
 }
 
-function showShamForm(){
- closeModal('rechargeModal');
- if(!currentUser){openAccount();message('سجّل الدخول أولاً لإرسال طلب الشحن');return;}
- document.getElementById('shamModal').classList.add('show');
- document.body.style.overflow='hidden';
+function closeModal(id) {
+ const modal = document.getElementById(id);
+ if (modal) modal.classList.remove('show');
+
+ if (!document.querySelector('.overlay.show')) {
+  document.body.style.overflow = '';
+ }
 }
 
-function showBinanceForm(){
- closeModal('rechargeModal');
- if(!currentUser){openAccount();message('سجّل الدخول أولاً لإرسال طلب الشحن');return;}
- document.getElementById('binanceModal').classList.add('show');
- document.body.style.overflow='hidden';
+function closeOutside(event, id) {
+ if (event.target.id === id) closeModal(id);
 }
 
-function closeModal(id){
- document.getElementById(id).classList.remove('show');
- if(!document.querySelector('.overlay.show')) document.body.style.overflow='';
-}
-
-function closeOutside(event,id){
- if(event.target.id===id)closeModal(id);
-}
-
-function goToCategories(){
+function goToCategories() {
  document.getElementById('categories').scrollIntoView({behavior:'smooth'});
  message('اختر القسم الذي تريد التسوق منه');
 }
 
-function openCategory(name){
- message('اخترت قسم: '+name+' — سيتم عرض المنتجات هنا قريباً');
+function openCategory(name) {
+ message('اخترت قسم: ' + name + ' — سيتم عرض المنتجات هنا قريباً');
 }
 
-function copyText(id){
- const value=document.getElementById(id).textContent.trim();
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(value).then(()=>message('تم النسخ بنجاح')).catch(()=>message('تعذر النسخ، انسخ يدوياً'));
- }else{
+function copyText(id) {
+ const value = document.getElementById(id).textContent.trim();
+
+ if (navigator.clipboard && window.isSecureContext) {
+  navigator.clipboard.writeText(value)
+   .then(() => message('تم النسخ بنجاح'))
+   .catch(() => message('تعذر النسخ، انسخ يدوياً'));
+ } else {
   message('اضغط مطولاً على المعرّف لنسخه');
  }
 }
 
-// تسجيل الدخول بحساب Google
-async function loginWithGoogle(){
- if(!firebaseReady){
-  message('تعذر الاتصال بـ Firebase');
+// تهيئة Firebase
+try {
+ if (!window.firebase) {
+  throw new Error('مكتبات Firebase لم يتم تحميلها');
+ }
+
+ if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+ }
+
+ auth = firebase.auth();
+ db = firebase.firestore();
+
+ googleProvider = new firebase.auth.GoogleAuthProvider();
+ googleProvider.setCustomParameters({prompt:'select_account'});
+
+ auth.languageCode = 'ar';
+ firebaseReady = true;
+
+} catch(error) {
+ console.error('Firebase initialization error:', error);
+ message('تعذر الاتصال بـ Firebase. تحقق من الإنترنت.');
+}
+
+// حفظ بيانات حساب Google
+async function saveUserProfile(user) {
+ if (!db || !user) return;
+
+ await db.collection('users').doc(user.uid).set({
+  uid: user.uid,
+  name: user.displayName || '',
+  email: user.email || '',
+  photo: user.photoURL || '',
+  updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+ }, {merge:true});
+}
+
+// تسجيل الدخول باستخدام Google
+async function loginWithGoogle() {
+ if (!firebaseReady || !auth || !googleProvider) {
+  message('الاتصال بـ Firebase غير جاهز. أعد تحميل الصفحة.');
   return;
  }
 
- const button=document.getElementById('googleLoginButton');
- button.disabled=true;
- button.textContent='جارٍ فتح تسجيل الدخول...';
+ const button = document.getElementById('googleLoginButton');
+ button.disabled = true;
+ button.innerHTML = '<i class="fa-brands fa-google"></i> جارٍ فتح Google...';
 
- try{
-  const result=await auth.signInWithPopup(googleProvider);
-  const user=result.user;
+ try {
+  await auth.signInWithRedirect(googleProvider);
+ } catch(error) {
+  console.error('Google login error:', error);
 
-  await db.collection('users').doc(user.uid).set({
-   uid:user.uid,
-   name:user.displayName||'',
-   email:user.email||'',
-   photo:user.photoURL||'',
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true});
-
-  message('أهلاً بك في متجر كردو ❤️');
- }catch(error){
-  console.error('Google login error:',error);
-  if(error.code==='auth/popup-closed-by-user'){
-   message('أغلقت نافذة تسجيل الدخول');
-  }else if(error.code==='auth/unauthorized-domain'){
-   message('أضف نطاق موقعك إلى Authorized domains في Firebase');
-  }else if(error.code==='auth/popup-blocked'){
-   message('المتصفح منع نافذة الدخول. اسمح بالنوافذ المنبثقة');
-  }else{
-   message('تعذر تسجيل الدخول: '+error.message);
+  if (error.code === 'auth/unauthorized-domain') {
+   message('نطاق الموقع غير مضاف إلى Authorized domains في Firebase.');
+  } else {
+   message('تعذر تسجيل الدخول: ' + error.message);
   }
- }finally{
-  button.disabled=false;
-  button.innerHTML='<i class="fa-brands fa-google"></i> تسجيل الدخول باستخدام Google';
+
+  button.disabled = false;
+  button.innerHTML = '<i class="fa-brands fa-google"></i> تسجيل الدخول باستخدام Google';
  }
 }
 
-// مراقبة حالة الحساب
-auth.onAuthStateChanged(async function(user){
- currentUser=user;
+// استقبال نتيجة Google بعد العودة إلى المتجر
+async function handleGoogleRedirect() {
+ if (!firebaseReady || !auth) return;
 
- const loggedIn=document.getElementById('loggedIn');
- const loggedOut=document.getElementById('loggedOut');
- const topLogin=document.getElementById('topLogin');
+ try {
+  const result = await auth.getRedirectResult();
 
- if(user){
-  loggedIn.style.display='block';
-  loggedOut.style.display='none';
-  topLogin.textContent='حسابي';
-
-  document.getElementById('accountTitle').textContent='أهلاً بك في متجر كردو';
-  document.getElementById('accountDescription').textContent='حسابك متصل بنجاح';
-  document.getElementById('userName').textContent=user.displayName||'مستخدم متجر كردو';
-  document.getElementById('userEmail').textContent=user.email||'';
-  document.getElementById('userPhoto').src=user.photoURL||'https://www.gravatar.com/avatar/?d=mp';
-
-  try{
-   await db.collection('users').doc(user.uid).set({
-    uid:user.uid,
-    name:user.displayName||'',
-    email:user.email||'',
-    photo:user.photoURL||'',
-    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-   },{merge:true});
-  }catch(error){
-   console.error('User profile save error:',error);
+  if (result && result.user) {
+   await saveUserProfile(result.user);
+   message('تم تسجيل الدخول بنجاح ❤️ أهلاً بك في متجر كردو');
   }
- }else{
-  loggedIn.style.display='none';
-  loggedOut.style.display='block';
-  topLogin.textContent='تسجيل الدخول';
-  document.getElementById('accountTitle').textContent='حسابي في متجر كردو';
-  document.getElementById('accountDescription').textContent='سجّل الدخول لحفظ طلباتك ومتابعتها';
- }
-});
 
-async function logoutUser(){
- try{
+ } catch(error) {
+  console.error('Google redirect error:', error);
+
+  if (error.code === 'auth/unauthorized-domain') {
+   message('أضف نطاق موقعك إلى Authorized domains في Firebase.');
+  } else {
+   message('تعذر إكمال تسجيل الدخول: ' + error.message);
+  }
+ }
+}
+
+// مراقبة حالة المستخدم
+if (firebaseReady && auth) {
+
+ auth.onAuthStateChanged(async function(user) {
+  currentUser = user;
+
+  const loggedIn = document.getElementById('loggedIn');
+  const loggedOut = document.getElementById('loggedOut');
+  const topLogin = document.getElementById('topLogin');
+
+  if (user) {
+   loggedIn.style.display = 'block';
+   loggedOut.style.display = 'none';
+   topLogin.textContent = 'حسابي';
+
+   document.getElementById('accountTitle').textContent =
+    'أهلاً بك في متجر كردو';
+
+   document.getElementById('accountDescription').textContent =
+    'حسابك متصل بنجاح';
+
+   document.getElementById('userName').textContent =
+    user.displayName || 'مستخدم متجر كردو';
+
+   document.getElementById('userEmail').textContent =
+    user.email || '';
+
+   document.getElementById('userPhoto').src =
+    user.photoURL || 'https://www.gravatar.com/avatar/?d=mp';
+
+   try {
+    await saveUserProfile(user);
+   } catch(error) {
+    console.error('User profile save error:', error);
+   }
+
+  } else {
+   loggedIn.style.display = 'none';
+   loggedOut.style.display = 'block';
+   topLogin.textContent = 'تسجيل الدخول';
+
+   document.getElementById('accountTitle').textContent =
+    'حسابي في متجر كردو';
+
+   document.getElementById('accountDescription').textContent =
+    'سجّل الدخول لحفظ طلباتك ومتابعتها';
+  }
+ });
+
+ handleGoogleRedirect();
+}
+
+// تسجيل الخروج
+async function logoutUser() {
+ if (!auth) return;
+
+ try {
   await auth.signOut();
   closeModal('accountModal');
   message('تم تسجيل الخروج بنجاح');
- }catch(error){
+ } catch(error) {
+  console.error(error);
   message('تعذر تسجيل الخروج');
  }
 }
 
+// فتح نموذج شام كاش
+function showShamForm() {
+ closeModal('rechargeModal');
+
+ if (!currentUser) {
+  openAccount();
+  message('سجّل الدخول أولاً لإرسال طلب الشحن');
+  return;
+ }
+
+ document.getElementById('shamModal').classList.add('show');
+ document.body.style.overflow = 'hidden';
+}
+
+// فتح نموذج Binance
+function showBinanceForm() {
+ closeModal('rechargeModal');
+
+ if (!currentUser) {
+  openAccount();
+  message('سجّل الدخول أولاً لإرسال طلب الشحن');
+  return;
+ }
+
+ document.getElementById('binanceModal').classList.add('show');
+ document.body.style.overflow = 'hidden';
+}
+
 // عرض طلبات المستخدم
-async function showMyOrders(){
- if(!currentUser){
+async function showMyOrders() {
+ if (!currentUser) {
   openAccount();
   message('سجّل الدخول أولاً لمشاهدة طلباتك');
   return;
  }
 
  closeModal('accountModal');
+
  document.getElementById('ordersModal').classList.add('show');
- document.body.style.overflow='hidden';
+ document.body.style.overflow = 'hidden';
 
- const list=document.getElementById('ordersList');
- list.textContent='جارٍ تحميل الطلبات...';
+ const list = document.getElementById('ordersList');
+ list.textContent = 'جارٍ تحميل الطلبات...';
 
- try{
-  const snapshot=await db.collection('orders')
-   .where('userId','==',currentUser.uid)
+ try {
+  const snapshot = await db.collection('orders')
+   .where('userId', '==', currentUser.uid)
    .get();
 
-  list.innerHTML='';
+  list.innerHTML = '';
 
-  if(snapshot.empty){
-   list.textContent='ليس لديك طلبات حتى الآن.';
+  if (snapshot.empty) {
+   list.textContent = 'ليس لديك طلبات حتى الآن.';
    return;
   }
 
-  const orders=[];
-  snapshot.forEach(doc=>{
-   orders.push({id:doc.id,...doc.data()});
+  const orders = [];
+
+  snapshot.forEach(doc => {
+   orders.push({id:doc.id, ...doc.data()});
   });
 
-  orders.sort((a,b)=>{
-   const at=a.createdAt?.toMillis?.()||0;
-   const bt=b.createdAt?.toMillis?.()||0;
-   return bt-at;
+  orders.sort((a,b) => {
+   const at = a.createdAt && a.createdAt.toMillis
+    ? a.createdAt.toMillis() : 0;
+   const bt = b.createdAt && b.createdAt.toMillis
+    ? b.createdAt.toMillis() : 0;
+   return bt - at;
   });
 
-  orders.forEach(order=>{
-   const item=document.createElement('div');
-   item.className='order-item';
+  orders.forEach(order => {
+   const item = document.createElement('div');
+   item.className = 'order-item';
 
-   const status={
+   const status = {
     pending:'قيد المراجعة',
     approved:'تمت الموافقة',
     rejected:'مرفوض'
-   }[order.status]||'قيد المراجعة';
+   }[order.status] || 'قيد المراجعة';
 
-   const title=document.createElement('b');
-   title.textContent=order.paymentMethod||'طلب شحن';
+   const title = document.createElement('b');
+   title.textContent = order.paymentMethod || 'طلب شحن';
 
-   const details=document.createElement('p');
-   details.textContent='المبلغ: '+order.amount+' '+(order.currency||'')+' | الحالة: '+status;
+   const details = document.createElement('p');
+   details.textContent =
+    'المبلغ: ' + (order.amount || 0) + ' ' +
+    (order.currency || '') + ' | الحالة: ' + status;
 
-   const number=document.createElement('small');
-   number.textContent='رقم الطلب: '+order.id;
+   const number = document.createElement('small');
+   number.textContent = 'رقم الطلب: ' + order.id;
 
-   item.append(title,details,number);
+   item.append(title, details, number);
    list.appendChild(item);
   });
 
- }catch(error){
-  console.error(error);
-  list.textContent='تعذر تحميل الطلبات. تحقق من قواعد Firestore.';
+ } catch(error) {
+  console.error('Orders loading error:', error);
+  list.textContent = 'تعذر تحميل الطلبات. تحقق من قواعد Firestore.';
  }
 }
 
-// إرسال الطلبات: لا يوجد دخول مجهول
-async function sendOrder(orderData,button,form,messageText){
- if(!firebaseReady||!db||!auth){
+// إرسال طلب الشحن
+async function sendOrder(orderData, button, form, messageText) {
+ if (!firebaseReady || !db || !auth) {
   message('تعذر الاتصال بقاعدة البيانات');
   return;
  }
 
- const user=auth.currentUser;
+ const user = auth.currentUser;
 
- if(!user){
+ if (!user) {
   message('يجب تسجيل الدخول باستخدام Google أولاً');
   openAccount();
   return;
  }
 
- button.disabled=true;
- button.textContent='جارٍ إرسال الطلب...';
+ button.disabled = true;
+ button.textContent = 'جارٍ إرسال الطلب...';
 
- try{
-  orderData.userId=user.uid;
-  orderData.userName=user.displayName||'';
-  orderData.userEmail=user.email||'';
-  orderData.status='pending';
-  orderData.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+ try {
+  const safeOrder = {
+   ...orderData,
+   userId: user.uid,
+   userName: user.displayName || '',
+   userEmail: user.email || '',
+   status: 'pending',
+   createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
 
-  const docRef=await db.collection('orders').add(orderData);
+  const docRef = await db.collection('orders').add(safeOrder);
 
   form.reset();
-  closeModal(form.id==='shamForm'?'shamModal':'binanceModal');
-  message(messageText+' رقم الطلب: '+docRef.id+' — بانتظار المراجعة');
 
- }catch(error){
-  console.error('Order submission error:',error);
+  closeModal(
+   form.id === 'shamForm' ? 'shamModal' : 'binanceModal'
+  );
 
-  if(error.code==='permission-denied'){
-   message('صلاحيات Firestore تمنع الإرسال. يجب مراجعة قواعد قاعدة البيانات.');
-  }else{
-   message('لم يتم إرسال الطلب. تحقق من الإنترنت وحاول مجدداً');
+  message(messageText + ' رقم الطلب: ' + docRef.id + ' — بانتظار المراجعة');
+
+ } catch(error) {
+  console.error('Order submission error:', error);
+
+  if (error.code === 'permission-denied') {
+   message('صلاحيات Firestore تمنع الإرسال. راجع قواعد قاعدة البيانات.');
+  } else {
+   message('لم يتم إرسال الطلب. تحقق من الإنترنت وحاول مجدداً.');
   }
- }finally{
-  button.disabled=false;
-  button.textContent='إرسال طلب الشحن';
+
+ } finally {
+  button.disabled = false;
+  button.textContent = 'إرسال طلب الشحن';
  }
 }
 
-document.getElementById('shamForm').addEventListener('submit',async function(e){
+// نموذج شام كاش
+document.getElementById('shamForm').addEventListener('submit', async function(e) {
  e.preventDefault();
 
- const amount=Number(document.getElementById('amount').value);
- const currency=document.getElementById('currency').value;
- const transactionId=document.getElementById('transactionId').value.trim();
- const customerNote=document.getElementById('customerNote').value.trim();
+ const amount = Number(document.getElementById('amount').value);
+ const currency = document.getElementById('currency').value;
+ const transactionId = document.getElementById('transactionId').value.trim();
+ const customerNote = document.getElementById('customerNote').value.trim();
 
- if(!Number.isFinite(amount)||amount<=0){
+ if (!Number.isFinite(amount) || amount <= 0) {
   message('أدخل مبلغاً صحيحاً أكبر من صفر');
   return;
  }
- if(transactionId.length<3){
+
+ if (transactionId.length < 3) {
   message('أدخل رقم العملية بشكل صحيح');
   return;
  }
 
  await sendOrder({
   paymentMethod:'Sham Cash',
-  accountName:'Sabri Mohammad Mohammad',
-  currency,
-  amount,
-  transactionId,
-  customerNote
- },document.getElementById('submitOrder'),this,'تم إرسال طلب شام كاش بنجاح.');
+  currency:currency,
+  amount:amount,
+  transactionId:transactionId,
+  customerNote:customerNote
+ }, document.getElementById('submitOrder'), this,
+ 'تم إرسال طلب شام كاش بنجاح.');
 });
 
-document.getElementById('binanceForm').addEventListener('submit',async function(e){
+// نموذج Binance Pay
+document.getElementById('binanceForm').addEventListener('submit', async function(e) {
  e.preventDefault();
 
- const amount=Number(document.getElementById('binanceAmount').value);
- const transactionId=document.getElementById('binanceTransactionId').value.trim();
- const customerNote=document.getElementById('binanceNote').value.trim();
+ const amount = Number(document.getElementById('binanceAmount').value);
+ const transactionId = document.getElementById('binanceTransactionId').value.trim();
+ const customerNote = document.getElementById('binanceNote').value.trim();
 
- if(!Number.isFinite(amount)||amount<=0){
+ if (!Number.isFinite(amount) || amount <= 0) {
   message('أدخل مبلغ USDT صحيحاً أكبر من صفر');
   return;
  }
- if(transactionId.length<3){
+
+ if (transactionId.length < 3) {
   message('أدخل رقم مرجع التحويل بشكل صحيح');
   return;
  }
@@ -606,23 +810,31 @@ document.getElementById('binanceForm').addEventListener('submit',async function(
   paymentMethod:'Binance Pay',
   paymentId:'948735630',
   currency:'USDT',
-  amount,
-  transactionId,
-  customerNote
- },document.getElementById('submitBinanceOrder'),this,'تم إرسال طلب Binance Pay بنجاح.');
+  amount:amount,
+  transactionId:transactionId,
+  customerNote:customerNote
+ }, document.getElementById('submitBinanceOrder'), this,
+ 'تم إرسال طلب Binance Pay بنجاح.');
 });
 
-document.getElementById('searchForm').addEventListener('submit',function(e){
+// البحث
+document.getElementById('searchForm').addEventListener('submit', function(e) {
  e.preventDefault();
- const term=document.getElementById('searchInput').value.trim();
- message(term?'البحث عن: '+term:'اكتب اسم الخدمة التي تبحث عنها');
+
+ const term = document.getElementById('searchInput').value.trim();
+
+ message(term ? 'البحث عن: ' + term : 'اكتب اسم الخدمة التي تبحث عنها');
 });
 
-document.addEventListener('keydown',function(e){
- if(e.key==='Escape'){
-  document.querySelectorAll('.overlay.show').forEach(el=>closeModal(el.id));
+// إغلاق النوافذ بزر Escape
+document.addEventListener('keydown', function(e) {
+ if (e.key === 'Escape') {
+  document.querySelectorAll('.overlay.show').forEach(el => {
+   closeModal(el.id);
+  });
  }
 });
 </script>
+
 </body>
 </html>
