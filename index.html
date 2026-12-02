@@ -1,180 +1,700 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080511">
-  <title>Matjar Kirdu | متجر كردو</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080313">
+<title>Matjar Kirdu | متجر كردو</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
 *{box-sizing:border-box}
-:root{--bg:#07040f;--panel:#10091e;--purple:#a000ff;--pink:#d52cff;--text:#fff;--muted:#c9bddb}
-body{margin:0;background:radial-gradient(ellipse at 50% 0,#19052c 0,#080511 45%,#05030a 100%);color:var(--text);font-family:"Cairo",Arial,sans-serif;padding-bottom:105px}
+:root{
+ --bg:#07040e;
+ --panel:#10091e;
+ --purple:#a000ff;
+ --pink:#d52cff;
+ --white:#fff;
+ --muted:#d3c6e5;
+}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at 50% 0,#19052c,#080511 55%,#030207);
+ color:white;
+ font-family:'Cairo',Arial,sans-serif;
+ padding-bottom:110px;
+}
 button,input{font:inherit}
 button{color:inherit;cursor:pointer}
-.topbar{height:118px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;max-width:1100px;margin:auto}
-.icon-btn{border:0;background:transparent;font-size:32px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-cart{font-size:52px;color:#d000ff;filter:drop-shadow(0 0 12px #a000ff)}
-.brand strong{font-size:clamp(17px,4vw,29px);white-space:nowrap}
-.brand strong span{color:#bd20ff}
-.brand small{display:block;text-align:center;font-size:15px;color:#eee}
-.notification{position:relative;font-size:27px}
-.notification i,.bottom-nav i{position:absolute;background:#f0184b;color:white;border-radius:50%;font-style:normal;font-size:12px;padding:2px 7px;top:2px;right:0}
-.wallet{background:linear-gradient(120deg,#29004f,#7500d9);border:1px solid #d72cff;border-radius:17px;padding:12px 14px;box-shadow:0 0 16px #a000ff;font-size:18px;white-space:nowrap}
-.page{width:min(100% - 28px,1000px);margin:auto}
-.hero{position:relative;overflow:hidden;min-height:330px;border:2px solid #c02bff;border-radius:30px;background:radial-gradient(circle at 75% 50%,#400078 0,#16002d 42%,#080511 75%);box-shadow:0 0 18px #9d00ff,inset 0 0 28px #6900a8;display:flex;align-items:center;padding:24px}
-.hero:before,.hero:after{content:"";position:absolute;width:220px;height:420px;transform:rotate(35deg);border:15px solid #9b00ff;opacity:.22;filter:blur(5px)}
-.hero:before{left:-140px;top:-120px}.hero:after{right:-160px;bottom:-200px}
-.hero-copy{position:relative;z-index:2;width:62%;text-align:center}
-.hero-copy p{font-size:25px;font-weight:800;margin:0 0 8px}
-.hero h1{font-size:clamp(38px,8vw,68px);margin:0;line-height:1.25;font-weight:900}
-.hero h1 span{color:#b600ff;text-shadow:0 0 20px #a000ff}
-.hero h3{font-size:18px;margin:8px 0 22px}
-.primary-btn,.offer button{border:1px solid #f1aaff;background:linear-gradient(110deg,#8b00e8,#d000ff);border-radius:40px;padding:12px 24px;font-weight:800;box-shadow:0 0 18px #b000ff}
-.hero-art{position:absolute;right:3%;top:8%;height:82%;width:36%;display:flex;align-items:center;justify-content:center;flex-direction:column;filter:drop-shadow(0 0 18px #a000ff)}
-.gamer{font-size:clamp(95px,20vw,180px);line-height:1}
-.crown{font-size:55px;color:#ff39ff;transform:rotate(-18deg);align-self:flex-start}
-.platforms{font-size:28px;margin-top:5px}
-.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:12px}
-.dots b,.dots i{width:16px;height:16px;border-radius:50%;background:#6d6480;border:2px solid #fff}
-.dots b{background:#a000ff}
-.search{display:flex;margin:22px 0 26px;border:1px solid #8d50c1;border-radius:50px;background:#171224;box-shadow:0 0 12px #5e1689;padding:5px}
-.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px 20px;font-size:19px;text-align:right}
-.search button{width:65px;height:65px;border:0;border-radius:50%;background:linear-gradient(135deg,#a000ff,#5200b5);font-size:43px;line-height:1;box-shadow:0 0 15px #9e00ff}
-.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.category-card{min-height:145px;position:relative;display:flex;align-items:center;gap:10px;text-align:right;padding:14px 12px;border:1px solid #bd35ff;border-radius:23px;background:radial-gradient(ellipse at 15% 50%,#31005d,#10091e 65%);box-shadow:inset 0 0 18px #460078,0 0 10px #7300b5;overflow:hidden}
-.category-card strong{display:block;font-size:clamp(17px,4vw,25px);font-weight:900}
-.category-card small{display:block;color:#d5c9e2;font-size:clamp(11px,2.8vw,15px);margin-top:5px}
-.category-icon{font-size:clamp(37px,9vw,67px);min-width:62px;text-align:center;filter:drop-shadow(0 0 8px #a000ff)}
-.arrow{position:absolute;left:10px;bottom:10px;width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e000ff,#6900ca);border:1px solid #ed9bff;font-size:38px;line-height:30px;box-shadow:0 0 12px #9d00ff}
-.vip{border-color:#e9b34c;background:radial-gradient(ellipse at 20% 50%,#513000,#120c16 70%)}
-.offer{margin:22px 0 18px;min-height:125px;padding:12px 18px;border:1px solid #b52bff;border-radius:24px;background:linear-gradient(100deg,#230044,#10071c);box-shadow:0 0 14px #7e00bd;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.gift{font-size:clamp(45px,12vw,85px)}
-.offer h2{font-size:clamp(20px,5vw,30px);margin:0}.offer p{color:#e05bff;margin:0;font-weight:800}
-.offer button{font-size:14px;padding:10px 14px;white-space:nowrap}
-.notice{text-align:center;color:#bba8ce;font-size:13px;min-height:20px}
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;height:88px;background:rgba(8,5,18,.96);border-top:1px solid #5d247d;display:flex;justify-content:space-around;align-items:center;padding:5px 4px calc(5px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
-.bottom-nav button{position:relative;border:0;background:transparent;color:#eee;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;min-width:17%}
-.bottom-nav button span{font-size:27px;line-height:1.2}
-.bottom-nav button.active{color:#d52cff;font-weight:900}
-.bottom-nav .nav-wallet span{background:radial-gradient(circle,#b900ff,#48008b);border:1px solid #e38aff;border-radius:50%;width:60px;height:60px;display:grid;place-items:center;margin-top:-32px;box-shadow:0 0 18px #b000ff;font-size:30px}
-@media(min-width:700px){.hero{min-height:390px}.category-card{min-height:175px}.bottom-nav{height:80px}.bottom-nav button{font-size:14px}}
-@media(max-width:370px){.topbar{padding:8px}.brand-cart{font-size:38px}.wallet{font-size:14px;padding:9px}.hero{min-height:300px;padding:12px}.hero-art{right:0}.category-card{min-height:128px;padding:8px 5px;gap:3px}.category-icon{min-width:45px}.arrow{width:37px;height:37px}}
+button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offset:3px}
 
-  </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <script>
-const notice = document.getElementById("notice");
-const showMessage = (message) => {
-  notice.textContent = message;
-};
+/* HEADER */
+.topbar{
+ max-width:1100px;
+ margin:auto;
+ height:115px;
+ padding:12px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+.menu-btn,.bell{
+ background:none;
+ border:0;
+ font-size:29px;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.brand-icon{
+ font-size:58px;
+ color:#d000ff;
+ filter:drop-shadow(0 0 12px #a000ff);
+}
+.brand-name{
+ font-size:clamp(18px,4vw,29px);
+ font-weight:900;
+ white-space:nowrap;
+}
+.brand-name span{color:#c000ff}
+.brand small{
+ display:block;
+ text-align:center;
+ font-size:15px;
+ color:#eee;
+}
+.bell{position:relative}
+.count{
+ position:absolute;
+ top:-5px;
+ right:-7px;
+ background:#ed174a;
+ border-radius:50%;
+ width:25px;
+ height:25px;
+ display:grid;
+ place-items:center;
+ font-size:13px;
+}
+.wallet{
+ background:linear-gradient(120deg,#29004f,#7600dc);
+ border:1px solid #e050ff;
+ border-radius:19px;
+ padding:13px 15px;
+ box-shadow:0 0 18px #9700ff;
+ font-size:19px;
+ white-space:nowrap;
+}
 
-document.getElementById("searchForm").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const term = document.getElementById("searchInput").value.trim();
-  showMessage(term ? `نتائج البحث عن: ${term} — أضف المنتجات لعرضها هنا.` : "اكتب اسم الخدمة التي تبحث عنها.");
-});
+/* MAIN */
+.page{
+ width:min(100% - 36px,1000px);
+ margin:auto;
+}
 
-document.querySelectorAll(".category-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    const title = card.querySelector("strong").textContent;
-    showMessage(`اخترت قسم: ${title}. سنضيف منتجات هذا القسم في الخطوة التالية.`);
-  });
-});
+/* HERO */
+.hero{
+ min-height:390px;
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ border:2px solid #d02aff;
+ border-radius:31px;
+ background:
+ radial-gradient(ellipse at 75% 45%,#37006c 0%,#160025 45%,#080311 80%);
+ box-shadow:0 0 20px #a000ff,inset 0 0 35px #6500a8;
+ padding:25px;
+}
+.hero:before,.hero:after{
+ content:"";
+ position:absolute;
+ width:260px;
+ height:500px;
+ border:15px solid #a000ff;
+ transform:rotate(40deg);
+ filter:blur(4px);
+ opacity:.28;
+}
+.hero:before{left:-190px;top:-180px}
+.hero:after{right:-210px;bottom:-230px}
+.hero-copy{
+ position:relative;
+ z-index:2;
+ width:62%;
+ text-align:center;
+}
+.hero-copy .welcome{
+ font-size:27px;
+ font-weight:900;
+ margin:0 0 5px;
+}
+.hero h1{
+ font-size:clamp(40px,8vw,75px);
+ line-height:1.25;
+ margin:0;
+ font-weight:900;
+}
+.hero h1 span{
+ color:#bd00ff;
+ text-shadow:0 0 22px #b000ff;
+}
+.hero-copy h3{
+ font-size:20px;
+ margin:10px 0 25px;
+}
+.primary-btn{
+ border:1px solid #f3b0ff;
+ background:linear-gradient(110deg,#8500eb,#d000ff);
+ border-radius:45px;
+ padding:15px 27px;
+ font-size:19px;
+ font-weight:900;
+ box-shadow:0 0 20px #b000ff;
+ transition:.2s;
+}
+.primary-btn:active{transform:scale(.96)}
 
-document.getElementById("shopNow").addEventListener("click", () => {
-  document.getElementById("categories").scrollIntoView({ behavior: "smooth" });
-  showMessage("اختر القسم الذي تريد التسوق منه.");
-});
+/* GAMER ILLUSTRATION */
+.hero-art{
+ position:absolute;
+ z-index:1;
+ right:1%;
+ bottom:0;
+ width:43%;
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.gamer-svg{
+ width:100%;
+ max-width:380px;
+ height:100%;
+ filter:drop-shadow(0 0 17px #a000ff);
+}
+.crown{
+ position:absolute;
+ top:8%;
+ left:4%;
+ color:#e83bff;
+ font-size:65px;
+ transform:rotate(-15deg);
+ text-shadow:0 0 15px #d000ff;
+}
+.platforms{
+ position:absolute;
+ top:29%;
+ left:-4%;
+ font-size:35px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+.dots{
+ position:absolute;
+ bottom:12px;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ z-index:3;
+}
+.dots span{
+ width:19px;
+ height:19px;
+ border-radius:50%;
+ background:#61566f;
+ border:2px solid #fff;
+}
+.dots span:first-child{
+ background:#ae00ff;
+ box-shadow:0 0 12px #c000ff;
+}
 
-document.getElementById("walletButton").addEventListener("click", () => {
-  showMessage("المحفظة ظاهرة للتصميم فقط حالياً، وتحتاج ربطاً آمناً بقاعدة بيانات قبل استخدامها فعلياً.");
-});
+/* SEARCH */
+.search{
+ display:flex;
+ margin:25px 0;
+ padding:5px;
+ border:1px solid #8c43c2;
+ border-radius:50px;
+ background:#171224;
+ box-shadow:0 0 15px #6e168e;
+}
+.search input{
+ flex:1;
+ min-width:0;
+ background:transparent;
+ border:0;
+ outline:0;
+ color:white;
+ text-align:right;
+ padding:12px 20px;
+ font-size:19px;
+}
+.search button{
+ width:68px;
+ height:68px;
+ border:0;
+ border-radius:50%;
+ background:linear-gradient(135deg,#a000ff,#5100b8);
+ box-shadow:0 0 18px #a000ff;
+ font-size:29px;
+}
 
-document.getElementById("offersButton").addEventListener("click", () => {
-  showMessage("لا توجد عروض مضافة حالياً. يمكنك إضافة العروض من لوحة إدارة المتجر لاحقاً.");
-});
+/* CATEGORY CARDS */
+.categories{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+.category-card{
+ min-height:175px;
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ text-align:right;
+ padding:13px 10px;
+ border:1px solid #c02cff;
+ border-radius:23px;
+ background:
+ radial-gradient(ellipse at 15% 50%,#3c006d,#11091e 70%);
+ box-shadow:inset 0 0 20px #450078,0 0 12px #8500cc;
+ transition:.2s;
+}
+.category-card:active{transform:scale(.97)}
+.category-icon{
+ width:42%;
+ min-width:65px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:clamp(42px,9vw,78px);
+ filter:drop-shadow(0 0 12px #a000ff);
+}
+.category-info{flex:1;min-width:0}
+.category-info strong{
+ display:block;
+ font-size:clamp(17px,4vw,27px);
+ font-weight:900;
+}
+.category-info small{
+ display:block;
+ color:#ded1ed;
+ font-size:clamp(11px,2.7vw,16px);
+ margin-top:6px;
+}
+.arrow{
+ position:absolute;
+ left:10px;
+ bottom:10px;
+ width:48px;
+ height:48px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#e000ff,#6700c9);
+ border:1px solid #ed9bff;
+ font-size:27px;
+ box-shadow:0 0 14px #a000ff;
+}
+.vip{
+ border-color:#e8ae46;
+ background:radial-gradient(ellipse at 15% 50%,#593600,#150e16 75%);
+}
+.vip .category-icon{filter:drop-shadow(0 0 12px #ffb900)}
 
-document.querySelectorAll(".bottom-nav button").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".bottom-nav button").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    showMessage(`قسم ${button.textContent.trim()} قيد التجهيز.`);
-  });
-});
+/* OFFER */
+.offer{
+ margin:23px 0 15px;
+ min-height:135px;
+ padding:15px 20px;
+ border:1px solid #bd35ff;
+ border-radius:25px;
+ background:
+ radial-gradient(ellipse at 20% 50%,#43006f,#10051d 75%);
+ box-shadow:0 0 15px #8400c2;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+.gift{
+ font-size:clamp(50px,12vw,95px);
+ filter:drop-shadow(0 0 15px #b000ff);
+}
+.offer h2{
+ font-size:clamp(21px,5vw,33px);
+ margin:0;
+}
+.offer p{
+ color:#e15bff;
+ font-weight:900;
+ margin:0;
+}
+.offer button{
+ background:linear-gradient(110deg,#8500e8,#d000ff);
+ border:1px solid #ed9cff;
+ border-radius:40px;
+ padding:12px 18px;
+ font-weight:900;
+ white-space:nowrap;
+ box-shadow:0 0 15px #9c00ff;
+}
+.notice{
+ text-align:center;
+ color:#cbb9dc;
+ font-size:14px;
+ min-height:22px;
+}
 
-  </script>
+/* BOTTOM NAVIGATION */
+.bottom-nav{
+ position:fixed;
+ z-index:20;
+ bottom:0;
+ left:0;
+ right:0;
+ height:94px;
+ padding:7px 3px calc(7px + env(safe-area-inset-bottom));
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ background:rgba(7,4,16,.97);
+ border-top:1px solid #64218d;
+ backdrop-filter:blur(15px);
+}
+.bottom-nav button{
+ position:relative;
+ border:0;
+ background:none;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:3px;
+ min-width:17%;
+ font-size:13px;
+ color:#eee;
+}
+.bottom-nav button span{
+ font-size:29px;
+ line-height:1.2;
+}
+.bottom-nav button.active{
+ color:#d52cff;
+ font-weight:900;
+}
+.bottom-nav .nav-wallet span{
+ width:70px;
+ height:70px;
+ margin-top:-40px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ border:1px solid #e7a0ff;
+ background:radial-gradient(circle,#c000ff,#480080);
+ box-shadow:0 0 20px #b000ff;
+ font-size:32px;
+}
+.bottom-nav .count{
+ top:-5px;
+ right:13px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+ .topbar{
+  height:115px;
+  padding:10px 12px;
+  gap:7px;
+ }
+ .brand-icon{font-size:43px}
+ .brand{gap:5px}
+ .brand small{font-size:13px}
+ .wallet{font-size:15px;padding:11px 10px}
+ .menu-btn,.bell{font-size:25px}
+ .page{width:calc(100% - 28px)}
+ .hero{
+  min-height:390px;
+  padding:16px 10px;
+ }
+ .hero-copy{
+  width:66%;
+  margin-left:auto;
+ }
+ .hero-copy .welcome{font-size:22px}
+ .hero h1{font-size:clamp(37px,9vw,54px)}
+ .hero-copy h3{font-size:16px}
+ .primary-btn{font-size:16px;padding:13px 17px}
+ .hero-art{width:44%;right:-3%}
+ .crown{font-size:43px}
+ .platforms{font-size:27px}
+ .search button{width:62px;height:62px}
+ .category-card{
+  min-height:150px;
+  padding:9px 6px;
+  gap:3px;
+ }
+ .category-icon{min-width:50px}
+ .arrow{width:42px;height:42px;font-size:25px}
+ .offer{padding:12px;min-height:120px}
+ .offer button{font-size:13px;padding:10px}
+ .bottom-nav{height:90px}
+}
+@media(max-width:370px){
+ .topbar{padding:7px}
+ .brand-icon{font-size:34px}
+ .brand-name{font-size:15px}
+ .brand small{font-size:11px}
+ .wallet{font-size:13px;padding:9px 7px}
+ .hero{min-height:340px}
+ .hero-copy{width:68%}
+ .hero-copy .welcome{font-size:19px}
+ .hero h1{font-size:35px}
+ .hero-copy h3{font-size:14px}
+ .primary-btn{font-size:14px;padding:11px}
+ .category-card{min-height:130px}
+ .category-info strong{font-size:16px}
+ .category-info small{font-size:10px}
+ .category-icon{min-width:43px;font-size:39px}
+ .arrow{width:35px;height:35px}
+ .bottom-nav button{font-size:11px}
+ .bottom-nav button span{font-size:25px}
+}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <button class="icon-btn menu-btn" aria-label="القائمة">☰</button>
-    <div class="brand">
-      <div class="brand-cart">🛒</div>
-      <div><strong>Matjar <span>Kirdu</span></strong><small>متجر كردو</small></div>
-    </div>
-    <button class="notification icon-btn" aria-label="الإشعارات">♟<i>3</i></button>
-    <button class="wallet" id="walletButton">▣ <b>$ 12.50</b></button>
-  </header>
 
-  <main class="page">
-    <section class="hero">
-      <div class="hero-glow"></div>
-      <div class="hero-copy">
-        <p>مرحباً بك في</p>
-        <h1>متجر <span>كردو</span></h1>
-        <h3>💜 كل ما تحتاجه في مكان واحد</h3>
-        <button class="primary-btn" id="shopNow">ابدأ التسوق الآن　🛒</button>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="crown">♕</div>
-        <div class="gamer">🎧</div>
-        <div class="platforms">🎮　🟢</div>
-      </div>
-      <div class="dots"><b></b><i></i><i></i></div>
-    </section>
+<header class="topbar">
+ <button class="menu-btn" aria-label="القائمة" onclick="message('القائمة قيد التجهيز')">
+  <i class="fa-solid fa-bars"></i>
+ </button>
 
-    <form class="search" id="searchForm">
-      <input id="searchInput" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة">
-      <button type="submit" aria-label="بحث">⌕</button>
-    </form>
+ <div class="brand">
+  <div class="brand-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+  <div>
+   <div class="brand-name">Matjar <span>Kirdu</span></div>
+   <small>متجر كردو</small>
+  </div>
+ </div>
 
-    <section class="categories" id="categories">
-      <button class="category-card games" data-category="games">
-        <span class="category-icon">🎮</span><span><strong>شحن الألعاب</strong><small>Free Fire - PUBG وغيرها</small></span><b class="arrow">‹</b>
-      </button>
-      <button class="category-card credit" data-category="credit">
-        <span class="category-icon">📱</span><span><strong>شحن الرصيد</strong><small>جميع الشبكات</small></span><b class="arrow">‹</b>
-      </button>
-      <button class="category-card syria" data-category="syria">
-        <span class="category-icon">🇸🇾</span><span><strong>خدمات سورية</strong><small>كل الخدمات المحلية</small></span><b class="arrow">‹</b>
-      </button>
-      <button class="category-card cards" data-category="cards">
-        <span class="category-icon">💳</span><span><strong>بطاقات رقمية</strong><small>Google Play - Amazon</small></span><b class="arrow">‹</b>
-      </button>
-      <button class="category-card repair" data-category="repair">
-        <span class="category-icon">🛠️</span><span><strong>خدمات صيانة</strong><small>بأسعار مناسبة</small></span><b class="arrow">‹</b>
-      </button>
-      <button class="category-card vip" data-category="vip">
-        <span class="category-icon">👑</span><span><strong>خدمات مميزة</strong><small>عروض خاصة</small></span><b class="arrow">‹</b>
-      </button>
-    </section>
+ <button class="bell" aria-label="الإشعارات" onclick="message('لا توجد إشعارات جديدة')">
+  <i class="fa-solid fa-bell"></i>
+  <span class="count">3</span>
+ </button>
 
-    <section class="offer">
-      <div class="gift">🎁</div>
-      <div><h2>عروض حصرية</h2><p>لا تفوت الفرصة!</p></div>
-      <button id="offersButton">عرض العروض ←</button>
-    </section>
-    <p class="notice" id="notice" role="status">اختر القسم الذي تريد تصفحه</p>
-  </main>
+ <button class="wallet" onclick="message('المحفظة تحتاج إلى ربط قاعدة بيانات')">
+  <i class="fa-solid fa-wallet"></i>
+  <b>$ 12.50</b>
+ </button>
+</header>
 
-  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
-    <button data-tab="account"><span>👤</span>حسابي</button>
-    <button data-tab="orders"><span>▤</span>طلباتي</button>
-    <button class="nav-wallet" data-tab="wallet"><span>▣</span>المحفظة</button>
-    <button class="active" data-tab="home"><span>⌂</span>الرئيسية</button>
-    <button data-tab="alerts"><span>♟</span>الإشعارات <i>3</i></button>
-  </nav>
+<main class="page">
+
+<section class="hero">
+
+ <div class="hero-copy">
+  <p class="welcome">مرحباً بك في</p>
+  <h1>متجر <span>كردو</span></h1>
+  <h3>💜 كل ما تحتاجه في مكان واحد</h3>
+  <button class="primary-btn" onclick="goToCategories()">
+   ابدأ التسوق الآن　<i class="fa-solid fa-cart-shopping"></i>
+  </button>
+ </div>
+
+ <div class="hero-art">
+  <div class="crown">♕</div>
+  <div class="platforms">
+   <i class="fa-brands fa-playstation"></i>
+   <i class="fa-brands fa-xbox"></i>
+  </div>
+
+  <svg class="gamer-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" aria-label="رسم شخصية لاعب">
+   <defs>
+    <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0" stop-color="#8b18ff"/>
+     <stop offset=".5" stop-color="#230044"/>
+     <stop offset="1" stop-color="#080014"/>
+    </linearGradient>
+    <linearGradient id="mask" x1="0" y1="0" x2="1" y2="1">
+     <stop stop-color="#18052b"/>
+     <stop offset="1" stop-color="#030008"/>
+    </linearGradient>
+   </defs>
+
+   <!-- Hood -->
+   <path d="M75 400 Q35 315 55 210 Q45 80 145 35 Q245 50 252 170 Q275 290 290 400Z" fill="url(#hood)" stroke="#9e20ff" stroke-width="5"/>
+   <path d="M88 205 Q72 85 151 55 Q232 67 236 190 Q220 300 150 318 Q100 285 88 205Z" fill="#090314" stroke="#6210b4" stroke-width="7"/>
+
+   <!-- Headphones -->
+   <path d="M77 180 Q65 30 151 30 Q238 30 229 180" fill="none" stroke="#a52bff" stroke-width="18" stroke-linecap="round"/>
+   <path d="M77 155 L65 235 Q62 260 92 265 L105 205Z" fill="#24004a" stroke="#b42bff" stroke-width="7"/>
+   <path d="M229 155 L243 235 Q246 260 217 265 L204 205Z" fill="#24004a" stroke="#b42bff" stroke-width="7"/>
+   <circle cx="83" cy="213" r="12" fill="#d000ff"/>
+   <circle cx="224" cy="213" r="12" fill="#d000ff"/>
+
+   <!-- Face mask -->
+   <path d="M105 125 Q150 93 205 125 L193 235 Q155 285 117 235Z" fill="url(#mask)" stroke="#45106f" stroke-width="4"/>
+
+   <!-- Eyes -->
+   <path d="M117 166 L140 191 M140 166 L117 191" stroke="#ee50ff" stroke-width="7" stroke-linecap="round"/>
+   <path d="M167 166 L190 191 M190 166 L167 191" stroke="#ee50ff" stroke-width="7" stroke-linecap="round"/>
+
+   <!-- Smile -->
+   <path d="M124 218 Q154 248 187 218" fill="none" stroke="#d92cff" stroke-width="5" stroke-linecap="round"/>
+   <path d="M135 223 L139 233 M151 229 L153 239 M169 226 L166 236" stroke="#d92cff" stroke-width="3"/>
+
+   <!-- Arms -->
+   <path d="M70 285 Q25 305 20 370 L95 400 L150 350 L130 300Z" fill="url(#hood)" stroke="#7718cf" stroke-width="5"/>
+   <path d="M235 285 Q280 305 287 370 L215 400 L157 350 L180 300Z" fill="url(#hood)" stroke="#7718cf" stroke-width="5"/>
+   <path d="M83 340 Q140 385 224 334" fill="none" stroke="#9c28ed" stroke-width="24" stroke-linecap="round"/>
+  </svg>
+ </div>
+
+ <div class="dots"><span></span><span></span><span></span></div>
+</section>
+
+<form class="search" id="searchForm">
+ <input id="searchInput" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة">
+ <button type="submit" aria-label="بحث">
+  <i class="fa-solid fa-magnifying-glass"></i>
+ </button>
+</form>
+
+<section class="categories" id="categories">
+
+ <button class="category-card" onclick="openCategory('شحن الألعاب')">
+  <div class="category-icon"><i class="fa-solid fa-gamepad"></i></div>
+  <div class="category-info">
+   <strong>شحن الألعاب</strong>
+   <small>Free Fire - PUBG وغيرها</small>
+  </div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+ <button class="category-card" onclick="openCategory('شحن الرصيد')">
+  <div class="category-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+  <div class="category-info">
+   <strong>شحن الرصيد</strong>
+   <small>جميع الشبكات</small>
+  </div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+ <button class="category-card" onclick="openCategory('خدمات سورية')">
+  <div class="category-icon">🇸🇾</div>
+  <div class="category-info">
+   <strong>خدمات سورية</strong>
+   <small>كل الخدمات المحلية</small>
+  </div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+ <button class="category-card" onclick="openCategory('بطاقات رقمية')">
+  <div class="category-icon"><i class="fa-solid fa-credit-card"></i></div>
+  <div class="category-info">
+   <strong>بطاقات رقمية</strong>
+   <small>Google Play - Amazon</small>
+  </div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+ <button class="category-card" onclick="openCategory('خدمات صيانة')">
+  <div class="category-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+  <div class="category-info">
+   <strong>خدمات صيانة</strong>
+   <small>بأسعار مناسبة</small>
+  </div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+ <button class="category-card vip" onclick="openCategory('خدمات مميزة')">
+  <div class="category-icon"><i class="fa-solid fa-crown"></i></div>
+  <div class="category-info">
+   <strong>خدمات مميزة</strong>
+   <small>عروض خاصة</small>
+  </div>
+  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+ </button>
+
+</section>
+
+<section class="offer">
+ <div class="gift"><i class="fa-solid fa-gift"></i></div>
+ <div>
+  <h2>عروض حصرية</h2>
+  <p>لا تفوت الفرصة!</p>
+ </div>
+ <button onclick="message('سيتم إضافة العروض قريباً')">
+  عرض العروض ←
+ </button>
+</section>
+
+<p class="notice" id="notice" role="status">مرحباً بك في متجر كردو</p>
+
+</main>
+
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+
+ <button onclick="message('قسم حسابي قيد التجهيز')">
+  <span><i class="fa-solid fa-user"></i></span>
+  حسابي
+ </button>
+
+ <button onclick="message('قسم طلباتي قيد التجهيز')">
+  <span><i class="fa-solid fa-clipboard-list"></i></span>
+  طلباتي
+ </button>
+
+ <button class="nav-wallet" onclick="message('المحفظة تحتاج إلى ربط آمن')">
+  <span><i class="fa-solid fa-wallet"></i></span>
+  المحفظة
+ </button>
+
+ <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <span><i class="fa-solid fa-house"></i></span>
+  الرئيسية
+ </button>
+
+ <button onclick="message('لا توجد إشعارات جديدة')">
+  <span><i class="fa-solid fa-bell"></i></span>
+  الإشعارات
+  <span class="count">3</span>
+ </button>
+
+</nav>
+
+<script>
+function message(text){
+ document.getElementById('notice').textContent=text;
+}
+
+function goToCategories(){
+ document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+ message('اختر القسم الذي تريد التسوق منه');
+}
+
+function openCategory(name){
+ message('اخترت قسم: '+name+' — سيتم عرض المنتجات هنا قريباً');
+}
+
+document.getElementById('searchForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const term=document.getElementById('searchInput').value.trim();
+ message(term ? 'البحث عن: '+term : 'اكتب اسم الخدمة التي تبحث عنها');
+});
+</script>
+
 </body>
 </html>
