@@ -10,119 +10,148 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 <style>
 *{box-sizing:border-box}
 :root{--bg:#07040e;--panel:#10091e;--purple:#a000ff;--pink:#d52cff;--white:#fff;--muted:#d3c6e5}
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% 0,#19052c,#080511 55%,#030207);color:white;font-family:'Cairo',Arial,sans-serif;padding-bottom:110px;overflow-x:hidden}
-button,input,select{font:inherit}button{color:inherit;cursor:pointer}
+button,input,select{font:inherit}
+button{color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e58aff;outline-offset:3px}
-.topbar{width:100%;max-width:1100px;height:115px;padding:12px 18px;margin:auto;display:flex;flex-direction:row;direction:ltr;align-items:center;justify-content:space-between;gap:10px}
+.topbar{width:100%;max-width:1100px;height:115px;padding:12px 18px;margin:auto;display:flex;direction:ltr;align-items:center;justify-content:space-between;gap:10px}
 .menu-btn,.bell{position:relative;flex-shrink:0;border:0;background:transparent;font-size:29px}
-.brand{display:flex;flex-direction:row;direction:ltr;align-items:center;gap:9px;min-width:0}
+.brand{display:flex;direction:ltr;align-items:center;gap:9px;min-width:0}
 .brand-icon{font-size:55px;color:#d000ff;filter:drop-shadow(0 0 12px #a000ff)}
 .brand-name{direction:ltr;font-size:clamp(17px,4vw,29px);font-weight:900;white-space:nowrap}
-.brand-name span{color:#c000ff}.brand small{display:block;direction:rtl;text-align:center;font-size:15px;color:#eee}
-.count{position:absolute;top:-5px;right:-7px;background:#ed174a;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;font-size:13px;color:white}
+.brand-name span{color:#c000ff}
+.brand small{display:block;direction:rtl;text-align:center;font-size:15px;color:#eee}
+.count{position:absolute;top:-5px;right:-7px;background:#ed174a;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;font-size:13px}
 .wallet{flex-shrink:0;background:linear-gradient(120deg,#29004f,#7600dc);border:1px solid #e050ff;border-radius:19px;padding:13px 15px;box-shadow:0 0 18px #9700ff;font-size:18px;white-space:nowrap}
+.login-top{border:1px solid #e8a0ff;background:linear-gradient(110deg,#8500eb,#d000ff);border-radius:25px;padding:9px 12px;font-size:12px;font-weight:900;white-space:nowrap}
 .page{width:min(calc(100% - 36px),1000px);margin:auto}
-.hero{direction:ltr;min-height:390px;position:relative;overflow:hidden;display:flex;flex-direction:row;align-items:center;border:2px solid #d02aff;border-radius:31px;background:radial-gradient(ellipse at 75% 45%,#37006c 0%,#160025 45%,#080311 80%);box-shadow:0 0 20px #a000ff,inset 0 0 35px #6500a8;padding:20px}
+.hero{direction:ltr;min-height:390px;position:relative;overflow:hidden;display:flex;align-items:center;border:2px solid #d02aff;border-radius:31px;background:radial-gradient(ellipse at 75% 45%,#37006c,#160025 45%,#080311 80%);box-shadow:0 0 20px #a000ff,inset 0 0 35px #6500a8;padding:20px}
 .hero:before,.hero:after{content:"";position:absolute;width:260px;height:500px;border:15px solid #a000ff;transform:rotate(40deg);filter:blur(4px);opacity:.28;pointer-events:none}
 .hero:before{left:-190px;top:-180px}.hero:after{right:-210px;bottom:-230px}
-.hero-copy{direction:rtl;position:relative;z-index:4;width:56%;flex-shrink:0;text-align:center}
+.hero-copy{direction:rtl;position:relative;z-index:4;width:56%;text-align:center}
 .hero-copy .welcome{font-size:clamp(19px,4vw,27px);font-weight:900;margin:0 0 5px}
 .hero h1{font-size:clamp(35px,7vw,68px);line-height:1.35;margin:0;font-weight:900}
 .hero h1 span{color:#bd00ff;text-shadow:0 0 22px #b000ff}
 .hero-copy h3{font-size:clamp(14px,3vw,20px);line-height:1.8;margin:10px 0 23px}
 .primary-btn{max-width:100%;border:1px solid #f3b0ff;background:linear-gradient(110deg,#8500eb,#d000ff);border-radius:45px;padding:13px 19px;font-size:clamp(14px,3vw,19px);font-weight:900;box-shadow:0 0 20px #b000ff}
-.primary-btn:active{transform:scale(.96)}
-.hero-art{position:absolute;z-index:2;right:0;bottom:0;width:44%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.gamer-svg{display:block;width:100%;max-width:380px;height:96%;filter:drop-shadow(0 0 17px #a000ff)}
-.crown{position:absolute;top:8%;left:4%;color:#e83bff;font-size:55px;transform:rotate(-15deg);text-shadow:0 0 15px #d000ff}
-.platforms{position:absolute;top:29%;left:0;font-size:33px;display:flex;flex-direction:column;gap:12px;color:#19aaff;text-shadow:0 0 12px #008cff}
+.hero-art{position:absolute;right:0;bottom:0;width:44%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.gamer-svg{width:100%;max-width:380px;height:96%;filter:drop-shadow(0 0 17px #a000ff)}
+.crown{position:absolute;top:8%;left:4%;color:#e83bff;font-size:55px;transform:rotate(-15deg)}
+.platforms{position:absolute;top:29%;left:0;font-size:33px;display:flex;flex-direction:column;gap:12px;color:#19aaff}
 .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:5}
 .dots span{width:19px;height:19px;border-radius:50%;background:#61566f;border:2px solid #fff}
-.dots span:first-child{background:#ae00ff;box-shadow:0 0 12px #c000ff}
+.dots span:first-child{background:#ae00ff}
 .search{direction:ltr;display:flex;margin:25px 0;padding:5px;border:1px solid #8c43c2;border-radius:50px;background:#171224;box-shadow:0 0 15px #6e168e}
-.search input{direction:rtl;flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;text-align:right;padding:12px 20px;font-size:19px}
-.search input::placeholder{color:#91839f}
-.search button{flex-shrink:0;width:68px;height:68px;border:0;border-radius:50%;background:linear-gradient(135deg,#a000ff,#5100b8);box-shadow:0 0 18px #a000ff;font-size:29px}
+.search input{direction:rtl;flex:1;min-width:0;background:transparent;border:0;color:white;text-align:right;padding:12px 20px;font-size:19px}
+.search button{flex-shrink:0;width:68px;height:68px;border:0;border-radius:50%;background:linear-gradient(135deg,#a000ff,#5100b8);font-size:29px}
 .categories{direction:ltr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.category-card{direction:rtl;min-width:0;min-height:165px;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;text-align:right;padding:13px 10px;border:1px solid #c02cff;border-radius:23px;background:radial-gradient(ellipse at 15% 50%,#3c006d,#11091e 70%);box-shadow:inset 0 0 20px #450078,0 0 12px #8500cc;transition:.2s}
-.category-card:active{transform:scale(.97)}
+.category-card{direction:rtl;min-width:0;min-height:165px;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;text-align:right;padding:13px 10px;border:1px solid #c02cff;border-radius:23px;background:radial-gradient(ellipse at 15% 50%,#3c006d,#11091e 70%);box-shadow:inset 0 0 20px #450078,0 0 12px #8500cc}
 .category-icon{width:40%;min-width:55px;display:flex;justify-content:center;align-items:center;font-size:clamp(38px,8vw,75px);filter:drop-shadow(0 0 12px #a000ff)}
-.category-info{direction:rtl;flex:1;min-width:0;padding-bottom:23px}
+.category-info{flex:1;min-width:0;padding-bottom:23px}
 .category-info strong{display:block;font-size:clamp(16px,3.8vw,26px);font-weight:900}
 .category-info small{display:block;color:#ded1ed;font-size:clamp(10px,2.6vw,15px);margin-top:6px}
-.arrow{position:absolute;left:10px;bottom:10px;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e000ff,#6700c9);border:1px solid #ed9bff;font-size:23px;box-shadow:0 0 14px #a000ff}
+.arrow{position:absolute;left:10px;bottom:10px;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e000ff,#6700c9);border:1px solid #ed9bff;font-size:23px}
 .vip{border-color:#e8ae46;background:radial-gradient(ellipse at 15% 50%,#593600,#150e16 75%)}
-.vip .category-icon{filter:drop-shadow(0 0 12px #ffb900)}
 .offer{direction:ltr;margin:23px 0 15px;min-height:135px;padding:15px 20px;border:1px solid #bd35ff;border-radius:25px;background:radial-gradient(ellipse at 20% 50%,#43006f,#10051d 75%);box-shadow:0 0 15px #8400c2;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.offer>div{direction:rtl}.gift{font-size:clamp(50px,12vw,95px);color:#d82cff;filter:drop-shadow(0 0 15px #b000ff)}
-.offer h2{font-size:clamp(20px,5vw,33px);margin:0}.offer p{color:#e15bff;font-weight:900;margin:0}
-.offer button{direction:rtl;background:linear-gradient(110deg,#8500e8,#d000ff);border:1px solid #ed9cff;border-radius:40px;padding:12px 18px;font-weight:900;white-space:nowrap;box-shadow:0 0 15px #9c00ff}
+.offer>div{direction:rtl}.gift{font-size:clamp(50px,12vw,95px);color:#d82cff}
+.offer h2{font-size:clamp(20px,5vw,33px);margin:0}
+.offer p{color:#e15bff;font-weight:900;margin:0}
+.offer button{background:linear-gradient(110deg,#8500e8,#d000ff);border:1px solid #ed9cff;border-radius:40px;padding:12px 18px;font-weight:900;white-space:nowrap}
 .notice{text-align:center;color:#cbb9dc;font-size:14px;min-height:22px}
 .bottom-nav{direction:ltr;position:fixed;z-index:20;bottom:0;left:0;right:0;height:94px;padding:7px 3px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;background:rgba(7,4,16,.97);border-top:1px solid #64218d;backdrop-filter:blur(15px)}
 .bottom-nav button{direction:rtl;position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;min-width:0;font-size:13px;color:#eee}
-.bottom-nav button span{font-size:29px;line-height:1.2}.bottom-nav button.active{color:#d52cff;font-weight:900}
-.bottom-nav .nav-wallet{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.bottom-nav .nav-wallet span:first-child{width:70px;height:70px;margin-top:-40px;display:grid;place-items:center;border-radius:50%;border:1px solid #e7a0ff;background:radial-gradient(circle,#c000ff,#480080);box-shadow:0 0 20px #b000ff;font-size:32px}
+.bottom-nav button span{font-size:29px;line-height:1.2}
+.bottom-nav button.active{color:#d52cff;font-weight:900}
+.nav-wallet span:first-child{width:70px;height:70px;margin-top:-40px;display:grid;place-items:center;border-radius:50%;border:1px solid #e7a0ff;background:radial-gradient(circle,#c000ff,#480080);box-shadow:0 0 20px #b000ff;font-size:32px}
 .bottom-nav .count{top:-5px;right:13px}
 .overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);overflow-y:auto}
 .overlay.show{display:flex}
 .modal{position:relative;width:min(100%,410px);max-height:92vh;overflow-y:auto;padding:25px 19px 22px;text-align:center;border:1px solid #d02aff;border-radius:27px;background:radial-gradient(ellipse at 50% 0,#39005f,#10091e 70%);box-shadow:0 0 30px #a000ff}
 .close{position:absolute;top:10px;left:12px;width:36px;height:36px;border:1px solid #74349c;border-radius:50%;background:#241035;font-size:19px}
 .modal-icon{width:68px;height:68px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#a000ff,#510080);box-shadow:0 0 20px #a000ff;font-size:30px}
-.modal h2{margin:8px 0 5px;font-size:23px}.muted{margin:0 0 17px;color:#cbb9dc;font-size:13px;line-height:1.8}
+.modal h2{margin:8px 0 5px;font-size:23px}
+.muted{margin:0 0 17px;color:#cbb9dc;font-size:13px;line-height:1.8}
 .payment-card,.field{width:100%;margin:9px 0;padding:13px;border:1px solid #8130b0;border-radius:15px;background:#1b1028;color:#fff;text-align:right}
-.payment-card{display:flex;align-items:center;gap:12px}.payment-card i{font-size:27px;color:#22d6a2}
-.account{direction:ltr;display:flex;align-items:center;gap:7px;padding:11px;border:1px dashed #b64be8;border-radius:12px;background:#1b1028;margin:8px 0 13px}
-.account code{font-size:12px;overflow-wrap:anywhere;flex:1;color:#fff}
-.copy-btn{border:0;border-radius:9px;padding:8px 10px;background:#7400bd;font-size:12px}
+.payment-card{display:flex;align-items:center;gap:12px}
+.payment-card i{font-size:27px;color:#22d6a2}
 .field{display:block;font-size:14px}
 .field input,.field select{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #60327c;border-radius:10px;background:#0d0717;color:#fff;direction:rtl}
 .submit-btn{width:100%;margin-top:12px;padding:13px;border:1px solid #f3b0ff;border-radius:30px;background:linear-gradient(110deg,#8500eb,#d000ff);font-weight:900;box-shadow:0 0 17px #8d00df}
 .submit-btn:disabled{opacity:.55;cursor:not-allowed}
+.google-btn{width:100%;padding:14px;margin-top:12px;border:1px solid #ddd;border-radius:14px;background:white;color:#222;font-weight:900}
+.google-btn i{margin-left:8px;color:#4285f4}
+.user-profile{display:flex;align-items:center;justify-content:center;gap:12px;margin:15px 0}
+.user-profile img{width:55px;height:55px;border-radius:50%;border:2px solid #d52cff;object-fit:cover}
+.account{direction:ltr;display:flex;align-items:center;gap:7px;padding:11px;border:1px dashed #b64be8;border-radius:12px;background:#1b1028;margin:8px 0 13px}
+.account code{font-size:12px;overflow-wrap:anywhere;flex:1;color:#fff}
+.copy-btn{border:0;border-radius:9px;padding:8px 10px;background:#7400bd;font-size:12px}
 .small-note{font-size:11px;color:#bba9ca;line-height:1.8}
+.order-item{padding:12px;margin:9px 0;background:#1b1028;border:1px solid #8130b0;border-radius:13px;text-align:right;font-size:13px;overflow-wrap:anywhere}
 @media(min-width:700px){.hero{min-height:420px}.category-card{min-height:180px}}
 @media(max-width:600px){
 .topbar{height:105px;padding:8px 10px;gap:6px}.brand-icon{font-size:39px}.brand{gap:5px}.brand-name{font-size:clamp(14px,4vw,19px)}.brand small{font-size:12px}.wallet{font-size:14px;padding:10px 9px}.menu-btn,.bell{font-size:23px}
-.page{width:calc(100% - 28px)}.hero{min-height:370px;padding:12px}.hero-copy{width:56%}.hero-art{width:44%;right:0}.hero-copy .welcome{font-size:21px}.hero h1{font-size:clamp(30px,8vw,48px)}.hero-copy h3{font-size:14px;margin:8px 0 17px}.primary-btn{font-size:14px;padding:11px 10px}.crown{font-size:43px}.platforms{font-size:26px}
+.page{width:calc(100% - 28px)}.hero{min-height:370px;padding:12px}.hero-copy{width:56%}.hero-art{width:44%}.hero-copy .welcome{font-size:21px}.hero h1{font-size:clamp(30px,8vw,48px)}.hero-copy h3{font-size:14px}.primary-btn{font-size:14px;padding:11px 10px}.crown{font-size:43px}.platforms{font-size:26px}
 .search button{width:62px;height:62px}.category-card{min-height:145px;padding:9px 6px;gap:4px}.category-icon{min-width:48px}.category-info strong{font-size:clamp(15px,3.8vw,21px)}.category-info small{font-size:11px}.arrow{width:38px;height:38px;font-size:21px}
-.offer{padding:12px;min-height:120px}.offer button{font-size:12px;padding:10px}.bottom-nav{height:90px}.bottom-nav button{font-size:12px}.bottom-nav button span{font-size:26px}.bottom-nav .nav-wallet span:first-child{width:64px;height:64px;font-size:29px}
+.offer{padding:12px;min-height:120px}.offer button{font-size:12px;padding:10px}.bottom-nav{height:90px}.bottom-nav button{font-size:12px}.bottom-nav button span{font-size:26px}.nav-wallet span:first-child{width:64px;height:64px;font-size:29px}
 }
 @media(max-width:370px){
 .topbar{padding:7px;gap:4px}.brand-icon{font-size:31px}.brand-name{font-size:13px}.brand small{font-size:10px}.wallet{font-size:12px;padding:8px 6px}.menu-btn,.bell{font-size:21px}.hero{min-height:340px}.hero-copy{width:57%}.hero-art{width:43%}.hero h1{font-size:29px}.hero-copy .welcome{font-size:18px}.hero-copy h3{font-size:12px}.primary-btn{font-size:12px;padding:10px 7px}.category-card{min-height:130px}.category-icon{min-width:40px;font-size:36px}.category-info strong{font-size:14px}.category-info small{font-size:9px}.arrow{width:33px;height:33px}.bottom-nav button{font-size:10px}.bottom-nav button span{font-size:23px}
 }
 </style>
 </head>
+
 <body>
 <header class="topbar">
  <button class="menu-btn" aria-label="القائمة" onclick="message('القائمة قيد التجهيز')"><i class="fa-solid fa-bars"></i></button>
- <div class="brand"><div class="brand-icon"><i class="fa-solid fa-cart-shopping"></i></div><div><div class="brand-name">Matjar <span>Kirdu</span></div><small>متجر كردو</small></div></div>
+ <div class="brand">
+  <div class="brand-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+  <div><div class="brand-name">Matjar <span>Kirdu</span></div><small>متجر كردو</small></div>
+ </div>
+ <button class="login-top" id="topLogin" onclick="openAccount()">تسجيل الدخول</button>
  <button class="bell" aria-label="الإشعارات" onclick="message('لا توجد إشعارات جديدة')"><i class="fa-solid fa-bell"></i><span class="count">3</span></button>
  <button class="wallet" onclick="openRecharge()"><i class="fa-solid fa-wallet"></i> <b id="balance">$ 0.00</b></button>
 </header>
+
 <main class="page">
 <section class="hero">
- <div class="hero-copy"><p class="welcome">مرحباً بك في</p><h1>متجر <span>كردو</span></h1><h3>💜 كل ما تحتاجه في مكان واحد</h3><button class="primary-btn" onclick="goToCategories()">ابدأ التسوق الآن <i class="fa-solid fa-cart-shopping"></i></button></div>
- <div class="hero-art"><div class="crown">♕</div><div class="platforms"><i class="fa-brands fa-playstation"></i><i class="fa-brands fa-xbox"></i></div>
- <svg class="gamer-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" aria-label="شخصية لاعب">
- <defs><linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b18ff"/><stop offset=".5" stop-color="#230044"/><stop offset="1" stop-color="#080014"/></linearGradient><linearGradient id="mask" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18052b"/><stop offset="1" stop-color="#030008"/></linearGradient></defs>
- <path d="M75 400 Q35 315 55 210 Q45 80 145 35 Q245 50 252 170 Q275 290 290 400Z" fill="url(#hood)" stroke="#9e20ff" stroke-width="5"/>
- <path d="M88 205 Q72 85 151 55 Q232 67 236 190 Q220 300 150 318 Q100 285 88 205Z" fill="#090314" stroke="#6210b4" stroke-width="7"/>
- <path d="M77 180 Q65 30 151 30 Q238 30 229 180" fill="none" stroke="#a52bff" stroke-width="18" stroke-linecap="round"/>
- <path d="M77 155 L65 235 Q62 260 92 265 L105 205Z M229 155 L243 235 Q246 260 217 265 L204 205Z" fill="#24004a" stroke="#b42bff" stroke-width="7"/>
- <circle cx="83" cy="213" r="12" fill="#d000ff"/><circle cx="224" cy="213" r="12" fill="#d000ff"/>
- <path d="M105 125 Q150 93 205 125 L193 235 Q155 285 117 235Z" fill="url(#mask)" stroke="#45106f" stroke-width="4"/>
- <path d="M117 166 L140 191 M140 166 L117 191 M167 166 L190 191 M190 166 L167 191" stroke="#ee50ff" stroke-width="7" stroke-linecap="round"/>
- <path d="M124 218 Q154 248 187 218" fill="none" stroke="#d92cff" stroke-width="5" stroke-linecap="round"/>
- <path d="M70 285 Q25 305 20 370 L95 400 L150 350 L130 300Z M235 285 Q280 305 287 370 L215 400 L157 350 L180 300Z" fill="url(#hood)" stroke="#7718cf" stroke-width="5"/>
- <path d="M83 340 Q140 385 224 334" fill="none" stroke="#9c28ed" stroke-width="24" stroke-linecap="round"/>
- </svg></div>
+ <div class="hero-copy">
+  <p class="welcome">مرحباً بك في</p>
+  <h1>متجر <span>كردو</span></h1>
+  <h3>💜 كل ما تحتاجه في مكان واحد</h3>
+  <button class="primary-btn" onclick="goToCategories()">ابدأ التسوق الآن <i class="fa-solid fa-cart-shopping"></i></button>
+ </div>
+ <div class="hero-art">
+  <div class="crown">♕</div>
+  <div class="platforms"><i class="fa-brands fa-playstation"></i><i class="fa-brands fa-xbox"></i></div>
+  <svg class="gamer-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b18ff"/><stop offset=".5" stop-color="#230044"/><stop offset="1" stop-color="#080014"/></linearGradient>
+    <linearGradient id="mask"><stop stop-color="#18052b"/><stop offset="1" stop-color="#030008"/></linearGradient>
+   </defs>
+   <path d="M75 400 Q35 315 55 210 Q45 80 145 35 Q245 50 252 170 Q275 290 290 400Z" fill="url(#hood)" stroke="#9e20ff" stroke-width="5"/>
+   <path d="M88 205 Q72 85 151 55 Q232 67 236 190 Q220 300 150 318 Q100 285 88 205Z" fill="#090314" stroke="#6210b4" stroke-width="7"/>
+   <path d="M77 180 Q65 30 151 30 Q238 30 229 180" fill="none" stroke="#a52bff" stroke-width="18" stroke-linecap="round"/>
+   <path d="M77 155 L65 235 Q62 260 92 265 L105 205Z M229 155 L243 235 Q246 260 217 265 L204 205Z" fill="#24004a" stroke="#b42bff" stroke-width="7"/>
+   <circle cx="83" cy="213" r="12" fill="#d000ff"/><circle cx="224" cy="213" r="12" fill="#d000ff"/>
+   <path d="M105 125 Q150 93 205 125 L193 235 Q155 285 117 235Z" fill="url(#mask)" stroke="#45106f" stroke-width="4"/>
+   <path d="M117 166 L140 191 M140 166 L117 191 M167 166 L190 191 M190 166 L167 191" stroke="#ee50ff" stroke-width="7" stroke-linecap="round"/>
+   <path d="M124 218 Q154 248 187 218" fill="none" stroke="#d92cff" stroke-width="5"/>
+   <path d="M70 285 Q25 305 20 370 L95 400 L150 350 L130 300Z M235 285 Q280 305 287 370 L215 400 L157 350 L180 300Z" fill="url(#hood)" stroke="#7718cf" stroke-width="5"/>
+  </svg>
+ </div>
  <div class="dots"><span></span><span></span><span></span></div>
 </section>
-<form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة"><button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></form>
+
+<form class="search" id="searchForm">
+ <input id="searchInput" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة">
+ <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+</form>
+
 <section class="categories" id="categories">
  <button class="category-card" onclick="openCategory('شحن الألعاب')"><div class="category-icon"><i class="fa-solid fa-gamepad"></i></div><div class="category-info"><strong>شحن الألعاب</strong><small>Free Fire - PUBG وغيرها</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
  <button class="category-card" onclick="openCategory('شحن الرصيد')"><div class="category-icon"><i class="fa-solid fa-mobile-screen-button"></i></div><div class="category-info"><strong>شحن الرصيد</strong><small>جميع الشبكات</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
@@ -131,248 +160,468 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  <button class="category-card" onclick="openCategory('خدمات صيانة')"><div class="category-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><div class="category-info"><strong>خدمات صيانة</strong><small>بأسعار مناسبة</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
  <button class="category-card vip" onclick="openCategory('خدمات مميزة')"><div class="category-icon"><i class="fa-solid fa-crown"></i></div><div class="category-info"><strong>خدمات مميزة</strong><small>عروض خاصة</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
 </section>
-<section class="offer"><div class="gift"><i class="fa-solid fa-gift"></i></div><div><h2>عروض حصرية</h2><p>لا تفوت الفرصة!</p></div><button onclick="message('سيتم إضافة العروض قريباً')">عرض العروض ←</button></section>
+
+<section class="offer">
+ <div class="gift"><i class="fa-solid fa-gift"></i></div>
+ <div><h2>عروض حصرية</h2><p>لا تفوت الفرصة!</p></div>
+ <button onclick="message('سيتم إضافة العروض قريباً')">عرض العروض ←</button>
+</section>
 <p class="notice" id="notice" role="status">مرحباً بك في متجر كردو</p>
 </main>
+
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
- <button onclick="message('قسم حسابي قيد التجهيز')"><span><i class="fa-solid fa-user"></i></span>حسابي</button>
- <button onclick="message('قسم طلباتي قيد التجهيز')"><span><i class="fa-solid fa-clipboard-list"></i></span>طلباتي</button>
+ <button onclick="openAccount()"><span><i class="fa-solid fa-user"></i></span>حسابي</button>
+ <button onclick="showMyOrders()"><span><i class="fa-solid fa-clipboard-list"></i></span>طلباتي</button>
  <button class="nav-wallet" onclick="openRecharge()"><span><i class="fa-solid fa-wallet"></i></span>شحن</button>
  <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span><i class="fa-solid fa-house"></i></span>الرئيسية</button>
  <button onclick="message('لا توجد إشعارات جديدة')"><span><i class="fa-solid fa-bell"></i></span>الإشعارات<span class="count">3</span></button>
 </nav>
 
-<!-- نافذة اختيار وسيلة الشحن -->
+<!-- نافذة الحساب -->
+<div class="overlay" id="accountModal" role="dialog" aria-modal="true">
+ <div class="modal">
+  <button class="close" onclick="closeModal('accountModal')"><i class="fa-solid fa-xmark"></i></button>
+  <div class="modal-icon"><i class="fa-solid fa-user"></i></div>
+  <h2 id="accountTitle">حسابي في متجر كردو</h2>
+  <p class="muted" id="accountDescription">سجّل الدخول لحفظ طلباتك ومتابعتها</p>
+  <div id="loggedOut">
+   <button class="google-btn" id="googleLoginButton" onclick="loginWithGoogle()">
+    <i class="fa-brands fa-google"></i> تسجيل الدخول باستخدام Google
+   </button>
+  </div>
+  <div id="loggedIn" style="display:none">
+   <div class="user-profile">
+    <img id="userPhoto" src="https://www.gravatar.com/avatar/?d=mp" alt="صورة المستخدم">
+    <div style="text-align:right">
+     <b id="userName"></b>
+     <small id="userEmail" style="display:block;color:#cbb9dc"></small>
+    </div>
+   </div>
+   <button class="submit-btn" onclick="showMyOrders()">طلباتي</button>
+   <button class="payment-card" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button>
+  </div>
+ </div>
+</div>
+
+<!-- نافذة طلباتي -->
+<div class="overlay" id="ordersModal" role="dialog" aria-modal="true">
+ <div class="modal">
+  <button class="close" onclick="closeModal('ordersModal')"><i class="fa-solid fa-xmark"></i></button>
+  <div class="modal-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+  <h2>طلباتي</h2>
+  <p class="muted">طلبات الشحن المرتبطة بحسابك</p>
+  <div id="ordersList">جارٍ تحميل الطلبات...</div>
+ </div>
+</div>
+
+<!-- نافذة الشحن -->
 <div class="overlay" id="rechargeModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'rechargeModal')">
  <div class="modal">
-  <button class="close" onclick="closeModal('rechargeModal')" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+  <button class="close" onclick="closeModal('rechargeModal')"><i class="fa-solid fa-xmark"></i></button>
   <div class="modal-icon"><i class="fa-solid fa-wallet"></i></div>
   <h2>شحن المحفظة</h2><p class="muted">اختر وسيلة الدفع المناسبة لك</p>
-  <button class="payment-card" onclick="showShamForm()"><i class="fa-solid fa-money-bill-transfer"></i><span><b>شام كاش</b><br><small class="muted">الدفع عبر Sham Cash</small></span><i class="fa-solid fa-chevron-left"></i></button>
-  <button class="payment-card" onclick="showBinanceForm()"><i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i><span><b>Binance Pay</b><br><small class="muted">الدفع عبر Binance Pay - USDT</small></span><i class="fa-solid fa-chevron-left"></i></button>
+  <button class="payment-card" onclick="showShamForm()"><i class="fa-solid fa-money-bill-transfer"></i><span><b>شام كاش</b><br><small>الدفع عبر Sham Cash</small></span></button>
+  <button class="payment-card" onclick="showBinanceForm()"><i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i><span><b>Binance Pay</b><br><small>الدفع عبر Binance Pay - USDT</small></span></button>
   <p class="small-note">سيتم إرسال طلب الشحن للمراجعة، ولن يضاف الرصيد تلقائياً قبل التأكد من التحويل.</p>
  </div>
 </div>
 
-<!-- نافذة بيانات شام كاش وإرسال الطلب -->
+<!-- شام كاش -->
 <div class="overlay" id="shamModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'shamModal')">
  <div class="modal">
-  <button class="close" onclick="closeModal('shamModal')" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+  <button class="close" onclick="closeModal('shamModal')"><i class="fa-solid fa-xmark"></i></button>
   <div class="modal-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
   <h2>الشحن عبر شام كاش</h2>
-  <p class="muted">حوّل المبلغ إلى الحساب التالي، ثم أدخل بيانات العملية لإرسال طلبك.</p>
-  <div style="text-align:right;font-size:13px;color:#e8d8f5">اسم صاحب الحساب</div>
-  <div class="payment-card"><b style="direction:ltr;text-align:left;width:100%">Sabri Mohammad Mohammad</b></div>
-  <div style="text-align:right;font-size:13px;color:#e8d8f5">معرّف شام كاش</div>
-  <div class="account"><code id="shamId">23f1f2ddf2725dd30eb4f7b9c376c32e</code><button class="copy-btn" onclick="copyShamId()">نسخ <i class="fa-regular fa-copy"></i></button></div>
+  <p class="muted">حوّل المبلغ ثم أدخل بيانات العملية.</p>
+  <div style="text-align:right;font-size:13px">اسم صاحب الحساب</div>
+  <div class="payment-card"><b style="direction:ltr">Sabri Mohammad Mohammad</b></div>
+  <div style="text-align:right;font-size:13px">معرّف شام كاش</div>
+  <div class="account"><code id="shamId">23f1f2ddf2725dd30eb4f7b9c376c32e</code><button class="copy-btn" onclick="copyText('shamId')">نسخ</button></div>
   <form id="shamForm">
    <label class="field">عملة التحويل
     <select id="currency" required><option value="USD">دولار أمريكي (USD)</option><option value="SYP">ليرة سورية (SYP)</option></select>
    </label>
-   <label class="field">المبلغ المحوّل
-    <input id="amount" type="number" min="1" step="0.01" placeholder="اكتب المبلغ" required>
-   </label>
-   <label class="field">رقم العملية / مرجع التحويل
-    <input id="transactionId" type="text" maxlength="100" placeholder="اكتب رقم العملية كما يظهر في شام كاش" required>
-   </label>
-   <label class="field">ملاحظة (اختياري)
-    <input id="customerNote" type="text" maxlength="250" placeholder="أي معلومات إضافية">
-   </label>
+   <label class="field">المبلغ المحوّل<input id="amount" type="number" min="1" step="0.01" placeholder="اكتب المبلغ" required></label>
+   <label class="field">رقم العملية / مرجع التحويل<input id="transactionId" type="text" maxlength="100" required></label>
+   <label class="field">ملاحظة (اختياري)<input id="customerNote" type="text" maxlength="250"></label>
    <button class="submit-btn" id="submitOrder" type="submit">إرسال طلب الشحن</button>
   </form>
-  <p class="small-note">لا ترسل كلمة مرور أو رمز تحقق. احتفظ بإيصال التحويل حتى تتم مراجعة طلبك.</p>
+  <p class="small-note">لن يضاف الرصيد قبل مراجعة التحويل.</p>
  </div>
 </div>
 
-<!-- نافذة بيانات Binance Pay -->
+<!-- Binance -->
 <div class="overlay" id="binanceModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'binanceModal')">
  <div class="modal">
-  <button class="close" onclick="closeModal('binanceModal')" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
-  <div class="modal-icon" style="background:linear-gradient(135deg,#f3ba2f,#a87500);box-shadow:0 0 20px #c89420"><i class="fa-brands fa-bitcoin"></i></div>
+  <button class="close" onclick="closeModal('binanceModal')"><i class="fa-solid fa-xmark"></i></button>
+  <div class="modal-icon"><i class="fa-brands fa-bitcoin"></i></div>
   <h2>الشحن عبر Binance Pay</h2>
-  <p class="muted">حوّل مبلغ USDT عبر Binance Pay إلى المعرّف التالي، ثم أدخل بيانات التحويل.</p>
-  <div style="text-align:right;font-size:13px;color:#e8d8f5">Binance Pay ID</div>
-  <div class="account">
-   <code id="binanceId">948735630</code>
-   <button class="copy-btn" onclick="copyBinanceId()">نسخ <i class="fa-regular fa-copy"></i></button>
-  </div>
-  <div class="payment-card">
-   <i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i>
-   <span><b>عملة التحويل: USDT</b><br><small class="muted">استخدم Binance Pay ID أعلاه فقط</small></span>
-  </div>
+  <p class="muted">حوّل USDT إلى المعرّف التالي ثم أدخل بيانات التحويل.</p>
+  <div style="text-align:right;font-size:13px">Binance Pay ID</div>
+  <div class="account"><code id="binanceId">948735630</code><button class="copy-btn" onclick="copyText('binanceId')">نسخ</button></div>
+  <div class="payment-card"><i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i><b>عملة التحويل: USDT</b></div>
   <form id="binanceForm">
-   <label class="field">المبلغ المحوّل (USDT)
-    <input id="binanceAmount" type="number" min="0.01" step="0.01" placeholder="اكتب مبلغ USDT" required>
-   </label>
-   <label class="field">رقم العملية / مرجع التحويل
-    <input id="binanceTransactionId" type="text" maxlength="100" placeholder="أدخل رقم مرجع التحويل" required>
-   </label>
-   <label class="field">ملاحظة (اختياري)
-    <input id="binanceNote" type="text" maxlength="250" placeholder="أي معلومات إضافية">
-   </label>
+   <label class="field">المبلغ المحوّل (USDT)<input id="binanceAmount" type="number" min="0.01" step="0.01" required></label>
+   <label class="field">رقم العملية / مرجع التحويل<input id="binanceTransactionId" type="text" maxlength="100" required></label>
+   <label class="field">ملاحظة (اختياري)<input id="binanceNote" type="text" maxlength="250"></label>
    <button class="submit-btn" id="submitBinanceOrder" type="submit">إرسال طلب الشحن</button>
   </form>
-  <p class="small-note">تأكد من إرسال USDT عبر Binance Pay إلى المعرّف الصحيح. لن يضاف الرصيد قبل التحقق اليدوي من التحويل.</p>
+  <p class="small-note">لن يضاف الرصيد قبل التحقق من التحويل.</p>
  </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 const firebaseConfig = {
- apiKey: "AIzaSyAV3eOAOtZv0f3Xw9b-rcnR5AVUlH1tStg",
- authDomain: "matjar-kirdu.firebaseapp.com",
- projectId: "matjar-kirdu",
- storageBucket: "matjar-kirdu.firebasestorage.app",
- messagingSenderId: "1012639212457",
- appId: "1:1012639212457:web:55c8d3f2fbad3ec0a65ab8",
- measurementId: "G-S02BGB8P6X"
+ apiKey:"AIzaSyAV3eOAOtZv0f3Xw9b-rcnR5AVUlH1tStg",
+ authDomain:"matjar-kirdu.firebaseapp.com",
+ projectId:"matjar-kirdu",
+ storageBucket:"matjar-kirdu.firebasestorage.app",
+ messagingSenderId:"1012639212457",
+ appId:"1:1012639212457:web:55c8d3f2fbad3ec0a65ab8",
+ measurementId:"G-S02BGB8P6X"
 };
 
-let db = null;
-let auth = null;
-let firebaseReady = false;
+let db=null;
+let auth=null;
+let firebaseReady=false;
+let currentUser=null;
 
-try {
- firebase.initializeApp(firebaseConfig);
- auth = firebase.auth();
- db = firebase.firestore();
- firebaseReady = true;
-} catch (error) {
- console.error("Firebase initialization error:", error);
+try{
+ if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+ auth=firebase.auth();
+ db=firebase.firestore();
+ firebaseReady=true;
+}catch(error){
+ console.error("Firebase error:",error);
 }
+
+const googleProvider=new firebase.auth.GoogleAuthProvider();
+googleProvider.setCustomParameters({prompt:'select_account'});
 
 function message(text){
- document.getElementById('notice').textContent = text;
+ document.getElementById('notice').textContent=text;
 }
-function goToCategories(){
- document.getElementById('categories').scrollIntoView({behavior:'smooth',block:'start'});
- message('اختر القسم الذي تريد التسوق منه');
+
+function openAccount(){
+ document.getElementById('accountModal').classList.add('show');
+ document.body.style.overflow='hidden';
 }
-function openCategory(name){
- message('اخترت قسم: '+name+' — سيتم عرض المنتجات هنا قريباً');
-}
+
 function openRecharge(){
  document.getElementById('rechargeModal').classList.add('show');
  document.body.style.overflow='hidden';
 }
+
 function showShamForm(){
  closeModal('rechargeModal');
+ if(!currentUser){openAccount();message('سجّل الدخول أولاً لإرسال طلب الشحن');return;}
  document.getElementById('shamModal').classList.add('show');
  document.body.style.overflow='hidden';
 }
+
 function showBinanceForm(){
  closeModal('rechargeModal');
+ if(!currentUser){openAccount();message('سجّل الدخول أولاً لإرسال طلب الشحن');return;}
  document.getElementById('binanceModal').classList.add('show');
  document.body.style.overflow='hidden';
 }
+
 function closeModal(id){
  document.getElementById(id).classList.remove('show');
  if(!document.querySelector('.overlay.show')) document.body.style.overflow='';
 }
+
 function closeOutside(event,id){
- if(event.target.id===id) closeModal(id);
+ if(event.target.id===id)closeModal(id);
 }
-function copyShamId(){
- const value=document.getElementById('shamId').textContent.trim();
+
+function goToCategories(){
+ document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+ message('اختر القسم الذي تريد التسوق منه');
+}
+
+function openCategory(name){
+ message('اخترت قسم: '+name+' — سيتم عرض المنتجات هنا قريباً');
+}
+
+function copyText(id){
+ const value=document.getElementById(id).textContent.trim();
  if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(value).then(()=>message('تم نسخ معرّف شام كاش')).catch(()=>message('تعذر النسخ، انسخ المعرّف يدويًا'));
+  navigator.clipboard.writeText(value).then(()=>message('تم النسخ بنجاح')).catch(()=>message('تعذر النسخ، انسخ يدوياً'));
  }else{
   message('اضغط مطولاً على المعرّف لنسخه');
  }
 }
-function copyBinanceId(){
- const value=document.getElementById('binanceId').textContent.trim();
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(value).then(()=>message('تم نسخ Binance Pay ID')).catch(()=>message('تعذر النسخ، انسخ المعرّف يدويًا'));
- }else{
-  message('اضغط مطولاً على المعرّف لنسخه');
+
+// تسجيل الدخول بحساب Google
+async function loginWithGoogle(){
+ if(!firebaseReady){
+  message('تعذر الاتصال بـ Firebase');
+  return;
+ }
+
+ const button=document.getElementById('googleLoginButton');
+ button.disabled=true;
+ button.textContent='جارٍ فتح تسجيل الدخول...';
+
+ try{
+  const result=await auth.signInWithPopup(googleProvider);
+  const user=result.user;
+
+  await db.collection('users').doc(user.uid).set({
+   uid:user.uid,
+   name:user.displayName||'',
+   email:user.email||'',
+   photo:user.photoURL||'',
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+
+  message('أهلاً بك في متجر كردو ❤️');
+ }catch(error){
+  console.error('Google login error:',error);
+  if(error.code==='auth/popup-closed-by-user'){
+   message('أغلقت نافذة تسجيل الدخول');
+  }else if(error.code==='auth/unauthorized-domain'){
+   message('أضف نطاق موقعك إلى Authorized domains في Firebase');
+  }else if(error.code==='auth/popup-blocked'){
+   message('المتصفح منع نافذة الدخول. اسمح بالنوافذ المنبثقة');
+  }else{
+   message('تعذر تسجيل الدخول: '+error.message);
+  }
+ }finally{
+  button.disabled=false;
+  button.innerHTML='<i class="fa-brands fa-google"></i> تسجيل الدخول باستخدام Google';
  }
 }
-document.addEventListener('keydown',function(event){
- if(event.key==='Escape'){
-  closeModal('shamModal');
-  closeModal('rechargeModal');
-  closeModal('binanceModal');
+
+// مراقبة حالة الحساب
+auth.onAuthStateChanged(async function(user){
+ currentUser=user;
+
+ const loggedIn=document.getElementById('loggedIn');
+ const loggedOut=document.getElementById('loggedOut');
+ const topLogin=document.getElementById('topLogin');
+
+ if(user){
+  loggedIn.style.display='block';
+  loggedOut.style.display='none';
+  topLogin.textContent='حسابي';
+
+  document.getElementById('accountTitle').textContent='أهلاً بك في متجر كردو';
+  document.getElementById('accountDescription').textContent='حسابك متصل بنجاح';
+  document.getElementById('userName').textContent=user.displayName||'مستخدم متجر كردو';
+  document.getElementById('userEmail').textContent=user.email||'';
+  document.getElementById('userPhoto').src=user.photoURL||'https://www.gravatar.com/avatar/?d=mp';
+
+  try{
+   await db.collection('users').doc(user.uid).set({
+    uid:user.uid,
+    name:user.displayName||'',
+    email:user.email||'',
+    photo:user.photoURL||'',
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+   },{merge:true});
+  }catch(error){
+   console.error('User profile save error:',error);
+  }
+ }else{
+  loggedIn.style.display='none';
+  loggedOut.style.display='block';
+  topLogin.textContent='تسجيل الدخول';
+  document.getElementById('accountTitle').textContent='حسابي في متجر كردو';
+  document.getElementById('accountDescription').textContent='سجّل الدخول لحفظ طلباتك ومتابعتها';
  }
 });
+
+async function logoutUser(){
+ try{
+  await auth.signOut();
+  closeModal('accountModal');
+  message('تم تسجيل الخروج بنجاح');
+ }catch(error){
+  message('تعذر تسجيل الخروج');
+ }
+}
+
+// عرض طلبات المستخدم
+async function showMyOrders(){
+ if(!currentUser){
+  openAccount();
+  message('سجّل الدخول أولاً لمشاهدة طلباتك');
+  return;
+ }
+
+ closeModal('accountModal');
+ document.getElementById('ordersModal').classList.add('show');
+ document.body.style.overflow='hidden';
+
+ const list=document.getElementById('ordersList');
+ list.textContent='جارٍ تحميل الطلبات...';
+
+ try{
+  const snapshot=await db.collection('orders')
+   .where('userId','==',currentUser.uid)
+   .get();
+
+  list.innerHTML='';
+
+  if(snapshot.empty){
+   list.textContent='ليس لديك طلبات حتى الآن.';
+   return;
+  }
+
+  const orders=[];
+  snapshot.forEach(doc=>{
+   orders.push({id:doc.id,...doc.data()});
+  });
+
+  orders.sort((a,b)=>{
+   const at=a.createdAt?.toMillis?.()||0;
+   const bt=b.createdAt?.toMillis?.()||0;
+   return bt-at;
+  });
+
+  orders.forEach(order=>{
+   const item=document.createElement('div');
+   item.className='order-item';
+
+   const status={
+    pending:'قيد المراجعة',
+    approved:'تمت الموافقة',
+    rejected:'مرفوض'
+   }[order.status]||'قيد المراجعة';
+
+   const title=document.createElement('b');
+   title.textContent=order.paymentMethod||'طلب شحن';
+
+   const details=document.createElement('p');
+   details.textContent='المبلغ: '+order.amount+' '+(order.currency||'')+' | الحالة: '+status;
+
+   const number=document.createElement('small');
+   number.textContent='رقم الطلب: '+order.id;
+
+   item.append(title,details,number);
+   list.appendChild(item);
+  });
+
+ }catch(error){
+  console.error(error);
+  list.textContent='تعذر تحميل الطلبات. تحقق من قواعد Firestore.';
+ }
+}
+
+// إرسال الطلبات: لا يوجد دخول مجهول
+async function sendOrder(orderData,button,form,messageText){
+ if(!firebaseReady||!db||!auth){
+  message('تعذر الاتصال بقاعدة البيانات');
+  return;
+ }
+
+ const user=auth.currentUser;
+
+ if(!user){
+  message('يجب تسجيل الدخول باستخدام Google أولاً');
+  openAccount();
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent='جارٍ إرسال الطلب...';
+
+ try{
+  orderData.userId=user.uid;
+  orderData.userName=user.displayName||'';
+  orderData.userEmail=user.email||'';
+  orderData.status='pending';
+  orderData.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+
+  const docRef=await db.collection('orders').add(orderData);
+
+  form.reset();
+  closeModal(form.id==='shamForm'?'shamModal':'binanceModal');
+  message(messageText+' رقم الطلب: '+docRef.id+' — بانتظار المراجعة');
+
+ }catch(error){
+  console.error('Order submission error:',error);
+
+  if(error.code==='permission-denied'){
+   message('صلاحيات Firestore تمنع الإرسال. يجب مراجعة قواعد قاعدة البيانات.');
+  }else{
+   message('لم يتم إرسال الطلب. تحقق من الإنترنت وحاول مجدداً');
+  }
+ }finally{
+  button.disabled=false;
+  button.textContent='إرسال طلب الشحن';
+ }
+}
+
+document.getElementById('shamForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+
+ const amount=Number(document.getElementById('amount').value);
+ const currency=document.getElementById('currency').value;
+ const transactionId=document.getElementById('transactionId').value.trim();
+ const customerNote=document.getElementById('customerNote').value.trim();
+
+ if(!Number.isFinite(amount)||amount<=0){
+  message('أدخل مبلغاً صحيحاً أكبر من صفر');
+  return;
+ }
+ if(transactionId.length<3){
+  message('أدخل رقم العملية بشكل صحيح');
+  return;
+ }
+
+ await sendOrder({
+  paymentMethod:'Sham Cash',
+  accountName:'Sabri Mohammad Mohammad',
+  currency,
+  amount,
+  transactionId,
+  customerNote
+ },document.getElementById('submitOrder'),this,'تم إرسال طلب شام كاش بنجاح.');
+});
+
+document.getElementById('binanceForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+
+ const amount=Number(document.getElementById('binanceAmount').value);
+ const transactionId=document.getElementById('binanceTransactionId').value.trim();
+ const customerNote=document.getElementById('binanceNote').value.trim();
+
+ if(!Number.isFinite(amount)||amount<=0){
+  message('أدخل مبلغ USDT صحيحاً أكبر من صفر');
+  return;
+ }
+ if(transactionId.length<3){
+  message('أدخل رقم مرجع التحويل بشكل صحيح');
+  return;
+ }
+
+ await sendOrder({
+  paymentMethod:'Binance Pay',
+  paymentId:'948735630',
+  currency:'USDT',
+  amount,
+  transactionId,
+  customerNote
+ },document.getElementById('submitBinanceOrder'),this,'تم إرسال طلب Binance Pay بنجاح.');
+});
+
 document.getElementById('searchForm').addEventListener('submit',function(e){
  e.preventDefault();
  const term=document.getElementById('searchInput').value.trim();
  message(term?'البحث عن: '+term:'اكتب اسم الخدمة التي تبحث عنها');
 });
 
-async function sendOrder(orderData,submitButton,form,messageText){
- if(!firebaseReady || !db || !auth){
-  message('تعذر الاتصال بقاعدة البيانات. تحقق من إعدادات Firebase');
-  return;
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){
+  document.querySelectorAll('.overlay.show').forEach(el=>closeModal(el.id));
  }
- submitButton.disabled=true;
- submitButton.textContent='جارٍ إرسال الطلب...';
- try{
-  let user=auth.currentUser;
-  if(!user){
-   const credential=await auth.signInAnonymously();
-   user=credential.user;
-  }
-  orderData.userId=user.uid;
-  orderData.status='pending';
-  orderData.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-  const docRef=await db.collection('orders').add(orderData);
-  form.reset();
-  closeModal(form.id==='shamForm'?'shamModal':'binanceModal');
-  message(messageText+' رقم الطلب: '+docRef.id+' — بانتظار المراجعة');
- }catch(error){
-  console.error('Order submission error:',error);
-  if(error.code==='auth/operation-not-allowed'){
-   message('يجب تفعيل تسجيل الدخول المجهول Anonymous في Firebase Authentication');
-  }else if(error.code==='permission-denied'){
-   message('قواعد Firestore قد تمنع الإرسال. يجب السماح بطريقة الدفع الجديدة Binance Pay أيضاً');
-  }else{
-   message('لم يتم إرسال الطلب. تحقق من الإنترنت وإعدادات Firebase ثم حاول مجدداً');
-  }
- }finally{
-  submitButton.disabled=false;
-  submitButton.textContent='إرسال طلب الشحن';
- }
-}
-
-document.getElementById('shamForm').addEventListener('submit',async function(e){
- e.preventDefault();
- const amount=Number(document.getElementById('amount').value);
- const currency=document.getElementById('currency').value;
- const transactionId=document.getElementById('transactionId').value.trim();
- const customerNote=document.getElementById('customerNote').value.trim();
- if(!Number.isFinite(amount)||amount<=0){message('أدخل مبلغاً صحيحاً أكبر من صفر');return;}
- if(transactionId.length<3){message('أدخل رقم العملية بشكل صحيح');return;}
- const orderData={
-  paymentMethod:'Sham Cash',
-  accountName:'Sabri Mohammad Mohammad',
-  currency:currency,
-  amount:amount,
-  transactionId:transactionId,
-  customerNote:customerNote
- };
- await sendOrder(orderData,document.getElementById('submitOrder'),this,'تم إرسال طلب شام كاش بنجاح.');
-});
-
-document.getElementById('binanceForm').addEventListener('submit',async function(e){
- e.preventDefault();
- const amount=Number(document.getElementById('binanceAmount').value);
- const transactionId=document.getElementById('binanceTransactionId').value.trim();
- const customerNote=document.getElementById('binanceNote').value.trim();
- if(!Number.isFinite(amount)||amount<=0){message('أدخل مبلغ USDT صحيحاً أكبر من صفر');return;}
- if(transactionId.length<3){message('أدخل رقم مرجع التحويل بشكل صحيح');return;}
- const orderData={
-  paymentMethod:'Binance Pay',
-  paymentId:'948735630',
-  currency:'USDT',
-  amount:amount,
-  transactionId:transactionId,
-  customerNote:customerNote
- };
- await sendOrder(orderData,document.getElementById('submitBinanceOrder'),this,'تم إرسال طلب Binance Pay بنجاح.');
 });
 </script>
 </body>
