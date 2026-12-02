@@ -12,6 +12,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
 <style>
 *{box-sizing:border-box}
 :root{--bg:#07040e;--panel:#10091e;--purple:#a000ff;--pink:#d52cff;--white:#fff;--muted:#d3c6e5}
@@ -85,6 +89,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .submit-btn:disabled{opacity:.55;cursor:not-allowed}
 .google-btn{width:100%;padding:14px;margin-top:12px;border:1px solid #ddd;border-radius:14px;background:white;color:#222;font-weight:900}
 .google-btn i{margin-left:8px;color:#4285f4}
+.google-btn:disabled{opacity:.6;cursor:wait}
 .user-profile{display:flex;align-items:center;justify-content:center;gap:12px;margin:15px 0}
 .user-profile img{width:55px;height:55px;border-radius:50%;border:2px solid #d52cff;object-fit:cover}
 .account{direction:ltr;display:flex;align-items:center;gap:7px;padding:11px;border:1px dashed #b64be8;border-radius:12px;background:#1b1028;margin:8px 0 13px}
@@ -378,6 +383,25 @@ Binance ID الخاص بك
 <script>
 "use strict";
 
+/* إعدادات Firebase الخاصة بمتجر كردو */
+const firebaseConfig = {
+  apiKey: "AIzaSyAV3eOAOtZv0f3Xw9b-rcnR5AVUlH1tStg",
+  authDomain: "matjar-kirdu.firebaseapp.com",
+  projectId: "matjar-kirdu",
+  storageBucket: "matjar-kirdu.firebasestorage.app",
+  messagingSenderId: "1012639212457",
+  appId: "1:1012639212457:web:55c8d3f2fbad3ec0a65ab8",
+  measurementId: "G-S02BGB8P6X"
+};
+
+/* تشغيل Firebase Authentication */
+firebase.initializeApp(firebaseConfig);
+const firebaseAuth = firebase.auth();
+const googleProvider = new firebase.auth.GoogleAuthProvider();
+googleProvider.setCustomParameters({
+  prompt: "select_account"
+});
+
 /* بيانات الدفع */
 const PAYMENT_SETTINGS = {
   shamCashAddress: "23f1f2ddf2725dd30eb4f7b9c376c32e",
@@ -494,9 +518,9 @@ function openAccount(){
   if(user){
     loggedOut.style.display = "none";
     loggedIn.style.display = "block";
-    document.getElementById("userName").textContent = user.name;
-    document.getElementById("userEmail").textContent = user.email;
-    document.getElementById("userPhoto").src = user.photo;
+    document.getElementById("userName").textContent = user.name || "مستخدم متجر كردو";
+    document.getElementById("userEmail").textContent = user.email || "";
+    document.getElementById("userPhoto").src = user.photo || "https://www.gravatar.com/avatar/?d=mp";
     topLogin.textContent = "حسابي";
   }else{
     loggedOut.style.display = "block";
@@ -506,21 +530,97 @@ function openAccount(){
   document.getElementById("accountModal").classList.add("show");
 }
 
-function loginWithGoogle(){
-  const user = {
-    name:"مستخدم متجر كردو",
-    email:"demo@kirdu.store",
-    photo:"https://www.gravatar.com/avatar/?d=mp"
-  };
-  localStorage.setItem(STORAGE.user, JSON.stringify(user));
-  closeModal("accountModal");
-  message("تم تسجيل الدخول بنجاح.");
+/* تسجيل الدخول الحقيقي باستخدام حساب Google */
+async function loginWithGoogle(){
+  const button = document.getElementById("googleLoginButton");
+  button.disabled = true;
+  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جارٍ تسجيل الدخول...';
+
+  try{
+    await firebaseAuth.signInWithPopup(googleProvider);
+    closeModal("accountModal");
+    message("تم تسجيل الدخول بحساب Google بنجاح.");
+  }catch(error){
+    console.error("Google login error:", error);
+
+    if(error.code === "auth/popup-blocked" ||
+       error.code === "auth/operation-not-supported-in-this-environment"){
+      try{
+        await firebaseAuth.signInWithRedirect(googleProvider);
+        return;
+      }catch(redirectError){
+        console.error("Google redirect error:", redirectError);
+        showFirebaseError(redirectError);
+      }
+    }else{
+      showFirebaseError(error);
+    }
+  }finally{
+    button.disabled = false;
+    button.innerHTML = '<i class="fa-brands fa-google"></i> تسجيل الدخول باستخدام Google';
+  }
 }
 
-function logoutUser(){
-  localStorage.removeItem(STORAGE.user);
-  closeModal("accountModal");
-  message("تم تسجيل الخروج.");
+/* عرض رسائل أخطاء تسجيل الدخول */
+function showFirebaseError(error){
+  let text = "تعذّر تسجيل الدخول. حاول مرة ثانية.";
+
+  if(error.code === "auth/unauthorized-domain"){
+    text = "رابط الموقع غير مضاف إلى النطاقات المسموحة في Firebase. أضف نطاق موقعك من Authentication ثم Settings ثم Authorized domains.";
+  }else if(error.code === "auth/popup-closed-by-user"){
+    text = "أغلقت نافذة تسجيل الدخول قبل إكمال العملية.";
+  }else if(error.code === "auth/network-request-failed"){
+    text = "تحقق من اتصال الإنترنت وحاول مرة ثانية.";
+  }else if(error.code === "auth/operation-not-allowed"){
+    text = "تسجيل الدخول عبر Google غير مفعّل في إعدادات Firebase.";
+  }else if(error.code === "auth/invalid-api-key"){
+    text = "مفتاح Firebase غير صحيح. تحقق من إعدادات التطبيق.";
+  }
+
+  message(text);
+}
+
+/* مراقبة حالة تسجيل الدخول وحفظ بيانات الحساب الحقيقي */
+firebaseAuth.onAuthStateChanged(function(firebaseUser){
+  const topLogin = document.getElementById("topLogin");
+
+  if(firebaseUser){
+    const user = {
+      name: firebaseUser.displayName || "مستخدم متجر كردو",
+      email: firebaseUser.email || "",
+      photo: firebaseUser.photoURL || "https://www.gravatar.com/avatar/?d=mp",
+      uid: firebaseUser.uid
+    };
+
+    localStorage.setItem(STORAGE.user, JSON.stringify(user));
+
+    if(topLogin) topLogin.textContent = "حسابي";
+
+    const accountModal = document.getElementById("accountModal");
+    if(accountModal && accountModal.classList.contains("show")){
+      document.getElementById("loggedOut").style.display = "none";
+      document.getElementById("loggedIn").style.display = "block";
+      document.getElementById("userName").textContent = user.name;
+      document.getElementById("userEmail").textContent = user.email;
+      document.getElementById("userPhoto").src = user.photo;
+    }
+  }else{
+    localStorage.removeItem(STORAGE.user);
+    if(topLogin) topLogin.textContent = "تسجيل الدخول";
+  }
+});
+
+/* تسجيل الخروج الحقيقي من Firebase */
+async function logoutUser(){
+  try{
+    await firebaseAuth.signOut();
+    localStorage.removeItem(STORAGE.user);
+    closeModal("accountModal");
+    message("تم تسجيل الخروج بنجاح.");
+  }catch(error){
+    console.error("Logout error:", error);
+    message("تعذّر تسجيل الخروج. حاول مرة ثانية.");
+  }
 }
 
 function showMyOrders(){
@@ -654,6 +754,11 @@ function escapeHTML(value){
 
 document.addEventListener("DOMContentLoaded", function(){
   updateBalance();
+
+  /* الحفاظ على جلسة المستخدم واستعادة تسجيل الدخول بعد التحويل */
+  firebaseAuth.getRedirectResult().catch(function(error){
+    if(error) showFirebaseError(error);
+  });
 
   document.getElementById("searchForm").addEventListener("submit",function(e){
     e.preventDefault();
