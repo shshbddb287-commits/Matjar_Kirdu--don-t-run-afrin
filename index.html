@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -698,3 +699,248 @@ document.getElementById('searchForm').addEventListener('submit',function(e){
 
 </body>
 </html>
+
+/* ===== MATJAR KIRDU FINAL LAYOUT FIX ===== */
+
+/* الهيدر: القائمة يسار والمحفظة يمين */
+.topbar {
+  direction: ltr;
+  width: 100%;
+  gap: 8px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.brand {
+  direction: ltr;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.brand-name {
+  direction: ltr;
+}
+
+.brand small {
+  direction: rtl;
+}
+
+.menu-btn,
+.bell,
+.wallet {
+  flex-shrink: 0;
+}
+
+/* البانر: النص يسار والشخصية يمين */
+.hero {
+  direction: ltr;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-copy {
+  direction: rtl;
+  position: relative;
+  width: 55%;
+  margin-right: auto;
+  margin-left: 0;
+  text-align: center;
+  z-index: 4;
+  flex-shrink: 0;
+}
+
+.hero-art {
+  position: absolute;
+  direction: ltr;
+  right: 0;
+  left: auto;
+  width: 43%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gamer-svg {
+  width: 100%;
+  height: 95%;
+  object-fit: contain;
+}
+
+.crown {
+  z-index: 3;
+}
+
+.platforms {
+  z-index: 3;
+}
+
+/* ضبط حجم نص البانر */
+.hero-copy .welcome {
+  font-size: clamp(19px, 4vw, 27px);
+}
+
+.hero h1 {
+  font-size: clamp(32px, 7vw, 65px);
+  line-height: 1.35;
+}
+
+.hero-copy h3 {
+  font-size: clamp(14px, 3vw, 19px);
+  line-height: 1.8;
+}
+
+.primary-btn {
+  max-width: 100%;
+  font-size: clamp(13px, 3vw, 19px);
+  padding: 13px 17px;
+}
+
+/* البحث: زر البحث يمين */
+.search {
+  direction: ltr;
+}
+
+.search input {
+  direction: rtl;
+  text-align: right;
+}
+
+/* البطاقات: الألعاب يسار والرصيد يمين */
+.categories {
+  direction: ltr;
+}
+
+.category-card {
+  direction: rtl;
+  min-width: 0;
+}
+
+.category-info {
+  direction: rtl;
+}
+
+.category-icon {
+  flex-shrink: 0;
+}
+
+/* العروض */
+.offer {
+  direction: ltr;
+}
+
+.offer > div {
+  direction: rtl;
+}
+
+.offer button {
+  direction: rtl;
+}
+
+/* القائمة السفلية */
+.bottom-nav {
+  direction: ltr;
+}
+
+.bottom-nav button {
+  direction: rtl;
+}
+
+/* ضبط الهاتف */
+@media(max-width:600px) {
+  .topbar {
+    height: 105px;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .brand-icon {
+    font-size: 38px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .brand small {
+    font-size: 12px;
+  }
+
+  .wallet {
+    font-size: 14px;
+    padding: 10px 9px;
+  }
+
+  .menu-btn,
+  .bell {
+    font-size: 23px;
+  }
+
+  .hero {
+    min-height: 370px;
+    padding: 12px;
+  }
+
+  .hero-copy {
+    width: 56%;
+    margin-right: auto;
+    margin-left: 0;
+  }
+
+  .hero-art {
+    width: 44%;
+    right: 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(31px, 8vw, 47px);
+  }
+
+  .hero-copy h3 {
+    font-size: 14px;
+    margin: 8px 0 17px;
+  }
+
+  .primary-btn {
+    padding: 11px 10px;
+  }
+
+  .category-card {
+    min-height: 145px;
+  }
+}
+
+@media(max-width:370px) {
+  .brand-icon {
+    font-size: 30px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .wallet {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+
+  .hero {
+    min-height: 340px;
+  }
+
+  .hero-copy {
+    width: 57%;
+  }
+
+  .hero-art {
+    width: 43%;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .hero-copy h3 {
+    font-size: 12px;
+  }
+}
