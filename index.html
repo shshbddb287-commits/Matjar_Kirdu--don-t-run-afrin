@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -19,6 +20,41 @@ html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% 0,#19052c,#080511 55%,#030207);color:white;font-family:'Cairo',Arial,sans-serif;padding-bottom:110px;overflow-x:hidden}
 button,input,select{font:inherit}button{color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e58aff;outline-offset:3px}
+
+/* شاشة افتتاحية متجر كردو */
+.kirdu-splash{
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:
+ radial-gradient(ellipse at center,rgba(91,0,145,.42),transparent 65%),
+ #030106;
+ opacity:1;
+ visibility:visible;
+ transition:opacity .9s ease,visibility .9s ease;
+}
+.kirdu-splash img{
+ display:block;
+ width:min(92vw,650px);
+ max-height:85vh;
+ object-fit:contain;
+ filter:drop-shadow(0 0 25px rgba(174,0,255,.55));
+ animation:kirduLogoAppear 1s ease both;
+}
+.kirdu-splash.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+@keyframes kirduLogoAppear{
+ from{opacity:0;transform:scale(.92)}
+ to{opacity:1;transform:scale(1)}
+}
+
 .topbar{width:100%;max-width:1100px;height:115px;padding:12px 18px;margin:auto;display:flex;direction:ltr;align-items:center;justify-content:space-between;gap:10px}
 .menu-btn,.bell{position:relative;flex-shrink:0;border:0;background:transparent;font-size:29px}
 .brand{display:flex;direction:ltr;align-items:center;gap:9px;min-width:0}
@@ -100,6 +136,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </style>
 </head>
 <body>
+
+<!-- شاشة شعار متجر كردو الافتتاحية -->
+<div class="kirdu-splash" id="kirduSplash">
+ <img src="logo.png" alt="شعار متجر كردو">
+</div>
+
 <header class="topbar">
 <button class="menu-btn" aria-label="القائمة" onclick="message('القائمة قيد التجهيز')"><i class="fa-solid fa-bars"></i></button>
 <div class="brand"><div class="brand-icon"><i class="fa-solid fa-cart-shopping"></i></div><div><div class="brand-name">Matjar <span>Kirdu</span></div><small>متجر كردو</small></div></div>
@@ -358,6 +400,7 @@ function goToCategories(){document.getElementById("categories").scrollIntoView({
 function openCategory(category){const d=categoryData[category];if(!d){message("الخدمة غير متوفرة حالياً.");return}closeAllModals();document.getElementById("categoryTitle").textContent=category;document.getElementById("categoryDescription").textContent=d.description;document.getElementById("categoryModalIcon").innerHTML=d.icon;document.getElementById("categoryProducts").innerHTML=d.products.map(p=>`<button type="button" class="payment-card" onclick="selectService('${escapeHTML(p)}')"><i class="fa-solid fa-circle-check" style="color:#d52cff"></i><span><b>${escapeHTML(p)}</b><br><small>اضغط لاختيار هذه الخدمة</small></span></button>`).join("");document.getElementById("categoryModal").classList.add("show")}
 function selectService(s){closeModal("categoryModal");message("تم اختيار: "+s)}
 function searchServices(q){const v=q.trim().toLowerCase();if(!v){message("اكتب اسم الخدمة التي تبحث عنها.");return}for(const c in categoryData){const d=categoryData[c];if(c.toLowerCase().includes(v)||d.products.some(p=>p.toLowerCase().includes(v))){openCategory(c);return}}message("لم نجد خدمة مطابقة للبحث.")}
+
 document.addEventListener("DOMContentLoaded",()=>{
  document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();searchServices(document.getElementById("searchInput").value)});
  document.getElementById("shamCurrency").addEventListener("change",updateShamCurrency);
@@ -384,7 +427,14 @@ document.addEventListener("DOMContentLoaded",()=>{
  });
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAllModals()});
 });
+
+/* إخفاء شاشة الشعار بعد 3 ثوانٍ */
+setTimeout(()=>{
+ const splash=document.getElementById("kirduSplash");
+ if(splash)splash.classList.add("hide");
+},3000);
 </script>
- <script src="menu.js"></script>
+
+<script src="menu.js"></script>
 </body>
 </html>
