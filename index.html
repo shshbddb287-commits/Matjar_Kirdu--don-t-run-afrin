@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080511">
+  <title>Matjar Kirdu | متجر كردو</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" aria-label="القائمة">☰</button>
+    <div class="brand">
+      <div class="brand-cart">🛒</div>
+      <div><strong>Matjar <span>Kirdu</span></strong><small>متجر كردو</small></div>
+    </div>
+    <button class="notification icon-btn" aria-label="الإشعارات">♟<i>3</i></button>
+    <button class="wallet" id="walletButton">▣ <b>$ 12.50</b></button>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-copy">
+        <p>مرحباً بك في</p>
+        <h1>متجر <span>كردو</span></h1>
+        <h3>💜 كل ما تحتاجه في مكان واحد</h3>
+        <button class="primary-btn" id="shopNow">ابدأ التسوق الآن　🛒</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="crown">♕</div>
+        <div class="gamer">🎧</div>
+        <div class="platforms">🎮　🟢</div>
+      </div>
+      <div class="dots"><b></b><i></i><i></i></div>
+    </section>
+
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة">
+      <button type="submit" aria-label="بحث">⌕</button>
+    </form>
+
+    <section class="categories" id="categories">
+      <button class="category-card games" data-category="games">
+        <span class="category-icon">🎮</span><span><strong>شحن الألعاب</strong><small>Free Fire - PUBG وغيرها</small></span><b class="arrow">‹</b>
+      </button>
+      <button class="category-card credit" data-category="credit">
+        <span class="category-icon">📱</span><span><strong>شحن الرصيد</strong><small>جميع الشبكات</small></span><b class="arrow">‹</b>
+      </button>
+      <button class="category-card syria" data-category="syria">
+        <span class="category-icon">🇸🇾</span><span><strong>خدمات سورية</strong><small>كل الخدمات المحلية</small></span><b class="arrow">‹</b>
+      </button>
+      <button class="category-card cards" data-category="cards">
+        <span class="category-icon">💳</span><span><strong>بطاقات رقمية</strong><small>Google Play - Amazon</small></span><b class="arrow">‹</b>
+      </button>
+      <button class="category-card repair" data-category="repair">
+        <span class="category-icon">🛠️</span><span><strong>خدمات صيانة</strong><small>بأسعار مناسبة</small></span><b class="arrow">‹</b>
+      </button>
+      <button class="category-card vip" data-category="vip">
+        <span class="category-icon">👑</span><span><strong>خدمات مميزة</strong><small>عروض خاصة</small></span><b class="arrow">‹</b>
+      </button>
+    </section>
+
+    <section class="offer">
+      <div class="gift">🎁</div>
+      <div><h2>عروض حصرية</h2><p>لا تفوت الفرصة!</p></div>
+      <button id="offersButton">عرض العروض ←</button>
+    </section>
+    <p class="notice" id="notice" role="status">اختر القسم الذي تريد تصفحه</p>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button data-tab="account"><span>👤</span>حسابي</button>
+    <button data-tab="orders"><span>▤</span>طلباتي</button>
+    <button class="nav-wallet" data-tab="wallet"><span>▣</span>المحفظة</button>
+    <button class="active" data-tab="home"><span>⌂</span>الرئيسية</button>
+    <button data-tab="alerts"><span>♟</span>الإشعارات <i>3</i></button>
+  </nav>
+</body>
+</html>
