@@ -1,421 +1,140 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matjar Kirdu | متجر كردو</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#05030c;color:#fff;font-family:'Cairo',sans-serif;
- padding-bottom:105px;overflow-x:hidden
-}
-:root{
- --purple:#9200ff;--violet:#c000ff;--dark:#080414;
- --line:#7500ce;--muted:#c6bdd9
-}
-
-/* HEADER */
-.header{
- display:flex;align-items:center;justify-content:space-between;
- padding:13px 15px;height:110px;
- background:linear-gradient(100deg,#080211,#16052b,#080211);
- border-bottom:1px solid #32104f
-}
-.menu{font-size:30px;cursor:pointer}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{
- font-size:50px;color:#c000ff;
- filter:drop-shadow(0 0 12px #9d00ff)
-}
-.brand-title{font:800 28px Arial,sans-serif;direction:ltr}
-.brand-title span{color:#a500ff}
-.brand-sub{text-align:center;font-size:15px;color:#ddd}
-.brand-line{height:2px;background:#a000ff;margin-top:3px}
-.header-right{display:flex;align-items:center;gap:12px}
-.bell{font-size:29px;position:relative}
-.badge{
- position:absolute;top:-7px;right:-7px;
- background:#f41446;color:white;font-size:13px;
- border-radius:50%;width:26px;height:26px;
- display:grid;place-items:center
-}
-.balance{
- display:flex;align-items:center;gap:8px;
- border:1px solid #ae00ff;border-radius:20px;
- padding:9px 13px;background:linear-gradient(110deg,#22004f,#8000ff);
- box-shadow:0 0 15px #8e00ff50;font:700 19px Arial
-}
-.balance-icon{font-size:27px}
-
-/* HERO */
-.hero{
- margin:16px 16px 20px;height:390px;
- border-radius:26px;overflow:hidden;position:relative;
- border:2px solid #8a00ff;
- background:
- radial-gradient(ellipse at 75% 50%,#3b0078 0%,transparent 55%),
- linear-gradient(120deg,#090018,#160038,#080018);
- box-shadow:0 0 24px #8a00ff40
-}
-.hero::before{
- content:"";position:absolute;inset:0;
- background:
- linear-gradient(130deg,transparent 10%,#8100ff22 25%,transparent 45%),
- radial-gradient(circle at 20% 80%,#8200ff66,transparent 35%);
-}
-.hero::after{
- content:"✦  ✧   ✦   ✧   ✦";
- position:absolute;top:15px;left:15px;
- color:#a900ff;font-size:23px;letter-spacing:7px
-}
-.hero-text{
- position:absolute;z-index:2;right:5%;top:48px;
- width:55%;text-align:right
-}
-.hero-text .welcome{font-size:27px;font-weight:800}
-.hero-text h1{font-size:48px;font-weight:900;line-height:1.3}
-.hero-text h1 span{color:#a500ff}
-.hero-text .tagline{font-size:19px;font-weight:bold;margin-top:10px}
-.hero-text .heart{color:#a800ff}
-.shop-button{
- display:inline-flex;align-items:center;gap:10px;
- background:linear-gradient(100deg,#5b00bd,#a900ff);
- border:1px solid #d400ff;border-radius:40px;
- padding:12px 25px;margin-top:24px;
- font-size:19px;font-weight:bold;color:white;
- box-shadow:0 0 18px #9b00ff80
-}
-.gamer{
- position:absolute;left:0;bottom:-5px;
- width:47%;height:90%;
- display:flex;align-items:center;justify-content:center;
- font-size:155px;
- filter:drop-shadow(0 0 18px #9c00ff)
-}
-.hero-symbols{
- position:absolute;left:5%;top:20px;
- display:flex;gap:10px;align-items:center
-}
-.symbol{font-size:36px;filter:drop-shadow(0 0 10px #9000ff)}
-.crown{position:absolute;left:43%;top:30px;font-size:60px;color:#c000ff}
-.dots{position:absolute;bottom:10px;left:45%;display:flex;gap:12px}
-.dots i{width:20px;height:20px;border-radius:50%;background:#51436a}
-.dots i:first-child{background:#a000ff;border:3px solid white}
-
-/* SEARCH */
-.search{
- margin:0 16px 25px;height:76px;border-radius:50px;
- border:1px solid #7730bb;background:#171324;
- display:flex;align-items:center;overflow:hidden;
- box-shadow:0 0 15px #8000ff30
-}
-.search input{
- flex:1;background:none;border:none;outline:none;
- color:white;font:18px Cairo;padding:0 22px
-}
-.search input::placeholder{color:#9286ac}
-.search-btn{
- width:75px;height:75px;border-radius:50%;
- background:linear-gradient(135deg,#7600dc,#b400ff);
- display:grid;place-items:center;font-size:37px;
- box-shadow:0 0 15px #a000ff
-}
-
-/* SERVICE CARDS */
-.services{
- display:grid;grid-template-columns:1fr 1fr;
- gap:14px;margin:0 16px
-}
-.service{
- height:180px;border-radius:24px;position:relative;
- overflow:hidden;border:1px solid #8b00ff;
- background:radial-gradient(circle at 20% 50%,#310076,transparent 65%),
- linear-gradient(120deg,#07041b,#0d0621);
- display:flex;align-items:center;padding:10px;
- box-shadow:inset 0 0 18px #8e00ff30
-}
-.service::before{
- content:"✦ ✧ ✦";position:absolute;top:8px;left:8px;
- color:#8c00ff;font-size:16px;opacity:.65
-}
-.service-art{
- width:45%;font-size:67px;display:flex;
- align-items:center;justify-content:center;
- filter:drop-shadow(0 0 13px #9500ff);
- z-index:1
-}
-.service-text{flex:1;text-align:right;z-index:2}
-.service h2{font-size:20px;font-weight:900;line-height:1.5}
-.service p{font-size:13px;color:#d0c4e7;margin-top:5px;line-height:1.6}
-.arrow{
- position:absolute;bottom:10px;left:10px;
- width:48px;height:48px;border-radius:50%;
- display:grid;place-items:center;
- font-size:27px;font-weight:bold;
- background:linear-gradient(140deg,#b300ff,#6300d6);
- border:1px solid #d500ff;
- box-shadow:0 0 15px #8e00ff60
-}
-.service:nth-child(2){
- background:radial-gradient(circle at 20% 50%,#002f88,transparent 65%),
- linear-gradient(120deg,#07041b,#0d0621)
-}
-.service:nth-child(3){
- background:radial-gradient(circle at 20% 50%,#003a8a,transparent 65%),
- linear-gradient(120deg,#07041b,#0d0621)
-}
-.service:nth-child(4){
- background:radial-gradient(circle at 20% 50%,#390076,transparent 65%),
- linear-gradient(120deg,#07041b,#0d0621)
-}
-.service:nth-child(5){
- background:radial-gradient(circle at 20% 50%,#350078,transparent 65%),
- linear-gradient(120deg,#07041b,#0d0621)
-}
-.service:nth-child(6){
- background:radial-gradient(circle at 20% 50%,#785000,transparent 65%),
- linear-gradient(120deg,#07041b,#170c03);
- border-color:#a88439
-}
-
-/* OFFERS */
-.offer{
- margin:20px 16px 20px;height:145px;border-radius:25px;
- border:1px solid #9700ff;position:relative;overflow:hidden;
- background:radial-gradient(circle at 25% 60%,#6500c9,transparent 55%),
- linear-gradient(100deg,#080018,#21004d);
- display:flex;align-items:center;justify-content:space-between;padding:15px
-}
-.gift{font-size:95px;filter:drop-shadow(0 0 15px #a500ff)}
-.offer-text{text-align:right}
-.offer-text h2{font-size:27px}
-.offer-text p{color:#ce64ff;font-size:19px;font-weight:bold}
-.offer-btn{
- border-radius:30px;background:linear-gradient(90deg,#6200ca,#a000ff);
- padding:10px 20px;font-weight:bold;font-size:16px;
- border:1px solid #c000ff
-}
-
-/* BOTTOM NAV */
-.bottom-nav{
- position:fixed;bottom:0;left:0;right:0;height:96px;
- display:flex;align-items:center;justify-content:space-around;
- background:linear-gradient(180deg,#100b1b,#07050d);
- border-top:1px solid #38254c;z-index:20
-}
-.nav-item{
- flex:1;text-align:center;color:#c6bdd9;
- text-decoration:none;font-size:13px;position:relative
-}
-.nav-icon{display:block;font-size:31px;margin-bottom:3px}
-.nav-item.active{color:#bb00ff;font-weight:bold}
-.nav-item.active::after{
- content:"";position:absolute;bottom:-10px;left:18%;right:18%;
- height:4px;background:#a900ff;border-radius:5px;
- box-shadow:0 0 12px #a000ff
-}
-.wallet-nav{margin-top:-28px}
-.wallet-nav .nav-icon{
- width:66px;height:66px;margin:auto auto 4px;
- border-radius:50%;display:grid;place-items:center;
- background:linear-gradient(140deg,#a500ff,#5a00c7);
- border:2px solid #d300ff;
- box-shadow:0 0 23px #9a00ff;
- font-size:32px
-}
-
-/* SMALL SCREENS */
-@media(max-width:420px){
- .header{height:100px;padding:10px}
- .brand-title{font-size:23px}
- .brand-icon{font-size:42px}
- .brand-sub{font-size:13px}
- .balance{font-size:15px;padding:8px}
- .hero{height:350px;margin:13px 12px}
- .hero-text{top:43px;width:57%;right:4%}
- .hero-text .welcome{font-size:22px}
- .hero-text h1{font-size:40px}
- .hero-text .tagline{font-size:15px}
- .shop-button{font-size:16px;padding:10px 17px;margin-top:20px}
- .gamer{font-size:120px;width:48%}
- .hero-symbols{left:4%}
- .symbol{font-size:27px}
- .crown{font-size:48px}
- .search{height:68px;margin:0 12px 22px}
- .search-btn{width:65px;height:65px;font-size:33px}
- .services{margin:0 12px;gap:11px}
- .service{height:158px;padding:7px;border-radius:20px}
- .service-art{font-size:54px;width:42%}
- .service h2{font-size:17px}
- .service p{font-size:11px}
- .arrow{width:40px;height:40px;font-size:23px;left:7px;bottom:7px}
- .offer{margin:17px 12px;height:125px;padding:10px}
- .gift{font-size:70px}
- .offer-text h2{font-size:22px}
- .offer-text p{font-size:15px}
- .offer-btn{font-size:13px;padding:8px 13px}
- .bottom-nav{height:87px}
- .nav-icon{font-size:26px}
- .nav-item{font-size:11px}
- .wallet-nav .nav-icon{width:58px;height:58px;font-size:27px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matjar Kirdu | متجر كردو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    *{box-sizing:border-box}
+    :root{--purple:#a900ff;--pink:#e000ff;--bg:#05030d;--panel:#100c20;--muted:#c9bddf}
+    body{margin:0;background:radial-gradient(ellipse at 50% 0,#1b0732 0,#080411 42%,#030208 100%);color:#fff;font-family:"Cairo",sans-serif}
+    button,input{font:inherit}
+    .page{max-width:1050px;margin:auto;padding:16px 18px 115px}
+    .topbar{display:flex;align-items:center;gap:18px;min-height:92px}
+    .menu{font-size:32px;color:#fff;background:none;border:0;cursor:pointer}
+    .brand{display:flex;align-items:center;gap:14px;margin-right:auto}
+    .cart-logo{font-size:54px;color:#d500ff;filter:drop-shadow(0 0 10px #b000ff)}
+    .brand-name{font-size:clamp(22px,4vw,38px);font-weight:900;direction:ltr}
+    .brand-name span{color:#cf00ff}
+    .brand-sub{text-align:center;font-size:19px;line-height:1.1;color:#eee}
+    .bell{position:relative;font-size:31px;margin:0 10px;color:#fff}
+    .count{position:absolute;top:-9px;right:-10px;background:#ed1744;border-radius:50%;font:700 14px Arial;padding:5px 8px}
+    .wallet{border:1px solid #d500ff;border-radius:20px;padding:12px 18px;background:linear-gradient(120deg,#21004b,#6b00dc);box-shadow:0 0 18px #a000ff;white-space:nowrap;font-size:22px;font-weight:800;direction:ltr}
+    .wallet i{margin-right:12px}
+    .hero{position:relative;overflow:hidden;min-height:365px;border:2px solid #d000ff;border-radius:30px;margin:12px 0 22px;padding:35px 7%;background:radial-gradient(circle at 78% 45%,#4c00a5 0,#16002e 32%,#080316 68%);box-shadow:0 0 16px #a000ff,inset 0 0 35px #7200db}
+    .hero:before,.hero:after{content:"";position:absolute;width:220px;height:500px;top:-80px;transform:rotate(35deg);background:linear-gradient(90deg,transparent,#a900ff66,transparent);pointer-events:none}
+    .hero:before{right:4%}.hero:after{left:2%}
+    .hero-copy{position:relative;z-index:2;max-width:58%;text-align:center}
+    .welcome{font-size:29px;font-weight:800}
+    .hero h1{font-size:clamp(42px,7vw,78px);line-height:1.15;margin:8px 0;color:#d400ff;font-weight:900;text-shadow:0 0 18px #9c00ff}
+    .hero p{font-size:22px;margin:12px 0 22px}
+    .cta{border:1px solid #f2aaff;border-radius:50px;background:linear-gradient(90deg,#6500db,#b000ff);color:#fff;padding:13px 30px;font-size:21px;font-weight:800;box-shadow:0 0 20px #b000ff;cursor:pointer}
+    .gamer{position:absolute;left:5%;bottom:-15px;width:34%;height:88%;display:flex;align-items:center;justify-content:center;font-size:clamp(100px,19vw,210px);color:#160020;text-shadow:0 0 8px #fff,0 0 25px #a000ff;filter:drop-shadow(0 0 18px #a000ff)}
+    .gamer:after{content:"";position:absolute;width:65%;height:75%;border-radius:48% 48% 30% 30%;background:linear-gradient(145deg,#270052,#07020f 60%);border:2px solid #a900ff;z-index:-1;box-shadow:0 0 30px #a000ff}
+    .platforms{position:absolute;right:58%;bottom:35%;font-size:34px;color:#12b9ff;text-shadow:0 0 12px #00bfff}
+    .dots{position:absolute;bottom:13px;left:48%;display:flex;gap:12px}
+    .dots b{width:19px;height:19px;border-radius:50%;background:#776b91}.dots b:first-child{background:#a900ff;border:2px solid white}
+    .search{display:flex;align-items:center;border:1px solid #a86aff;border-radius:45px;background:#171329;box-shadow:0 0 12px #6200ad;padding:5px 7px 5px 22px;margin:0 0 24px}
+    .search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:10px 18px;font-size:21px}
+    .search input::placeholder{color:#a99abd}
+    .search button{width:64px;height:64px;border-radius:50%;border:0;background:linear-gradient(135deg,#b900ff,#5300ca);color:white;font-size:27px;box-shadow:0 0 14px #b000ff;cursor:pointer}
+    .categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+    .tile{min-height:175px;display:flex;align-items:center;gap:12px;padding:18px;border:1.5px solid #b900ff;border-radius:25px;background:radial-gradient(ellipse at 15% 50%,#41008d 0,#18072c 48%,#090511 100%);box-shadow:0 0 10px #8b00ff,inset 0 0 22px #4e0080;position:relative;overflow:hidden}
+    .tile-icon{width:40%;font-size:clamp(48px,8vw,88px);text-align:center;color:#d9c8ff;text-shadow:0 0 18px #8e00ff}
+    .tile-copy{flex:1;text-align:right}
+    .tile h2{font-size:clamp(18px,2.7vw,29px);margin:0 0 5px;font-weight:900}
+    .tile p{font-size:17px;color:#e1d7f2;margin:0}
+    .arrow{position:absolute;left:12px;bottom:12px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d000ff,#6900d5);border:1px solid #f4baff;box-shadow:0 0 12px #c000ff;font-size:20px}
+    .vip .tile-icon{color:#ffc83d;text-shadow:0 0 20px #ff9d00}
+    .offers{margin-top:20px;min-height:145px;border:1.5px solid #d000ff;border-radius:25px;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:radial-gradient(circle at 15% 50%,#7200bd,#1a0632 48%,#080411);box-shadow:0 0 15px #8d00ff}
+    .gift{font-size:75px;color:#f4aaff;filter:drop-shadow(0 0 12px #b000ff)}
+    .offers h2{font-size:32px;margin:0;font-weight:900}
+    .offers p{font-size:21px;color:#e300ff;margin:0}
+    .offers button{border:0;border-radius:40px;padding:13px 25px;background:linear-gradient(90deg,#6300d7,#bd00ff);color:white;font-size:19px;font-weight:800;white-space:nowrap}
+    .bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(9,5,20,.96);border:1px solid #7d28c7;border-radius:28px 28px 0 0;display:flex;justify-content:space-around;align-items:end;padding:13px 6px 10px;box-shadow:0 -5px 24px #5700a8}
+    .navitem{color:#e8e1f3;text-decoration:none;text-align:center;font-size:14px;min-width:58px;position:relative}
+    .navitem i{display:block;font-size:28px;margin-bottom:3px}
+    .navitem.active{color:#d000ff;font-weight:900}
+    .navitem.active:after{content:"";position:absolute;height:4px;background:#d000ff;left:-8px;right:-8px;bottom:-9px;border-radius:5px;box-shadow:0 0 10px #d000ff}
+    .navitem.center{margin-top:-38px;background:radial-gradient(circle,#a900ff,#370075);border:2px solid #d98bff;border-radius:50%;width:78px;height:78px;padding-top:14px;box-shadow:0 0 22px #a900ff}
+    .navitem.center i{font-size:34px}
+    @media(max-width:650px){
+      .page{padding:8px 10px 105px}.topbar{gap:8px;min-height:76px}.menu{font-size:25px}
+      .cart-logo{font-size:39px}.brand{gap:7px}.brand-name{font-size:22px}.brand-sub{font-size:14px}
+      .bell{font-size:24px;margin:0 4px}.wallet{font-size:15px;padding:10px;border-radius:14px}.wallet i{margin-right:5px}
+      .hero{min-height:275px;border-radius:22px;padding:24px 3%}.hero-copy{max-width:62%}.welcome{font-size:20px}.hero h1{font-size:44px}.hero p{font-size:15px}.cta{font-size:15px;padding:10px 15px}
+      .gamer{font-size:115px;width:36%;left:1%}.platforms{font-size:23px;right:56%}
+      .search input{font-size:16px}.search button{width:53px;height:53px}
+      .categories{gap:10px}.tile{min-height:125px;padding:10px;border-radius:18px;gap:5px}.tile-icon{font-size:48px;width:35%}.tile h2{font-size:17px}.tile p{font-size:12px}.arrow{width:36px;height:36px;font-size:15px;left:7px;bottom:7px}
+      .offers{min-height:110px;padding:12px}.gift{font-size:48px}.offers h2{font-size:22px}.offers p{font-size:15px}.offers button{font-size:14px;padding:10px}
+      .bottom{padding:10px 2px 9px}.navitem{font-size:11px}.navitem i{font-size:23px}.navitem.center{width:66px;height:66px;margin-top:-30px;padding-top:11px}.navitem.center i{font-size:29px}
+    }
+  </style>
 </head>
-
 <body>
+  <main class="page">
+    <header class="topbar">
+      <button class="menu" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+      <div class="brand">
+        <i class="fa-solid fa-cart-shopping cart-logo"></i>
+        <div><div class="brand-name">Matjar <span>Kirdu</span></div><div class="brand-sub">متجر كردو</div></div>
+      </div>
+      <div class="bell"><i class="fa-solid fa-bell"></i><span class="count">3</span></div>
+      <div class="wallet"><i class="fa-solid fa-wallet"></i> $ 12.50</div>
+    </header>
 
-<!-- HEADER -->
-<header class="header">
- <div class="menu">☰</div>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="welcome">مرحباً بك في</div>
+        <h1>متجر كردو</h1>
+        <p>💜 كل ما تحتاجه في مكان واحد</p>
+        <button class="cta" onclick="document.querySelector('.categories').scrollIntoView({behavior:'smooth'})">ابدأ التسوق الآن <i class="fa-solid fa-cart-shopping"></i></button>
+      </div>
+      <div class="platforms"><i class="fa-brands fa-playstation"></i></div>
+      <div class="gamer"><i class="fa-solid fa-user-secret"></i></div>
+      <div class="dots"><b></b><b></b><b></b></div>
+    </section>
 
- <div class="brand">
-  <div class="brand-icon">🛒</div>
-  <div>
-   <div class="brand-title">Matjar <span>Kirdu</span></div>
-   <div class="brand-line"></div>
-   <div class="brand-sub">متجر كردو</div>
-  </div>
- </div>
+    <form class="search" onsubmit="event.preventDefault(); filterTiles()">
+      <input id="searchInput" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة">
+      <button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
 
- <div class="header-right">
-  <div class="bell">🔔<span class="badge">3</span></div>
-  <div class="balance"><span class="balance-icon">▣</span> $ 12.50</div>
- </div>
-</header>
+    <section class="categories">
+      <article class="tile"><div class="tile-icon"><i class="fa-solid fa-gamepad"></i></div><div class="tile-copy"><h2>شحن الألعاب</h2><p>Free Fire - PUBG وغيرها</p></div><span class="arrow"><i class="fa-solid fa-chevron-left"></i></span></article>
+      <article class="tile"><div class="tile-icon"><i class="fa-solid fa-mobile-screen-button"></i></div><div class="tile-copy"><h2>شحن الرصيد</h2><p>جميع الشبكات</p></div><span class="arrow"><i class="fa-solid fa-chevron-left"></i></span></article>
+      <article class="tile"><div class="tile-icon"><i class="fa-solid fa-flag"></i></div><div class="tile-copy"><h2>خدمات سورية</h2><p>كل الخدمات المحلية</p></div><span class="arrow"><i class="fa-solid fa-chevron-left"></i></span></article>
+      <article class="tile"><div class="tile-icon"><i class="fa-brands fa-google-play"></i></div><div class="tile-copy"><h2>بطاقات رقمية</h2><p>Google Play - Amazon</p></div><span class="arrow"><i class="fa-solid fa-chevron-left"></i></span></article>
+      <article class="tile"><div class="tile-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><div class="tile-copy"><h2>خدمات صيانة</h2><p>بأسعار مناسبة</p></div><span class="arrow"><i class="fa-solid fa-chevron-left"></i></span></article>
+      <article class="tile vip"><div class="tile-icon"><i class="fa-solid fa-crown"></i></div><div class="tile-copy"><h2>خدمات مميزة</h2><p>عروض خاصة VIP</p></div><span class="arrow"><i class="fa-solid fa-chevron-left"></i></span></article>
+    </section>
 
-<!-- HERO BANNER -->
-<section class="hero">
- <div class="hero-symbols">
-  <span class="symbol">🎮</span>
-  <span class="symbol">🟢</span>
- </div>
- <div class="crown">♕</div>
+    <section class="offers">
+      <div class="gift"><i class="fa-solid fa-gift"></i></div>
+      <button>← عرض العروض</button>
+      <div><h2>عروض حصرية</h2><p>لا تفوت الفرصة!</p></div>
+    </section>
+  </main>
 
- <div class="hero-text">
-  <div class="welcome">مرحباً بك في</div>
-  <h1>متجر <span>كردو</span></h1>
-  <div class="tagline"><span class="heart">♥</span> كل ما تحتاجه في مكان واحد</div>
-  <button class="shop-button" onclick="goServices()">ابدأ التسوق الآن 🛒</button>
- </div>
+  <nav class="bottom">
+    <a class="navitem" href="#"><i class="fa-solid fa-user"></i>حسابي</a>
+    <a class="navitem" href="#"><i class="fa-solid fa-clipboard-list"></i>طلباتي</a>
+    <a class="navitem center" href="#"><i class="fa-solid fa-wallet"></i>المحفظة</a>
+    <a class="navitem active" href="#"><i class="fa-solid fa-house"></i>الرئيسية</a>
+    <a class="navitem" href="#"><i class="fa-solid fa-bell"></i>الإشعارات</a>
+  </nav>
 
- <div class="gamer">🎧</div>
- <div class="dots"><i></i><i></i><i></i></div>
-</section>
-
-<!-- SEARCH -->
-<div class="search">
- <input id="searchBox" type="search" placeholder="ابحث عن خدمة..." oninput="filterServices()">
- <div class="search-btn">⌕</div>
-</div>
-
-<!-- SERVICES -->
-<section class="services" id="services">
-
- <div class="service" onclick="openService('شحن الألعاب')">
-  <div class="service-art">🎮</div>
-  <div class="service-text">
-   <h2>شحن الألعاب</h2>
-   <p>Free Fire - PUBG وغيرها</p>
-  </div>
-  <div class="arrow">❯</div>
- </div>
-
- <div class="service" onclick="openService('شحن الرصيد')">
-  <div class="service-art">📱</div>
-  <div class="service-text">
-   <h2>شحن الرصيد</h2>
-   <p>جميع الشبكات</p>
-  </div>
-  <div class="arrow">❯</div>
- </div>
-
- <div class="service" onclick="openService('خدمات سورية')">
-  <div class="service-art">🇸🇾</div>
-  <div class="service-text">
-   <h2>خدمات سورية</h2>
-   <p>كل الخدمات المحلية</p>
-  </div>
-  <div class="arrow">❯</div>
- </div>
-
- <div class="service" onclick="openService('بطاقات رقمية')">
-  <div class="service-art">🎁</div>
-  <div class="service-text">
-   <h2>بطاقات رقمية</h2>
-   <p>Google Play - Amazon</p>
-  </div>
-  <div class="arrow">❯</div>
- </div>
-
- <div class="service" onclick="openService('خدمات صيانة')">
-  <div class="service-art">🛠️</div>
-  <div class="service-text">
-   <h2>خدمات صيانة</h2>
-   <p>بأسعار مناسبة</p>
-  </div>
-  <div class="arrow">❯</div>
- </div>
-
- <div class="service" onclick="openService('خدمات مميزة')">
-  <div class="service-art">👑</div>
-  <div class="service-text">
-   <h2>خدمات مميزة</h2>
-   <p>عروض خاصة</p>
-  </div>
-  <div class="arrow">❯</div>
- </div>
-
-</section>
-
-<!-- EXCLUSIVE OFFER -->
-<section class="offer">
- <div class="gift">🎁</div>
- <div class="offer-text">
-  <h2>عروض حصرية</h2>
-  <p>لا تفوت الفرصة!</p>
- </div>
- <button class="offer-btn" onclick="openService('العروض')">← عرض العروض</button>
-</section>
-
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
- <a href="#" class="nav-item">
-  <span class="nav-icon">👤</span>حسابي
- </a>
- <a href="#" class="nav-item">
-  <span class="nav-icon">📋</span>طلباتي
- </a>
- <a href="#" class="nav-item wallet-nav">
-  <span class="nav-icon">▣</span>المحفظة
- </a>
- <a href="#" class="nav-item active">
-  <span class="nav-icon">🏠</span>الرئيسية
- </a>
- <a href="#" class="nav-item">
-  <span class="nav-icon">🔔</span>الإشعارات
- </a>
-</nav>
-
-<script>
-function goServices(){
- document.getElementById('services').scrollIntoView({behavior:'smooth'});
-}
-
-function openService(name){
- alert('قسم '+name+' سيتم تفعيله قريباً 💜');
-}
-
-function filterServices(){
- let q=document.getElementById('searchBox').value.trim().toLowerCase();
- document.querySelectorAll('.service').forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(q)?'flex':'none';
- });
-}
-</script>
-
+  <script>
+    function filterTiles(){
+      const term=document.getElementById('searchInput').value.trim().toLowerCase();
+      document.querySelectorAll('.tile').forEach(tile=>{
+        tile.style.display=tile.innerText.toLowerCase().includes(term)?'flex':'none';
+      });
+    }
+  </script>
 </body>
 </html>
