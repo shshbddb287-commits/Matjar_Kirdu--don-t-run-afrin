@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,11 +7,16 @@
 <meta name="theme-color" content="#080313">
 <title>Matjar Kirdu | متجر كردو</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
+
 :root{
  --bg:#07040e;
  --panel:#10091e;
@@ -21,56 +25,92 @@
  --white:#fff;
  --muted:#d3c6e5;
 }
+
+html{
+ scroll-behavior:smooth;
+}
+
 body{
  margin:0;
  background:radial-gradient(ellipse at 50% 0,#19052c,#080511 55%,#030207);
  color:white;
  font-family:'Cairo',Arial,sans-serif;
  padding-bottom:110px;
+ overflow-x:hidden;
 }
-button,input{font:inherit}
-button{color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offset:3px}
+
+button,input{
+ font:inherit;
+}
+
+button{
+ color:inherit;
+ cursor:pointer;
+}
+
+button:focus-visible,input:focus-visible{
+ outline:2px solid #e58aff;
+ outline-offset:3px;
+}
 
 /* HEADER */
+
 .topbar{
+ width:100%;
  max-width:1100px;
- margin:auto;
  height:115px;
- padding:12px 20px;
+ padding:12px 18px;
+ margin:auto;
  display:flex;
+ flex-direction:row;
+ direction:ltr;
  align-items:center;
  justify-content:space-between;
- gap:12px;
-}
-.menu-btn,.bell{
- background:none;
- border:0;
- font-size:29px;
-}
-.brand{
- display:flex;
- align-items:center;
  gap:10px;
 }
+
+.menu-btn,.bell{
+ position:relative;
+ flex-shrink:0;
+ border:0;
+ background:transparent;
+ font-size:29px;
+}
+
+.brand{
+ display:flex;
+ flex-direction:row;
+ direction:ltr;
+ align-items:center;
+ gap:9px;
+ min-width:0;
+}
+
 .brand-icon{
- font-size:58px;
+ font-size:55px;
  color:#d000ff;
  filter:drop-shadow(0 0 12px #a000ff);
 }
+
 .brand-name{
- font-size:clamp(18px,4vw,29px);
+ direction:ltr;
+ font-size:clamp(17px,4vw,29px);
  font-weight:900;
  white-space:nowrap;
 }
-.brand-name span{color:#c000ff}
+
+.brand-name span{
+ color:#c000ff;
+}
+
 .brand small{
  display:block;
+ direction:rtl;
  text-align:center;
  font-size:15px;
  color:#eee;
 }
-.bell{position:relative}
+
 .count{
  position:absolute;
  top:-5px;
@@ -82,37 +122,45 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  display:grid;
  place-items:center;
  font-size:13px;
+ color:white;
 }
+
 .wallet{
+ flex-shrink:0;
  background:linear-gradient(120deg,#29004f,#7600dc);
  border:1px solid #e050ff;
  border-radius:19px;
  padding:13px 15px;
  box-shadow:0 0 18px #9700ff;
- font-size:19px;
+ font-size:18px;
  white-space:nowrap;
 }
 
 /* MAIN */
+
 .page{
- width:min(100% - 36px,1000px);
+ width:min(calc(100% - 36px),1000px);
  margin:auto;
 }
 
 /* HERO */
+
 .hero{
+ direction:ltr;
  min-height:390px;
  position:relative;
  overflow:hidden;
  display:flex;
+ flex-direction:row;
  align-items:center;
  border:2px solid #d02aff;
  border-radius:31px;
  background:
  radial-gradient(ellipse at 75% 45%,#37006c 0%,#160025 45%,#080311 80%);
  box-shadow:0 0 20px #a000ff,inset 0 0 35px #6500a8;
- padding:25px;
+ padding:20px;
 }
+
 .hero:before,.hero:after{
  content:"";
  position:absolute;
@@ -122,82 +170,116 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  transform:rotate(40deg);
  filter:blur(4px);
  opacity:.28;
+ pointer-events:none;
 }
-.hero:before{left:-190px;top:-180px}
-.hero:after{right:-210px;bottom:-230px}
+
+.hero:before{
+ left:-190px;
+ top:-180px;
+}
+
+.hero:after{
+ right:-210px;
+ bottom:-230px;
+}
+
+/* HERO TEXT */
+
 .hero-copy{
+ direction:rtl;
  position:relative;
- z-index:2;
- width:62%;
+ z-index:4;
+ width:56%;
+ flex-shrink:0;
  text-align:center;
 }
+
 .hero-copy .welcome{
- font-size:27px;
+ font-size:clamp(19px,4vw,27px);
  font-weight:900;
  margin:0 0 5px;
 }
+
 .hero h1{
- font-size:clamp(40px,8vw,75px);
- line-height:1.25;
+ font-size:clamp(35px,7vw,68px);
+ line-height:1.35;
  margin:0;
  font-weight:900;
 }
+
 .hero h1 span{
  color:#bd00ff;
  text-shadow:0 0 22px #b000ff;
 }
+
 .hero-copy h3{
- font-size:20px;
- margin:10px 0 25px;
+ font-size:clamp(14px,3vw,20px);
+ line-height:1.8;
+ margin:10px 0 23px;
 }
+
 .primary-btn{
+ max-width:100%;
  border:1px solid #f3b0ff;
  background:linear-gradient(110deg,#8500eb,#d000ff);
  border-radius:45px;
- padding:15px 27px;
- font-size:19px;
+ padding:13px 19px;
+ font-size:clamp(14px,3vw,19px);
  font-weight:900;
  box-shadow:0 0 20px #b000ff;
  transition:.2s;
 }
-.primary-btn:active{transform:scale(.96)}
 
-/* GAMER ILLUSTRATION */
+.primary-btn:active{
+ transform:scale(.96);
+}
+
+/* GAMER */
+
 .hero-art{
  position:absolute;
- z-index:1;
- right:1%;
+ z-index:2;
+ right:0;
+ left:auto;
  bottom:0;
- width:43%;
+ width:44%;
  height:100%;
  display:flex;
  align-items:center;
  justify-content:center;
+ pointer-events:none;
 }
+
 .gamer-svg{
+ display:block;
  width:100%;
  max-width:380px;
- height:100%;
+ height:96%;
  filter:drop-shadow(0 0 17px #a000ff);
 }
+
 .crown{
  position:absolute;
  top:8%;
  left:4%;
  color:#e83bff;
- font-size:65px;
+ font-size:55px;
  transform:rotate(-15deg);
  text-shadow:0 0 15px #d000ff;
 }
+
 .platforms{
  position:absolute;
  top:29%;
- left:-4%;
- font-size:35px;
+ left:0;
+ font-size:33px;
  display:flex;
  flex-direction:column;
  gap:12px;
+ color:#19aaff;
+ text-shadow:0 0 12px #008cff;
 }
+
 .dots{
  position:absolute;
  bottom:12px;
@@ -206,8 +288,9 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  display:flex;
  justify-content:center;
  gap:12px;
- z-index:3;
+ z-index:5;
 }
+
 .dots span{
  width:19px;
  height:19px;
@@ -215,14 +298,18 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  background:#61566f;
  border:2px solid #fff;
 }
+
 .dots span:first-child{
  background:#ae00ff;
  box-shadow:0 0 12px #c000ff;
 }
 
 /* SEARCH */
+
 .search{
+ direction:ltr;
  display:flex;
+ flex-direction:row;
  margin:25px 0;
  padding:5px;
  border:1px solid #8c43c2;
@@ -230,7 +317,9 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  background:#171224;
  box-shadow:0 0 15px #6e168e;
 }
+
 .search input{
+ direction:rtl;
  flex:1;
  min-width:0;
  background:transparent;
@@ -241,7 +330,13 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  padding:12px 20px;
  font-size:19px;
 }
+
+.search input::placeholder{
+ color:#91839f;
+}
+
 .search button{
+ flex-shrink:0;
  width:68px;
  height:68px;
  border:0;
@@ -251,19 +346,25 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  font-size:29px;
 }
 
-/* CATEGORY CARDS */
+/* CATEGORIES */
+
 .categories{
+ direction:ltr;
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:14px;
 }
+
 .category-card{
- min-height:175px;
+ direction:rtl;
+ min-width:0;
+ min-height:165px;
  position:relative;
  overflow:hidden;
  display:flex;
+ flex-direction:row;
  align-items:center;
- gap:9px;
+ gap:8px;
  text-align:right;
  padding:13px 10px;
  border:1px solid #c02cff;
@@ -273,50 +374,69 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  box-shadow:inset 0 0 20px #450078,0 0 12px #8500cc;
  transition:.2s;
 }
-.category-card:active{transform:scale(.97)}
+
+.category-card:active{
+ transform:scale(.97);
+}
+
 .category-icon{
- width:42%;
- min-width:65px;
+ width:40%;
+ min-width:55px;
  display:flex;
  justify-content:center;
  align-items:center;
- font-size:clamp(42px,9vw,78px);
+ font-size:clamp(38px,8vw,75px);
  filter:drop-shadow(0 0 12px #a000ff);
 }
-.category-info{flex:1;min-width:0}
+
+.category-info{
+ direction:rtl;
+ flex:1;
+ min-width:0;
+ padding-bottom:23px;
+}
+
 .category-info strong{
  display:block;
- font-size:clamp(17px,4vw,27px);
+ font-size:clamp(16px,3.8vw,26px);
  font-weight:900;
 }
+
 .category-info small{
  display:block;
  color:#ded1ed;
- font-size:clamp(11px,2.7vw,16px);
+ font-size:clamp(10px,2.6vw,15px);
  margin-top:6px;
 }
+
 .arrow{
  position:absolute;
  left:10px;
  bottom:10px;
- width:48px;
- height:48px;
+ width:43px;
+ height:43px;
  border-radius:50%;
  display:grid;
  place-items:center;
  background:linear-gradient(135deg,#e000ff,#6700c9);
  border:1px solid #ed9bff;
- font-size:27px;
+ font-size:23px;
  box-shadow:0 0 14px #a000ff;
 }
+
 .vip{
  border-color:#e8ae46;
  background:radial-gradient(ellipse at 15% 50%,#593600,#150e16 75%);
 }
-.vip .category-icon{filter:drop-shadow(0 0 12px #ffb900)}
+
+.vip .category-icon{
+ filter:drop-shadow(0 0 12px #ffb900);
+}
 
 /* OFFER */
+
 .offer{
+ direction:ltr;
  margin:23px 0 15px;
  min-height:135px;
  padding:15px 20px;
@@ -330,20 +450,30 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  justify-content:space-between;
  gap:10px;
 }
+
+.offer > div{
+ direction:rtl;
+}
+
 .gift{
  font-size:clamp(50px,12vw,95px);
+ color:#d82cff;
  filter:drop-shadow(0 0 15px #b000ff);
 }
+
 .offer h2{
- font-size:clamp(21px,5vw,33px);
+ font-size:clamp(20px,5vw,33px);
  margin:0;
 }
+
 .offer p{
  color:#e15bff;
  font-weight:900;
  margin:0;
 }
+
 .offer button{
+ direction:rtl;
  background:linear-gradient(110deg,#8500e8,#d000ff);
  border:1px solid #ed9cff;
  border-radius:40px;
@@ -352,6 +482,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  white-space:nowrap;
  box-shadow:0 0 15px #9c00ff;
 }
+
 .notice{
  text-align:center;
  color:#cbb9dc;
@@ -360,7 +491,9 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
 }
 
 /* BOTTOM NAVIGATION */
+
 .bottom-nav{
+ direction:ltr;
  position:fixed;
  z-index:20;
  bottom:0;
@@ -369,13 +502,16 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  height:94px;
  padding:7px 3px calc(7px + env(safe-area-inset-bottom));
  display:flex;
+ flex-direction:row;
  justify-content:space-around;
  align-items:center;
  background:rgba(7,4,16,.97);
  border-top:1px solid #64218d;
  backdrop-filter:blur(15px);
 }
+
 .bottom-nav button{
+ direction:rtl;
  position:relative;
  border:0;
  background:none;
@@ -387,15 +523,18 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  font-size:13px;
  color:#eee;
 }
+
 .bottom-nav button span{
  font-size:29px;
  line-height:1.2;
 }
+
 .bottom-nav button.active{
  color:#d52cff;
  font-weight:900;
 }
-.bottom-nav .nav-wallet span{
+
+.bottom-nav .nav-wallet span:first-child{
  width:70px;
  height:70px;
  margin-top:-40px;
@@ -407,127 +546,331 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
  box-shadow:0 0 20px #b000ff;
  font-size:32px;
 }
+
 .bottom-nav .count{
  top:-5px;
  right:13px;
 }
 
-/* MOBILE */
-@media(max-width:600px){
- .topbar{
-  height:115px;
-  padding:10px 12px;
-  gap:7px;
- }
- .brand-icon{font-size:43px}
- .brand{gap:5px}
- .brand small{font-size:13px}
- .wallet{font-size:15px;padding:11px 10px}
- .menu-btn,.bell{font-size:25px}
- .page{width:calc(100% - 28px)}
+/* TABLET */
+
+@media(min-width:700px){
  .hero{
-  min-height:390px;
-  padding:16px 10px;
+  min-height:420px;
  }
- .hero-copy{
-  width:66%;
-  margin-left:auto;
- }
- .hero-copy .welcome{font-size:22px}
- .hero h1{font-size:clamp(37px,9vw,54px)}
- .hero-copy h3{font-size:16px}
- .primary-btn{font-size:16px;padding:13px 17px}
- .hero-art{width:44%;right:-3%}
- .crown{font-size:43px}
- .platforms{font-size:27px}
- .search button{width:62px;height:62px}
+
  .category-card{
-  min-height:150px;
-  padding:9px 6px;
-  gap:3px;
+  min-height:180px;
  }
- .category-icon{min-width:50px}
- .arrow{width:42px;height:42px;font-size:25px}
- .offer{padding:12px;min-height:120px}
- .offer button{font-size:13px;padding:10px}
- .bottom-nav{height:90px}
 }
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+ .topbar{
+  height:105px;
+  padding:8px 10px;
+  gap:6px;
+ }
+
+ .brand-icon{
+  font-size:39px;
+ }
+
+ .brand{
+  gap:5px;
+ }
+
+ .brand-name{
+  font-size:clamp(14px,4vw,19px);
+ }
+
+ .brand small{
+  font-size:12px;
+ }
+
+ .wallet{
+  font-size:14px;
+  padding:10px 9px;
+ }
+
+ .menu-btn,.bell{
+  font-size:23px;
+ }
+
+ .page{
+  width:calc(100% - 28px);
+ }
+
+ .hero{
+  min-height:370px;
+  padding:12px;
+ }
+
+ .hero-copy{
+  width:56%;
+ }
+
+ .hero-art{
+  width:44%;
+  right:0;
+ }
+
+ .hero-copy .welcome{
+  font-size:21px;
+ }
+
+ .hero h1{
+  font-size:clamp(30px,8vw,48px);
+ }
+
+ .hero-copy h3{
+  font-size:14px;
+  margin:8px 0 17px;
+ }
+
+ .primary-btn{
+  font-size:14px;
+  padding:11px 10px;
+ }
+
+ .crown{
+  font-size:43px;
+ }
+
+ .platforms{
+  font-size:26px;
+ }
+
+ .search button{
+  width:62px;
+  height:62px;
+ }
+
+ .category-card{
+  min-height:145px;
+  padding:9px 6px;
+  gap:4px;
+ }
+
+ .category-icon{
+  min-width:48px;
+ }
+
+ .category-info strong{
+  font-size:clamp(15px,3.8vw,21px);
+ }
+
+ .category-info small{
+  font-size:11px;
+ }
+
+ .arrow{
+  width:38px;
+  height:38px;
+  font-size:21px;
+ }
+
+ .offer{
+  padding:12px;
+  min-height:120px;
+ }
+
+ .offer button{
+  font-size:12px;
+  padding:10px;
+ }
+
+ .bottom-nav{
+  height:90px;
+ }
+
+ .bottom-nav button{
+  font-size:12px;
+ }
+
+ .bottom-nav button span{
+  font-size:26px;
+ }
+
+ .bottom-nav .nav-wallet span:first-child{
+  width:64px;
+  height:64px;
+  font-size:29px;
+ }
+}
+
+/* SMALL PHONES */
+
 @media(max-width:370px){
- .topbar{padding:7px}
- .brand-icon{font-size:34px}
- .brand-name{font-size:15px}
- .brand small{font-size:11px}
- .wallet{font-size:13px;padding:9px 7px}
- .hero{min-height:340px}
- .hero-copy{width:68%}
- .hero-copy .welcome{font-size:19px}
- .hero h1{font-size:35px}
- .hero-copy h3{font-size:14px}
- .primary-btn{font-size:14px;padding:11px}
- .category-card{min-height:130px}
- .category-info strong{font-size:16px}
- .category-info small{font-size:10px}
- .category-icon{min-width:43px;font-size:39px}
- .arrow{width:35px;height:35px}
- .bottom-nav button{font-size:11px}
- .bottom-nav button span{font-size:25px}
+
+ .topbar{
+  padding:7px;
+  gap:4px;
+ }
+
+ .brand-icon{
+  font-size:31px;
+ }
+
+ .brand-name{
+  font-size:13px;
+ }
+
+ .brand small{
+  font-size:10px;
+ }
+
+ .wallet{
+  font-size:12px;
+  padding:8px 6px;
+ }
+
+ .menu-btn,.bell{
+  font-size:21px;
+ }
+
+ .hero{
+  min-height:340px;
+ }
+
+ .hero-copy{
+  width:57%;
+ }
+
+ .hero-art{
+  width:43%;
+ }
+
+ .hero h1{
+  font-size:29px;
+ }
+
+ .hero-copy .welcome{
+  font-size:18px;
+ }
+
+ .hero-copy h3{
+  font-size:12px;
+ }
+
+ .primary-btn{
+  font-size:12px;
+  padding:10px 7px;
+ }
+
+ .category-card{
+  min-height:130px;
+ }
+
+ .category-icon{
+  min-width:40px;
+  font-size:36px;
+ }
+
+ .category-info strong{
+  font-size:14px;
+ }
+
+ .category-info small{
+  font-size:9px;
+ }
+
+ .arrow{
+  width:33px;
+  height:33px;
+ }
+
+ .bottom-nav button{
+  font-size:10px;
+ }
+
+ .bottom-nav button span{
+  font-size:23px;
+ }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header class="topbar">
- <button class="menu-btn" aria-label="القائمة" onclick="message('القائمة قيد التجهيز')">
+
+ <button class="menu-btn" aria-label="القائمة"
+ onclick="message('القائمة قيد التجهيز')">
   <i class="fa-solid fa-bars"></i>
  </button>
 
  <div class="brand">
-  <div class="brand-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+  <div class="brand-icon">
+   <i class="fa-solid fa-cart-shopping"></i>
+  </div>
+
   <div>
    <div class="brand-name">Matjar <span>Kirdu</span></div>
    <small>متجر كردو</small>
   </div>
  </div>
 
- <button class="bell" aria-label="الإشعارات" onclick="message('لا توجد إشعارات جديدة')">
+ <button class="bell" aria-label="الإشعارات"
+ onclick="message('لا توجد إشعارات جديدة')">
   <i class="fa-solid fa-bell"></i>
   <span class="count">3</span>
  </button>
 
- <button class="wallet" onclick="message('المحفظة تحتاج إلى ربط قاعدة بيانات')">
+ <button class="wallet"
+ onclick="message('المحفظة تحتاج إلى ربط قاعدة بيانات')">
   <i class="fa-solid fa-wallet"></i>
   <b>$ 12.50</b>
  </button>
+
 </header>
 
 <main class="page">
 
+<!-- HERO BANNER -->
+
 <section class="hero">
 
  <div class="hero-copy">
+
   <p class="welcome">مرحباً بك في</p>
+
   <h1>متجر <span>كردو</span></h1>
+
   <h3>💜 كل ما تحتاجه في مكان واحد</h3>
+
   <button class="primary-btn" onclick="goToCategories()">
-   ابدأ التسوق الآن　<i class="fa-solid fa-cart-shopping"></i>
+   ابدأ التسوق الآن
+   <i class="fa-solid fa-cart-shopping"></i>
   </button>
+
  </div>
 
  <div class="hero-art">
+
   <div class="crown">♕</div>
+
   <div class="platforms">
    <i class="fa-brands fa-playstation"></i>
    <i class="fa-brands fa-xbox"></i>
   </div>
 
-  <svg class="gamer-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" aria-label="رسم شخصية لاعب">
+  <svg class="gamer-svg"
+  viewBox="0 0 300 400"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-label="شخصية لاعب">
+
    <defs>
     <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1">
      <stop offset="0" stop-color="#8b18ff"/>
      <stop offset=".5" stop-color="#230044"/>
      <stop offset="1" stop-color="#080014"/>
     </linearGradient>
+
     <linearGradient id="mask" x1="0" y1="0" x2="1" y2="1">
      <stop stop-color="#18052b"/>
      <stop offset="1" stop-color="#030008"/>
@@ -535,116 +878,260 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
    </defs>
 
    <!-- Hood -->
-   <path d="M75 400 Q35 315 55 210 Q45 80 145 35 Q245 50 252 170 Q275 290 290 400Z" fill="url(#hood)" stroke="#9e20ff" stroke-width="5"/>
-   <path d="M88 205 Q72 85 151 55 Q232 67 236 190 Q220 300 150 318 Q100 285 88 205Z" fill="#090314" stroke="#6210b4" stroke-width="7"/>
+   <path
+   d="M75 400 Q35 315 55 210 Q45 80 145 35 Q245 50 252 170 Q275 290 290 400Z"
+   fill="url(#hood)"
+   stroke="#9e20ff"
+   stroke-width="5"/>
+
+   <path
+   d="M88 205 Q72 85 151 55 Q232 67 236 190 Q220 300 150 318 Q100 285 88 205Z"
+   fill="#090314"
+   stroke="#6210b4"
+   stroke-width="7"/>
 
    <!-- Headphones -->
-   <path d="M77 180 Q65 30 151 30 Q238 30 229 180" fill="none" stroke="#a52bff" stroke-width="18" stroke-linecap="round"/>
-   <path d="M77 155 L65 235 Q62 260 92 265 L105 205Z" fill="#24004a" stroke="#b42bff" stroke-width="7"/>
-   <path d="M229 155 L243 235 Q246 260 217 265 L204 205Z" fill="#24004a" stroke="#b42bff" stroke-width="7"/>
+   <path
+   d="M77 180 Q65 30 151 30 Q238 30 229 180"
+   fill="none"
+   stroke="#a52bff"
+   stroke-width="18"
+   stroke-linecap="round"/>
+
+   <path
+   d="M77 155 L65 235 Q62 260 92 265 L105 205Z"
+   fill="#24004a"
+   stroke="#b42bff"
+   stroke-width="7"/>
+
+   <path
+   d="M229 155 L243 235 Q246 260 217 265 L204 205Z"
+   fill="#24004a"
+   stroke="#b42bff"
+   stroke-width="7"/>
+
    <circle cx="83" cy="213" r="12" fill="#d000ff"/>
    <circle cx="224" cy="213" r="12" fill="#d000ff"/>
 
-   <!-- Face mask -->
-   <path d="M105 125 Q150 93 205 125 L193 235 Q155 285 117 235Z" fill="url(#mask)" stroke="#45106f" stroke-width="4"/>
+   <!-- Mask -->
+   <path
+   d="M105 125 Q150 93 205 125 L193 235 Q155 285 117 235Z"
+   fill="url(#mask)"
+   stroke="#45106f"
+   stroke-width="4"/>
 
    <!-- Eyes -->
-   <path d="M117 166 L140 191 M140 166 L117 191" stroke="#ee50ff" stroke-width="7" stroke-linecap="round"/>
-   <path d="M167 166 L190 191 M190 166 L167 191" stroke="#ee50ff" stroke-width="7" stroke-linecap="round"/>
+   <path
+   d="M117 166 L140 191 M140 166 L117 191"
+   stroke="#ee50ff"
+   stroke-width="7"
+   stroke-linecap="round"/>
+
+   <path
+   d="M167 166 L190 191 M190 166 L167 191"
+   stroke="#ee50ff"
+   stroke-width="7"
+   stroke-linecap="round"/>
 
    <!-- Smile -->
-   <path d="M124 218 Q154 248 187 218" fill="none" stroke="#d92cff" stroke-width="5" stroke-linecap="round"/>
-   <path d="M135 223 L139 233 M151 229 L153 239 M169 226 L166 236" stroke="#d92cff" stroke-width="3"/>
+   <path
+   d="M124 218 Q154 248 187 218"
+   fill="none"
+   stroke="#d92cff"
+   stroke-width="5"
+   stroke-linecap="round"/>
+
+   <path
+   d="M135 223 L139 233 M151 229 L153 239 M169 226 L166 236"
+   stroke="#d92cff"
+   stroke-width="3"/>
 
    <!-- Arms -->
-   <path d="M70 285 Q25 305 20 370 L95 400 L150 350 L130 300Z" fill="url(#hood)" stroke="#7718cf" stroke-width="5"/>
-   <path d="M235 285 Q280 305 287 370 L215 400 L157 350 L180 300Z" fill="url(#hood)" stroke="#7718cf" stroke-width="5"/>
-   <path d="M83 340 Q140 385 224 334" fill="none" stroke="#9c28ed" stroke-width="24" stroke-linecap="round"/>
+   <path
+   d="M70 285 Q25 305 20 370 L95 400 L150 350 L130 300Z"
+   fill="url(#hood)"
+   stroke="#7718cf"
+   stroke-width="5"/>
+
+   <path
+   d="M235 285 Q280 305 287 370 L215 400 L157 350 L180 300Z"
+   fill="url(#hood)"
+   stroke="#7718cf"
+   stroke-width="5"/>
+
+   <path
+   d="M83 340 Q140 385 224 334"
+   fill="none"
+   stroke="#9c28ed"
+   stroke-width="24"
+   stroke-linecap="round"/>
+
   </svg>
+
  </div>
 
- <div class="dots"><span></span><span></span><span></span></div>
+ <div class="dots">
+  <span></span>
+  <span></span>
+  <span></span>
+ </div>
+
 </section>
 
+<!-- SEARCH -->
+
 <form class="search" id="searchForm">
- <input id="searchInput" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة">
+
+ <input
+ id="searchInput"
+ type="search"
+ placeholder="ابحث عن خدمة..."
+ aria-label="ابحث عن خدمة">
+
  <button type="submit" aria-label="بحث">
   <i class="fa-solid fa-magnifying-glass"></i>
  </button>
+
 </form>
+
+<!-- CATEGORIES -->
 
 <section class="categories" id="categories">
 
- <button class="category-card" onclick="openCategory('شحن الألعاب')">
-  <div class="category-icon"><i class="fa-solid fa-gamepad"></i></div>
+ <button class="category-card"
+ onclick="openCategory('شحن الألعاب')">
+
+  <div class="category-icon">
+   <i class="fa-solid fa-gamepad"></i>
+  </div>
+
   <div class="category-info">
    <strong>شحن الألعاب</strong>
    <small>Free Fire - PUBG وغيرها</small>
   </div>
-  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+
+  <span class="arrow">
+   <i class="fa-solid fa-chevron-right"></i>
+  </span>
+
  </button>
 
- <button class="category-card" onclick="openCategory('شحن الرصيد')">
-  <div class="category-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+ <button class="category-card"
+ onclick="openCategory('شحن الرصيد')">
+
+  <div class="category-icon">
+   <i class="fa-solid fa-mobile-screen-button"></i>
+  </div>
+
   <div class="category-info">
    <strong>شحن الرصيد</strong>
    <small>جميع الشبكات</small>
   </div>
-  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+
+  <span class="arrow">
+   <i class="fa-solid fa-chevron-right"></i>
+  </span>
+
  </button>
 
- <button class="category-card" onclick="openCategory('خدمات سورية')">
+ <button class="category-card"
+ onclick="openCategory('خدمات سورية')">
+
   <div class="category-icon">🇸🇾</div>
+
   <div class="category-info">
    <strong>خدمات سورية</strong>
    <small>كل الخدمات المحلية</small>
   </div>
-  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+
+  <span class="arrow">
+   <i class="fa-solid fa-chevron-right"></i>
+  </span>
+
  </button>
 
- <button class="category-card" onclick="openCategory('بطاقات رقمية')">
-  <div class="category-icon"><i class="fa-solid fa-credit-card"></i></div>
+ <button class="category-card"
+ onclick="openCategory('بطاقات رقمية')">
+
+  <div class="category-icon">
+   <i class="fa-solid fa-credit-card"></i>
+  </div>
+
   <div class="category-info">
    <strong>بطاقات رقمية</strong>
    <small>Google Play - Amazon</small>
   </div>
-  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+
+  <span class="arrow">
+   <i class="fa-solid fa-chevron-right"></i>
+  </span>
+
  </button>
 
- <button class="category-card" onclick="openCategory('خدمات صيانة')">
-  <div class="category-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+ <button class="category-card"
+ onclick="openCategory('خدمات صيانة')">
+
+  <div class="category-icon">
+   <i class="fa-solid fa-screwdriver-wrench"></i>
+  </div>
+
   <div class="category-info">
    <strong>خدمات صيانة</strong>
    <small>بأسعار مناسبة</small>
   </div>
-  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+
+  <span class="arrow">
+   <i class="fa-solid fa-chevron-right"></i>
+  </span>
+
  </button>
 
- <button class="category-card vip" onclick="openCategory('خدمات مميزة')">
-  <div class="category-icon"><i class="fa-solid fa-crown"></i></div>
+ <button class="category-card vip"
+ onclick="openCategory('خدمات مميزة')">
+
+  <div class="category-icon">
+   <i class="fa-solid fa-crown"></i>
+  </div>
+
   <div class="category-info">
    <strong>خدمات مميزة</strong>
    <small>عروض خاصة</small>
   </div>
-  <span class="arrow"><i class="fa-solid fa-chevron-right"></i></span>
+
+  <span class="arrow">
+   <i class="fa-solid fa-chevron-right"></i>
+  </span>
+
  </button>
 
 </section>
 
+<!-- OFFERS -->
+
 <section class="offer">
- <div class="gift"><i class="fa-solid fa-gift"></i></div>
+
+ <div class="gift">
+  <i class="fa-solid fa-gift"></i>
+ </div>
+
  <div>
   <h2>عروض حصرية</h2>
   <p>لا تفوت الفرصة!</p>
  </div>
+
  <button onclick="message('سيتم إضافة العروض قريباً')">
   عرض العروض ←
  </button>
+
 </section>
 
-<p class="notice" id="notice" role="status">مرحباً بك في متجر كردو</p>
+<p class="notice" id="notice" role="status">
+ مرحباً بك في متجر كردو
+</p>
 
 </main>
+
+<!-- BOTTOM NAVIGATION -->
 
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
 
@@ -658,20 +1145,31 @@ button:focus-visible,input:focus-visible{outline:2px solid #e58aff;outline-offse
   طلباتي
  </button>
 
- <button class="nav-wallet" onclick="message('المحفظة تحتاج إلى ربط آمن')">
-  <span><i class="fa-solid fa-wallet"></i></span>
+ <button class="nav-wallet"
+ onclick="message('المحفظة تحتاج إلى ربط آمن')">
+
+  <span>
+   <i class="fa-solid fa-wallet"></i>
+  </span>
+
   المحفظة
+
  </button>
 
- <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+ <button class="active"
+ onclick="window.scrollTo({top:0,behavior:'smooth'})">
+
   <span><i class="fa-solid fa-house"></i></span>
   الرئيسية
+
  </button>
 
  <button onclick="message('لا توجد إشعارات جديدة')">
+
   <span><i class="fa-solid fa-bell"></i></span>
   الإشعارات
   <span class="count">3</span>
+
  </button>
 
 </nav>
@@ -682,7 +1180,11 @@ function message(text){
 }
 
 function goToCategories(){
- document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+ document.getElementById('categories').scrollIntoView({
+  behavior:'smooth',
+  block:'start'
+ });
+
  message('اختر القسم الذي تريد التسوق منه');
 }
 
@@ -692,255 +1194,16 @@ function openCategory(name){
 
 document.getElementById('searchForm').addEventListener('submit',function(e){
  e.preventDefault();
+
  const term=document.getElementById('searchInput').value.trim();
- message(term ? 'البحث عن: '+term : 'اكتب اسم الخدمة التي تبحث عنها');
+
+ message(
+  term
+  ? 'البحث عن: '+term
+  : 'اكتب اسم الخدمة التي تبحث عنها'
+ );
 });
 </script>
 
 </body>
 </html>
-
-/* ===== MATJAR KIRDU FINAL LAYOUT FIX ===== */
-
-/* الهيدر: القائمة يسار والمحفظة يمين */
-.topbar {
-  direction: ltr;
-  width: 100%;
-  gap: 8px;
-  padding-left: 12px;
-  padding-right: 12px;
-}
-
-.brand {
-  direction: ltr;
-  flex-shrink: 1;
-  min-width: 0;
-}
-
-.brand-name {
-  direction: ltr;
-}
-
-.brand small {
-  direction: rtl;
-}
-
-.menu-btn,
-.bell,
-.wallet {
-  flex-shrink: 0;
-}
-
-/* البانر: النص يسار والشخصية يمين */
-.hero {
-  direction: ltr;
-  min-height: 390px;
-  display: flex;
-  align-items: center;
-}
-
-.hero-copy {
-  direction: rtl;
-  position: relative;
-  width: 55%;
-  margin-right: auto;
-  margin-left: 0;
-  text-align: center;
-  z-index: 4;
-  flex-shrink: 0;
-}
-
-.hero-art {
-  position: absolute;
-  direction: ltr;
-  right: 0;
-  left: auto;
-  width: 43%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.gamer-svg {
-  width: 100%;
-  height: 95%;
-  object-fit: contain;
-}
-
-.crown {
-  z-index: 3;
-}
-
-.platforms {
-  z-index: 3;
-}
-
-/* ضبط حجم نص البانر */
-.hero-copy .welcome {
-  font-size: clamp(19px, 4vw, 27px);
-}
-
-.hero h1 {
-  font-size: clamp(32px, 7vw, 65px);
-  line-height: 1.35;
-}
-
-.hero-copy h3 {
-  font-size: clamp(14px, 3vw, 19px);
-  line-height: 1.8;
-}
-
-.primary-btn {
-  max-width: 100%;
-  font-size: clamp(13px, 3vw, 19px);
-  padding: 13px 17px;
-}
-
-/* البحث: زر البحث يمين */
-.search {
-  direction: ltr;
-}
-
-.search input {
-  direction: rtl;
-  text-align: right;
-}
-
-/* البطاقات: الألعاب يسار والرصيد يمين */
-.categories {
-  direction: ltr;
-}
-
-.category-card {
-  direction: rtl;
-  min-width: 0;
-}
-
-.category-info {
-  direction: rtl;
-}
-
-.category-icon {
-  flex-shrink: 0;
-}
-
-/* العروض */
-.offer {
-  direction: ltr;
-}
-
-.offer > div {
-  direction: rtl;
-}
-
-.offer button {
-  direction: rtl;
-}
-
-/* القائمة السفلية */
-.bottom-nav {
-  direction: ltr;
-}
-
-.bottom-nav button {
-  direction: rtl;
-}
-
-/* ضبط الهاتف */
-@media(max-width:600px) {
-  .topbar {
-    height: 105px;
-    padding: 8px 10px;
-    gap: 6px;
-  }
-
-  .brand-icon {
-    font-size: 38px;
-  }
-
-  .brand-name {
-    font-size: 17px;
-  }
-
-  .brand small {
-    font-size: 12px;
-  }
-
-  .wallet {
-    font-size: 14px;
-    padding: 10px 9px;
-  }
-
-  .menu-btn,
-  .bell {
-    font-size: 23px;
-  }
-
-  .hero {
-    min-height: 370px;
-    padding: 12px;
-  }
-
-  .hero-copy {
-    width: 56%;
-    margin-right: auto;
-    margin-left: 0;
-  }
-
-  .hero-art {
-    width: 44%;
-    right: 0;
-  }
-
-  .hero h1 {
-    font-size: clamp(31px, 8vw, 47px);
-  }
-
-  .hero-copy h3 {
-    font-size: 14px;
-    margin: 8px 0 17px;
-  }
-
-  .primary-btn {
-    padding: 11px 10px;
-  }
-
-  .category-card {
-    min-height: 145px;
-  }
-}
-
-@media(max-width:370px) {
-  .brand-icon {
-    font-size: 30px;
-  }
-
-  .brand-name {
-    font-size: 14px;
-  }
-
-  .wallet {
-    font-size: 12px;
-    padding: 8px 6px;
-  }
-
-  .hero {
-    min-height: 340px;
-  }
-
-  .hero-copy {
-    width: 57%;
-  }
-
-  .hero-art {
-    width: 43%;
-  }
-
-  .hero h1 {
-    font-size: 29px;
-  }
-
-  .hero-copy h3 {
-    font-size: 12px;
-  }
-}
