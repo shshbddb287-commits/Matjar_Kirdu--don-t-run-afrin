@@ -224,5 +224,452 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </button>  <button class="payment-card" onclick="showBinanceForm()">  
 <i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i>  
 <span><b>Binance Pay</b><br><small>الدفع عبر Binance Pay - USDT</small></span>  
-</button>  <p class="small-note">سيتم إرسال طلب الشحن للمراجعة، ولن يضاف الرصيد تلقائياً قبل التأكد من التحويل.</p
+</button>   
+<p class="small-note">سيتم إرسال طلب الشحن للمراجعة، ولن يضاف الرصيد تلقائياً قبل التأكد من التحويل.</p>
+
+  </div>
+</div>
+
+<!-- نافذة شام كاش -->
+<div class="overlay" id="shamModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'shamModal')">
+  <div class="modal">
+    <button class="close" type="button" onclick="closeModal('shamModal')">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-icon">
+      <i class="fa-solid fa-money-bill-transfer"></i>
+    </div>
+
+    <h2>شحن عبر شام كاش</h2>
+    <p class="muted">أدخل معلومات التحويل لإرسال طلب الشحن.</p>
+
+    <form id="shamForm">
+      <label class="field">
+        المبلغ
+        <input id="shamAmount" type="number" min="1" step="0.01" placeholder="مثلاً 10" required>
+      </label>
+
+      <label class="field">
+        رقم العملية
+        <input id="shamTransaction" type="text" placeholder="أدخل رقم العملية" required>
+      </label>
+
+      <label class="field">
+        رقم الهاتف
+        <input id="shamPhone" type="tel" placeholder="09xxxxxxxx" required>
+      </label>
+
+      <button class="submit-btn" type="submit">
+        إرسال طلب الشحن
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- نافذة Binance -->
+<div class="overlay" id="binanceModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'binanceModal')">
+  <div class="modal">
+    <button class="close" type="button" onclick="closeModal('binanceModal')">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-icon">
+      <i class="fa-brands fa-bitcoin"></i>
+    </div>
+
+    <h2>شحن عبر Binance Pay</h2>
+    <p class="muted">أدخل معلومات التحويل لإرسال طلب الشحن.</p>
+
+    <form id="binanceForm">
+      <label class="field">
+        المبلغ بالدولار
+        <input id="binanceAmount" type="number" min="1" step="0.01" placeholder="مثلاً 10" required>
+      </label>
+
+      <label class="field">
+        رقم العملية TXID
+        <input id="binanceTxid" type="text" placeholder="أدخل TXID" required>
+      </label>
+
+      <label class="field">
+        Binance ID
+        <input id="binanceUser" type="text" placeholder="أدخل Binance ID" required>
+      </label>
+
+      <button class="submit-btn" type="submit">
+        إرسال طلب الشحن
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- نافذة الأقسام -->
+<div class="overlay" id="categoryModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'categoryModal')">
+  <div class="modal">
+    <button class="close" type="button" onclick="closeModal('categoryModal')">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-icon" id="categoryModalIcon">
+      <i class="fa-solid fa-store"></i>
+    </div>
+
+    <h2 id="categoryTitle">الخدمات</h2>
+    <p class="muted" id="categoryDescription">اختر الخدمة التي تريدها.</p>
+
+    <div id="categoryProducts"></div>
+  </div>
+</div>
+
+<!-- نافذة الرسائل -->
+<div class="overlay" id="messageModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'messageModal')">
+  <div class="modal">
+    <button class="close" type="button" onclick="closeModal('messageModal')">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-icon">
+      <i class="fa-solid fa-circle-info"></i>
+    </div>
+
+    <h2>متجر كردو</h2>
+    <p class="muted" id="messageText"></p>
+
+    <button class="submit-btn" type="button" onclick="closeModal('messageModal')">
+      حسناً
+    </button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const STORAGE = {
+  balance: "kirdu_balance",
+  user: "kirdu_user",
+  orders: "kirdu_orders"
+};
+
+const categoryData = {
+  "شحن الألعاب": {
+    icon: '<i class="fa-solid fa-gamepad"></i>',
+    description: "اختر لعبة لشحن الرصيد أو العملات.",
+    products: ["Free Fire", "PUBG Mobile", "Call of Duty Mobile", "Mobile Legends"]
+  },
+  "شحن الرصيد": {
+    icon: '<i class="fa-solid fa-mobile-screen-button"></i>',
+    description: "خدمات شحن رصيد الهاتف.",
+    products: ["سيريتل", "MTN", "باقات الإنترنت"]
+  },
+  "خدمات سورية": {
+    icon: "🇸🇾",
+    description: "الخدمات الرقمية والمحلية السورية.",
+    products: ["خدمات إلكترونية", "شحن محلي", "بطاقات سورية"]
+  },
+  "بطاقات رقمية": {
+    icon: '<i class="fa-solid fa-credit-card"></i>',
+    description: "بطاقات رقمية وخدمات إلكترونية.",
+    products: ["Google Play", "Amazon", "Apple Gift Card", "Steam"]
+  },
+  "خدمات صيانة": {
+    icon: '<i class="fa-solid fa-screwdriver-wrench"></i>',
+    description: "خدمات صيانة ودعم.",
+    products: ["صيانة برمجية", "تثبيت برامج", "دعم فني"]
+  },
+  "خدمات مميزة": {
+    icon: '<i class="fa-solid fa-crown"></i>',
+    description: "عروض وخدمات خاصة.",
+    products: ["عضوية VIP", "عروض خاصة", "خدمات سريعة"]
+  }
+};
+
+function getBalance() {
+  const value = Number(localStorage.getItem(STORAGE.balance));
+  return Number.isFinite(value) && value >= 0 ? value : 0;
+}
+
+function updateBalance() {
+  const el = document.getElementById("balance");
+  if (el) el.textContent = "$ " + getBalance().toFixed(2);
+}
+
+function getUser() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE.user));
+  } catch {
+    return null;
+  }
+}
+
+function getOrders() {
+  try {
+    const orders = JSON.parse(localStorage.getItem(STORAGE.orders));
+    return Array.isArray(orders) ? orders : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveOrders(orders) {
+  localStorage.setItem(STORAGE.orders, JSON.stringify(orders));
+}
+
+function message(text) {
+  document.getElementById("messageText").textContent = text;
+  document.getElementById("messageModal").classList.add("show");
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.remove("show");
+}
+
+function closeOutside(event, id) {
+  if (event.target.id === id) closeModal(id);
+}
+
+function closeAllModals() {
+  document.querySelectorAll(".overlay").forEach(function(modal) {
+    modal.classList.remove("show");
+  });
+}
+
+function openAccount() {
+  closeAllModals();
+
+  const user = getUser();
+  const loggedOut = document.getElementById("loggedOut");
+  const loggedIn = document.getElementById("loggedIn");
+  const topLogin = document.getElementById("topLogin");
+
+  if (user) {
+    loggedOut.style.display = "none";
+    loggedIn.style.display = "block";
+
+    document.getElementById("userName").textContent = user.name;
+    document.getElementById("userEmail").textContent = user.email;
+    document.getElementById("userPhoto").src = user.photo;
+
+    topLogin.textContent = "حسابي";
+  } else {
+    loggedOut.style.display = "block";
+    loggedIn.style.display = "none";
+    topLogin.textContent = "تسجيل الدخول";
+  }
+
+  document.getElementById("accountModal").classList.add("show");
+}
+
+function loginWithGoogle() {
+  const user = {
+    name: "مستخدم متجر كردو",
+    email: "demo@kirdu.store",
+    photo: "https://www.gravatar.com/avatar/?d=mp"
+  };
+
+  localStorage.setItem(STORAGE.user, JSON.stringify(user));
+  closeModal("accountModal");
+  message("تم تسجيل الدخول بنجاح.");
+}
+
+function logoutUser() {
+  localStorage.removeItem(STORAGE.user);
+  closeModal("accountModal");
+  message("تم تسجيل الخروج.");
+}
+
+function showMyOrders() {
+  closeAllModals();
+
+  const list = document.getElementById("ordersList");
+  const orders = getOrders();
+
+  if (!orders.length) {
+    list.innerHTML = `
+      <div class="order-item">
+        لا توجد طلبات حتى الآن.
+      </div>
+    `;
+  } else {
+    list.innerHTML = orders.slice().reverse().map(function(order) {
+      return `
+        <div class="order-item">
+          <b>${escapeHTML(order.title)}</b><br>
+          المبلغ: $${Number(order.amount).toFixed(2)}<br>
+          طريقة الدفع: ${escapeHTML(order.method)}<br>
+          الحالة:
+          <b style="color:#f3ba2f">
+            ${escapeHTML(order.status)}
+          </b><br>
+          <small>${escapeHTML(order.date)}</small>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("ordersModal").classList.add("show");
+}
+
+function addOrder(title, amount, method) {
+  const orders = getOrders();
+
+  orders.push({
+    title: title,
+    amount: Number(amount),
+    method: method,
+    status: "قيد المراجعة",
+    date: new Date().toLocaleString("ar-SY")
+  });
+
+  saveOrders(orders);
+}
+
+function openRecharge() {
+  closeAllModals();
+  document.getElementById("rechargeModal").classList.add("show");
+}
+
+function showShamForm() {
+  closeAllModals();
+  document.getElementById("shamModal").classList.add("show");
+}
+
+function showBinanceForm() {
+  closeAllModals();
+  document.getElementById("binanceModal").classList.add("show");
+}
+
+function goToCategories() {
+  document.getElementById("categories").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function openCategory(category) {
+  const data = categoryData[category];
+
+  if (!data) {
+    message("الخدمة غير متوفرة حالياً.");
+    return;
+  }
+
+  closeAllModals();
+
+  document.getElementById("categoryTitle").textContent = category;
+  document.getElementById("categoryDescription").textContent = data.description;
+  document.getElementById("categoryModalIcon").innerHTML = data.icon;
+
+  document.getElementById("categoryProducts").innerHTML =
+    data.products.map(function(product) {
+      return `
+        <button
+          type="button"
+          class="payment-card"
+          onclick="selectService('${product.replace(/'/g, "\\'")}')">
+          <i class="fa-solid fa-circle-check" style="color:#d52cff"></i>
+          <span>
+            <b>${escapeHTML(product)}</b><br>
+            <small>اضغط لاختيار هذه الخدمة</small>
+          </span>
+        </button>
+      `;
+    }).join("");
+
+  document.getElementById("categoryModal").classList.add("show");
+}
+
+function selectService(service) {
+  closeModal("categoryModal");
+  message("تم اختيار: " + service);
+}
+
+function searchServices(query) {
+  const value = query.trim().toLowerCase();
+
+  if (!value) {
+    message("اكتب اسم الخدمة التي تبحث عنها.");
+    return;
+  }
+
+  for (const category in categoryData) {
+    const data = categoryData[category];
+
+    if (
+      category.toLowerCase().includes(value) ||
+      data.products.some(function(product) {
+        return product.toLowerCase().includes(value);
+      })
+    ) {
+      openCategory(category);
+      return;
+    }
+  }
+
+  message("لم نجد خدمة مطابقة للبحث.");
+}
+
+function escapeHTML(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+  updateBalance();
+
+  document.getElementById("searchForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    searchServices(document.getElementById("searchInput").value);
+  });
+
+  document.getElementById("shamForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const amount = Number(document.getElementById("shamAmount").value);
+
+    if (!amount || amount <= 0) {
+      message("أدخل مبلغاً صحيحاً.");
+      return;
+    }
+
+    addOrder("شحن المحفظة - شام كاش", amount, "شام كاش");
+
+    this.reset();
+    closeModal("shamModal");
+
+    message("تم إرسال طلب شحن شام كاش بنجاح.");
+  });
+
+  document.getElementById("binanceForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const amount = Number(document.getElementById("binanceAmount").value);
+
+    if (!amount || amount <= 0) {
+      message("أدخل مبلغاً صحيحاً.");
+      return;
+    }
+
+    addOrder("شحن المحفظة - Binance Pay", amount, "Binance Pay");
+
+    this.reset();
+    closeModal("binanceModal");
+
+    message("تم إرسال طلب شحن Binance بنجاح.");
+  });
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+      closeAllModals();
+    }
+  });
+});
 </script>
+
+</body>
+</html>
