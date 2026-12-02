@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -148,6 +149,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="modal-icon"><i class="fa-solid fa-wallet"></i></div>
   <h2>شحن المحفظة</h2><p class="muted">اختر وسيلة الدفع المناسبة لك</p>
   <button class="payment-card" onclick="showShamForm()"><i class="fa-solid fa-money-bill-transfer"></i><span><b>شام كاش</b><br><small class="muted">الدفع عبر Sham Cash</small></span><i class="fa-solid fa-chevron-left"></i></button>
+  <button class="payment-card" onclick="showBinanceForm()"><i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i><span><b>Binance Pay</b><br><small class="muted">الدفع عبر Binance Pay - USDT</small></span><i class="fa-solid fa-chevron-left"></i></button>
   <p class="small-note">سيتم إرسال طلب الشحن للمراجعة، ولن يضاف الرصيد تلقائياً قبل التأكد من التحويل.</p>
  </div>
 </div>
@@ -179,6 +181,38 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
    <button class="submit-btn" id="submitOrder" type="submit">إرسال طلب الشحن</button>
   </form>
   <p class="small-note">لا ترسل كلمة مرور أو رمز تحقق. احتفظ بإيصال التحويل حتى تتم مراجعة طلبك.</p>
+ </div>
+</div>
+
+<!-- نافذة بيانات Binance Pay -->
+<div class="overlay" id="binanceModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'binanceModal')">
+ <div class="modal">
+  <button class="close" onclick="closeModal('binanceModal')" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+  <div class="modal-icon" style="background:linear-gradient(135deg,#f3ba2f,#a87500);box-shadow:0 0 20px #c89420"><i class="fa-brands fa-bitcoin"></i></div>
+  <h2>الشحن عبر Binance Pay</h2>
+  <p class="muted">حوّل مبلغ USDT عبر Binance Pay إلى المعرّف التالي، ثم أدخل بيانات التحويل.</p>
+  <div style="text-align:right;font-size:13px;color:#e8d8f5">Binance Pay ID</div>
+  <div class="account">
+   <code id="binanceId">948735630</code>
+   <button class="copy-btn" onclick="copyBinanceId()">نسخ <i class="fa-regular fa-copy"></i></button>
+  </div>
+  <div class="payment-card">
+   <i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i>
+   <span><b>عملة التحويل: USDT</b><br><small class="muted">استخدم Binance Pay ID أعلاه فقط</small></span>
+  </div>
+  <form id="binanceForm">
+   <label class="field">المبلغ المحوّل (USDT)
+    <input id="binanceAmount" type="number" min="0.01" step="0.01" placeholder="اكتب مبلغ USDT" required>
+   </label>
+   <label class="field">رقم العملية / مرجع التحويل
+    <input id="binanceTransactionId" type="text" maxlength="100" placeholder="أدخل رقم مرجع التحويل" required>
+   </label>
+   <label class="field">ملاحظة (اختياري)
+    <input id="binanceNote" type="text" maxlength="250" placeholder="أي معلومات إضافية">
+   </label>
+   <button class="submit-btn" id="submitBinanceOrder" type="submit">إرسال طلب الشحن</button>
+  </form>
+  <p class="small-note">تأكد من إرسال USDT عبر Binance Pay إلى المعرّف الصحيح. لن يضاف الرصيد قبل التحقق اليدوي من التحويل.</p>
  </div>
 </div>
 
@@ -228,6 +262,11 @@ function showShamForm(){
  document.getElementById('shamModal').classList.add('show');
  document.body.style.overflow='hidden';
 }
+function showBinanceForm(){
+ closeModal('rechargeModal');
+ document.getElementById('binanceModal').classList.add('show');
+ document.body.style.overflow='hidden';
+}
 function closeModal(id){
  document.getElementById(id).classList.remove('show');
  if(!document.querySelector('.overlay.show')) document.body.style.overflow='';
@@ -243,10 +282,19 @@ function copyShamId(){
   message('اضغط مطولاً على المعرّف لنسخه');
  }
 }
+function copyBinanceId(){
+ const value=document.getElementById('binanceId').textContent.trim();
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(value).then(()=>message('تم نسخ Binance Pay ID')).catch(()=>message('تعذر النسخ، انسخ المعرّف يدويًا'));
+ }else{
+  message('اضغط مطولاً على المعرّف لنسخه');
+ }
+}
 document.addEventListener('keydown',function(event){
  if(event.key==='Escape'){
   closeModal('shamModal');
   closeModal('rechargeModal');
+  closeModal('binanceModal');
  }
 });
 document.getElementById('searchForm').addEventListener('submit',function(e){
@@ -255,59 +303,32 @@ document.getElementById('searchForm').addEventListener('submit',function(e){
  message(term?'البحث عن: '+term:'اكتب اسم الخدمة التي تبحث عنها');
 });
 
-document.getElementById('shamForm').addEventListener('submit', async function(e){
- e.preventDefault();
- const submitButton=document.getElementById('submitOrder');
- const amount=Number(document.getElementById('amount').value);
- const currency=document.getElementById('currency').value;
- const transactionId=document.getElementById('transactionId').value.trim();
- const customerNote=document.getElementById('customerNote').value.trim();
-
- if(!Number.isFinite(amount) || amount<=0){
-  message('أدخل مبلغاً صحيحاً أكبر من صفر');
-  return;
- }
- if(transactionId.length<3){
-  message('أدخل رقم العملية بشكل صحيح');
-  return;
- }
+async function sendOrder(orderData,submitButton,form,messageText){
  if(!firebaseReady || !db || !auth){
   message('تعذر الاتصال بقاعدة البيانات. تحقق من إعدادات Firebase');
   return;
  }
-
  submitButton.disabled=true;
  submitButton.textContent='جارٍ إرسال الطلب...';
-
  try{
   let user=auth.currentUser;
   if(!user){
    const credential=await auth.signInAnonymously();
    user=credential.user;
   }
-
-  const orderData={
-   userId:user.uid,
-   paymentMethod:'Sham Cash',
-   accountName:'Sabri Mohammad Mohammad',
-   currency:currency,
-   amount:amount,
-   transactionId:transactionId,
-   customerNote:customerNote,
-   status:'pending',
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  };
-
+  orderData.userId=user.uid;
+  orderData.status='pending';
+  orderData.createdAt=firebase.firestore.FieldValue.serverTimestamp();
   const docRef=await db.collection('orders').add(orderData);
-  document.getElementById('shamForm').reset();
-  closeModal('shamModal');
-  message('تم إرسال طلبك بنجاح. رقم الطلب: '+docRef.id+' — بانتظار المراجعة');
+  form.reset();
+  closeModal(form.id==='shamForm'?'shamModal':'binanceModal');
+  message(messageText+' رقم الطلب: '+docRef.id+' — بانتظار المراجعة');
  }catch(error){
   console.error('Order submission error:',error);
   if(error.code==='auth/operation-not-allowed'){
    message('يجب تفعيل تسجيل الدخول المجهول Anonymous في Firebase Authentication');
   }else if(error.code==='permission-denied'){
-   message('قواعد Firestore تمنع الإرسال. أضف القواعد الموضحة مع هذا الملف');
+   message('قواعد Firestore قد تمنع الإرسال. يجب السماح بطريقة الدفع الجديدة Binance Pay أيضاً');
   }else{
    message('لم يتم إرسال الطلب. تحقق من الإنترنت وإعدادات Firebase ثم حاول مجدداً');
   }
@@ -315,6 +336,43 @@ document.getElementById('shamForm').addEventListener('submit', async function(e)
   submitButton.disabled=false;
   submitButton.textContent='إرسال طلب الشحن';
  }
+}
+
+document.getElementById('shamForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const amount=Number(document.getElementById('amount').value);
+ const currency=document.getElementById('currency').value;
+ const transactionId=document.getElementById('transactionId').value.trim();
+ const customerNote=document.getElementById('customerNote').value.trim();
+ if(!Number.isFinite(amount)||amount<=0){message('أدخل مبلغاً صحيحاً أكبر من صفر');return;}
+ if(transactionId.length<3){message('أدخل رقم العملية بشكل صحيح');return;}
+ const orderData={
+  paymentMethod:'Sham Cash',
+  accountName:'Sabri Mohammad Mohammad',
+  currency:currency,
+  amount:amount,
+  transactionId:transactionId,
+  customerNote:customerNote
+ };
+ await sendOrder(orderData,document.getElementById('submitOrder'),this,'تم إرسال طلب شام كاش بنجاح.');
+});
+
+document.getElementById('binanceForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const amount=Number(document.getElementById('binanceAmount').value);
+ const transactionId=document.getElementById('binanceTransactionId').value.trim();
+ const customerNote=document.getElementById('binanceNote').value.trim();
+ if(!Number.isFinite(amount)||amount<=0){message('أدخل مبلغ USDT صحيحاً أكبر من صفر');return;}
+ if(transactionId.length<3){message('أدخل رقم مرجع التحويل بشكل صحيح');return;}
+ const orderData={
+  paymentMethod:'Binance Pay',
+  paymentId:'948735630',
+  currency:'USDT',
+  amount:amount,
+  transactionId:transactionId,
+  customerNote:customerNote
+ };
+ await sendOrder(orderData,document.getElementById('submitBinanceOrder'),this,'تم إرسال طلب Binance Pay بنجاح.');
 });
 </script>
 </body>
