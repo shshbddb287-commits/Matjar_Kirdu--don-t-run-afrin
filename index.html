@@ -285,7 +285,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <button class="close" type="button" onclick="closeModal('shamModal')"><i class="fa-solid fa-xmark"></i></button>
 <div class="modal-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
 <h2>شحن عبر شام كاش</h2>
-<p class="muted">اختر العملة التي تريد الشحن بها، ثم أدخل المبلغ ومعلومات التحويل.</p>
+<p class="muted">اختر العملة التي تريد الشحن بها، ثم أدخل المبلغ ورقم العملية.</p>
 
 <div class="address-title">اسم صاحب حساب شام كاش</div>
 <div class="payment-address" id="shamOwner">Sabri Mohammad Mohammad</div>
@@ -314,11 +314,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <label class="field">
 رقم العملية
 <input id="shamTransaction" type="text" placeholder="أدخل رقم العملية" required>
-</label>
-
-<label class="field">
-رقم الهاتف
-<input id="shamPhone" type="tel" placeholder="09xxxxxxxx" required>
 </label>
 
 <button class="submit-btn" type="submit">إرسال طلب الشحن</button>
@@ -547,7 +542,6 @@ function showMyOrders(){
           المبلغ: ${escapeHTML(amountText)}<br>
           طريقة الدفع: ${escapeHTML(order.method)}<br>
           الحالة: <b style="color:#f3ba2f">${escapeHTML(order.status)}</b><br>
-          ${order.phone ? "رقم الهاتف: " + escapeHTML(order.phone) + "<br>" : ""}
           ${order.transaction ? "رقم العملية: " + escapeHTML(order.transaction) + "<br>" : ""}
           <small>${escapeHTML(order.date)}</small>
         </div>`;
@@ -668,27 +662,21 @@ document.addEventListener("DOMContentLoaded", function(){
 
   document.getElementById("shamCurrency").addEventListener("change",updateShamCurrency);
 
-  /* طلب شام كاش */
+  /* طلب شام كاش - رقم العملية فقط بدون رقم هاتف */
   document.getElementById("shamForm").addEventListener("submit",function(e){
     e.preventDefault();
 
     const currency = document.getElementById("shamCurrency").value;
     const amount = Number(document.getElementById("shamAmount").value);
     const transaction = document.getElementById("shamTransaction").value.trim();
-    const phone = document.getElementById("shamPhone").value.trim();
 
     if(!Number.isFinite(amount) || amount < 1){
       message(currency === "USD" ? "أقل مبلغ للشحن هو 1 دولار." : "أدخل مبلغاً صحيحاً بالليرة السورية الجديدة.");
       return;
     }
 
-    if(currency === "USD" && amount < 1){
-      message("أقل مبلغ للشحن بالدولار هو 1 دولار.");
-      return;
-    }
-
-    if(!transaction || !phone){
-      message("يرجى إدخال رقم العملية ورقم الهاتف.");
+    if(!transaction){
+      message("يرجى إدخال رقم العملية.");
       return;
     }
 
@@ -697,8 +685,7 @@ document.addEventListener("DOMContentLoaded", function(){
       amount:amount,
       currency:currency,
       method:"شام كاش",
-      transaction:transaction,
-      phone:phone
+      transaction:transaction
     });
 
     this.reset();
