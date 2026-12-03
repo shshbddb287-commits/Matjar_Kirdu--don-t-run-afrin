@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080313">
+<title>Matjar Kirdu | متجر كردو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#07040e;--panel:#10091e;--purple:#a000ff;--pink:#d52cff;--white:#fff;--muted:#d3c6e5}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#19052c,#080511 55%,#030207);color:white;font-family:'Cairo',Arial,sans-serif;padding-bottom:110px;overflow-x:hidden}
+button,input,select{font:inherit}button{color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e58aff;outline-offset:3px}
+
+/* شاشة افتتاحية متجر كردو */
+.kirdu-splash{
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:radial-gradient(ellipse at center,rgba(91,0,145,.42),transparent 65%),#030106;
+ opacity:1;
+ visibility:visible;
+ transition:opacity .9s ease,visibility .9s ease;
+}
+.kirdu-splash img{display:block;width:min(92vw,650px);max-height:85vh;object-fit:contain;filter:drop-shadow(0 0 25px rgba(174,0,255,.55));animation:kirduLogoAppear 1s ease both}
+.kirdu-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes kirduLogoAppear{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+
+.topbar{width:100%;max-width:1100px;height:115px;padding:12px 18px;margin:auto;display:flex;direction:ltr;align-items:center;justify-content:space-between;gap:10px}
+.menu-btn,.bell{position:relative;flex-shrink:0;border:0;background:transparent;font-size:29px}
+.brand{display:flex;direction:ltr;align-items:center;gap:9px;min-width:0}
+.brand-icon{font-size:55px;color:#d000ff;filter:drop-shadow(0 0 12px #a000ff)}
+.brand-name{direction:ltr;font-size:clamp(17px,4vw,29px);font-weight:900;white-space:nowrap}
+.brand-name span{color:#c000ff}.brand small{display:block;direction:rtl;text-align:center;font-size:15px;color:#eee}
+.count{position:absolute;top:-5px;right:-7px;background:#ed174a;border-radius:50%;min-width:25px;height:25px;padding:0 5px;display:grid;place-items:center;font-size:13px}
+.count[hidden]{display:none}
+.wallet{flex-shrink:0;background:linear-gradient(120deg,#29004f,#7600dc);border:1px solid #e050ff;border-radius:19px;padding:13px 15px;box-shadow:0 0 18px #9700ff;font-size:18px;white-space:nowrap}
+.login-top{border:1px solid #e8a0ff;background:linear-gradient(110deg,#8500eb,#d000ff);border-radius:25px;padding:9px 12px;font-size:12px;font-weight:900;white-space:nowrap}
+.page{width:min(calc(100% - 36px),1000px);margin:auto}
+.hero{direction:ltr;min-height:390px;position:relative;overflow:hidden;display:flex;align-items:center;border:2px solid #d02aff;border-radius:31px;background:radial-gradient(ellipse at 75% 45%,#37006c,#160025 45%,#080311 80%);box-shadow:0 0 20px #a000ff,inset 0 0 35px #6500a8;padding:20px}
+.hero:before,.hero:after{content:"";position:absolute;width:260px;height:500px;border:15px solid #a000ff;transform:rotate(40deg);filter:blur(4px);opacity:.28;pointer-events:none}
+.hero:before{left:-190px;top:-180px}.hero:after{right:-210px;bottom:-230px}
+.hero-copy{direction:rtl;position:relative;z-index:4;width:56%;text-align:center}
+/* صورة البانر الجديدة مكان عبارة الترحيب واسم المتجر */
+.hero-banner-image{display:block;width:100%;max-width:450px;height:auto;margin:0 auto 10px;object-fit:contain;filter:drop-shadow(0 0 12px #a000ff)}
+.hero-copy h3{font-size:clamp(14px,3vw,20px);line-height:1.8;margin:10px 0 23px}
+.primary-btn{max-width:100%;border:1px solid #f3b0ff;background:linear-gradient(110deg,#8500eb,#d000ff);border-radius:45px;padding:13px 19px;font-size:clamp(14px,3vw,19px);font-weight:900;box-shadow:0 0 20px #b000ff}
+.hero-art{position:absolute;right:0;bottom:0;width:44%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.gamer-svg{width:100%;max-width:380px;height:96%;filter:drop-shadow(0 0 17px #a000ff)}
+.crown{position:absolute;top:8%;left:4%;color:#e83bff;font-size:55px;transform:rotate(-15deg)}
+.platforms{position:absolute;top:29%;left:0;font-size:33px;display:flex;flex-direction:column;gap:12px;color:#19aaff}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:5}
+.dots span{width:19px;height:19px;border-radius:50%;background:#61566f;border:2px solid #fff}.dots span:first-child{background:#ae00ff}
+.search{direction:ltr;display:flex;margin:25px 0;padding:5px;border:1px solid #8c43c2;border-radius:50px;background:#171224;box-shadow:0 0 15px #6e168e}
+.search input{direction:rtl;flex:1;min-width:0;background:transparent;border:0;color:white;text-align:right;padding:12px 20px;font-size:19px}
+.search button{flex-shrink:0;width:68px;height:68px;border:0;border-radius:50%;background:linear-gradient(135deg,#a000ff,#5100b8);font-size:29px}
+.categories{direction:ltr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.category-card{direction:rtl;min-width:0;min-height:165px;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;text-align:right;padding:13px 10px;border:1px solid #c02cff;border-radius:23px;background:radial-gradient(ellipse at 15% 50%,#3c006d,#11091e 70%);box-shadow:inset 0 0 20px #450078,0 0 12px #8500cc}
+.category-icon{width:40%;min-width:55px;display:flex;justify-content:center;align-items:center;font-size:clamp(38px,8vw,75px);filter:drop-shadow(0 0 12px #a000ff)}
+.category-info{flex:1;min-width:0;padding-bottom:23px}.category-info strong{display:block;font-size:clamp(16px,3.8vw,26px);font-weight:900}
+.category-info small{display:block;color:#ded1ed;font-size:clamp(10px,2.6vw,15px);margin-top:6px}
+.arrow{position:absolute;left:10px;bottom:10px;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e000ff,#6700c9);border:1px solid #ed9bff;font-size:23px}
+.vip{border-color:#e8ae46;background:radial-gradient(ellipse at 15% 50%,#593600,#150e16 75%)}
+.offer{direction:ltr;margin:23px 0 15px;min-height:135px;padding:15px 20px;border:1px solid #bd35ff;border-radius:25px;background:radial-gradient(ellipse at 20% 50%,#43006f,#10051d 75%);box-shadow:0 0 15px #8400c2;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.offer>div{direction:rtl}.gift{font-size:clamp(50px,12vw,95px);color:#d82cff}
+.offer h2{font-size:clamp(20px,5vw,33px);margin:0}.offer p{color:#e15bff;font-weight:900;margin:0}
+.offer button{background:linear-gradient(110deg,#8500e8,#d000ff);border:1px solid #ed9cff;border-radius:40px;padding:12px 18px;font-weight:900;white-space:nowrap}
+.notice{text-align:center;color:#cbb9dc;font-size:14px;min-height:22px}
+.bottom-nav{direction:ltr;position:fixed;z-index:20;bottom:0;left:0;right:0;height:94px;padding:7px 3px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;background:rgba(7,4,16,.97);border-top:1px solid #64218d;backdrop-filter:blur(15px)}
+.bottom-nav button{direction:rtl;position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;min-width:0;font-size:13px;color:#eee}
+.bottom-nav button span{font-size:29px;line-height:1.2}.bottom-nav button.active{color:#d52cff;font-weight:900}
+.nav-wallet span:first-child{width:70px;height:70px;margin-top:-40px;display:grid;place-items:center;border-radius:50%;border:1px solid #e7a0ff;background:radial-gradient(circle,#c000ff,#480080);box-shadow:0 0 20px #b000ff;font-size:32px}
+.bottom-nav .count{top:-5px;right:13px}
+.overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);overflow-y:auto}
+.overlay.show{display:flex}.modal{position:relative;width:min(100%,440px);max-height:92vh;overflow-y:auto;padding:25px 19px 22px;text-align:center;border:1px solid #d02aff;border-radius:27px;background:radial-gradient(ellipse at 50% 0,#39005f,#10091e 70%);box-shadow:0 0 30px #a000ff}
+.modal.wide{width:min(100%,720px)}.close{position:absolute;top:10px;left:12px;width:36px;height:36px;border:1px solid #74349c;border-radius:50%;background:#241035;font-size:19px}
+.modal-icon{width:68px;height:68px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#a000ff,#510080);box-shadow:0 0 20px #a000ff;font-size:30px}
+.modal h2{margin:8px 0 5px;font-size:23px}.muted{margin:0 0 17px;color:#cbb9dc;font-size:13px;line-height:1.8}
+.payment-card,.field{width:100%;margin:9px 0;padding:13px;border:1px solid #8130b0;border-radius:15px;background:#1b1028;color:#fff;text-align:right}
+.payment-card{display:flex;align-items:center;gap:12px}.payment-card i{font-size:27px;color:#22d6a2}
+.field{display:block;font-size:14px}.field input,.field select{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #60327c;border-radius:10px;background:#0d0717;color:#fff;direction:rtl}
+.submit-btn{width:100%;margin-top:12px;padding:13px;border:1px solid #f3b0ff;border-radius:30px;background:linear-gradient(110deg,#8500eb,#d000ff);font-weight:900;box-shadow:0 0 17px #8d00df}
+.submit-btn:disabled{opacity:.55;cursor:not-allowed}
+.google-btn{width:100%;padding:14px;margin-top:12px;border:1px solid #ddd;border-radius:14px;background:white;color:#222;font-weight:900}
+.google-btn i{margin-left:8px;color:#4285f4}.google-btn:disabled{opacity:.6;cursor:wait}
+.user-profile{display:flex;align-items:center;justify-content:center;gap:12px;margin:15px 0}
+.user-profile img{width:55px;height:55px;border-radius:50%;border:2px solid #d52cff;object-fit:cover}
+.account{direction:ltr;display:flex;align-items:center;gap:7px;padding:11px;border:1px dashed #b64be8;border-radius:12px;background:#1b1028;margin:8px 0 13px}
+.account code{font-size:12px;overflow-wrap:anywhere;flex:1;color:#fff}
+.copy-btn{border:0;border-radius:9px;padding:8px 10px;background:#7400bd;font-size:12px;white-space:nowrap}
+.small-note{font-size:11px;color:#bba9ca;line-height:1.8}
+.order-item{padding:12px;margin:9px 0;background:#1b1028;border:1px solid #8130b0;border-radius:13px;text-align:right;font-size:13px;overflow-wrap:anywhere}
+.payment-address{direction:ltr;width:100%;padding:11px;margin:8px 0 5px;border:1px dashed #b64be8;border-radius:12px;background:#0d0717;text-align:left;color:#fff;font-size:12px;overflow-wrap:anywhere}
+.address-title{text-align:right;font-size:12px;color:#cbb9dc;margin-top:10px}
+.admin-actions{display:flex;gap:7px;margin-top:10px}.admin-actions button{flex:1;border:0;border-radius:9px;padding:9px;font-weight:800}
+.approve{background:#087b51}.reject{background:#9c2340}.status{color:#f3ba2f;font-weight:900}
+.notification-item{padding:13px;margin:9px 0;border:1px solid #8130b0;border-radius:14px;background:#1b1028;text-align:right}
+.notification-item.unread{border-color:#d52cff;box-shadow:inset -3px 0 #d52cff}
+.notification-item b{display:block;margin-bottom:4px}
+.notification-item p{margin:0;color:#e0d3ec;font-size:13px;line-height:1.8}
+.notification-item small{display:block;margin-top:7px;color:#bba9ca;font-size:11px}
+.notification-empty{padding:20px;border:1px dashed #8130b0;border-radius:14px;color:#cbb9dc}
+@media(min-width:700px){.hero{min-height:420px}.category-card{min-height:180px}}
+@media(max-width:600px){.topbar{height:105px;padding:8px 10px;gap:6px}.brand-icon{font-size:39px}.brand{gap:5px}.brand-name{font-size:clamp(14px,4vw,19px)}.brand small{font-size:12px}.wallet{font-size:14px;padding:10px 9px}.menu-btn,.bell{font-size:23px}.page{width:calc(100% - 28px)}.hero{min-height:370px;padding:12px}.hero-copy{width:56%}.hero-banner-image{max-width:100%;margin-bottom:8px}.hero-art{width:44%}.hero-copy h3{font-size:14px}.primary-btn{font-size:14px;padding:11px 10px}.crown{font-size:43px}.platforms{font-size:26px}.search button{width:62px;height:62px}.category-card{min-height:145px;padding:9px 6px;gap:4px}.category-icon{min-width:48px}.category-info strong{font-size:clamp(15px,3.8vw,21px)}.category-info small{font-size:11px}.arrow{width:38px;height:38px;font-size:21px}.offer{padding:12px;min-height:120px}.offer button{font-size:12px;padding:10px}.bottom-nav{height:90px}.bottom-nav button{font-size:12px}.bottom-nav button span{font-size:26px}.nav-wallet span:first-child{width:64px;height:64px;font-size:29px}}
+@media(max-width:370px){.topbar{padding:7px;gap:4px}.brand-icon{font-size:31px}.brand-name{font-size:13px}.brand small{font-size:10px}.wallet{font-size:12px;padding:8px 6px}.menu-btn,.bell{font-size:21px}.hero{min-height:340px}.hero-copy{width:57%}.hero-banner-image{max-width:100%}.hero-art{width:43%}.hero-copy h3{font-size:12px}.primary-btn{font-size:12px;padding:10px 7px}.category-card{min-height:130px}.category-icon{min-width:40px;font-size:36px}.category-info strong{font-size:14px}.category-info small{font-size:9px}.arrow{width:33px;height:33px}.bottom-nav button{font-size:10px}.bottom-nav button span{font-size:23px}}
+
+
+/* واجهة بطاقات رقمية - سحب الرصيد */
+.digital-payment-banner{
+ display:block;width:100%;height:auto;margin:10px auto 18px;
+ border-radius:17px;border:1px solid #a000ff;
+ box-shadow:0 0 17px rgba(160,0,255,.35);
+}
+
+.mobile-recharge-card{padding:0;min-height:0;aspect-ratio:1.2 / 1;position:relative;display:block;overflow:hidden;}
+.mobile-recharge-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:22px;}
+.mobile-recharge-card .arrow{z-index:2;box-shadow:0 0 12px rgba(0,0,0,.45);}
+@media(min-width:700px){.mobile-recharge-card{min-height:0;aspect-ratio:1.2 / 1}}
+@media(max-width:370px){.mobile-recharge-card{min-height:0;aspect-ratio:1.2 / 1}}
+
+/* بطاقة شحن الألعاب بصورة كاملة مثل بطاقة شحن الرصيد */
+.gaming-recharge-card{padding:0;min-height:0;aspect-ratio:1.2 / 1;position:relative;display:block;overflow:hidden;}
+.gaming-recharge-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:22px;}
+.gaming-recharge-card .arrow{z-index:2;box-shadow:0 0 12px rgba(0,0,0,.45);}
+@media(min-width:700px){.gaming-recharge-card{min-height:0;aspect-ratio:1.2 / 1}}
+@media(max-width:370px){.gaming-recharge-card{min-height:0;aspect-ratio:1.2 / 1}}
+.digital-category-card{padding:0;min-height:0;aspect-ratio:1.2 / 1;position:relative;display:block;overflow:hidden;}
+.digital-category-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:22px;}
+.digital-category-card .arrow{z-index:2;box-shadow:0 0 12px rgba(0,0,0,.45);}
+@media(min-width:700px){.digital-category-card{min-height:0;aspect-ratio:1.2 / 1}}
+@media(max-width:370px){.digital-category-card{min-height:0;aspect-ratio:1.2 / 1}}
+.digital-payment-option{
+ width:100%;display:flex;align-items:center;gap:13px;margin:12px 0;
+ padding:16px;border:1px solid #a000ff;border-radius:16px;
+ background:linear-gradient(110deg,#241035,#12091e);
+ color:#fff;text-align:right;
+}
+.digital-payment-option i{font-size:29px;color:#d52cff}
+.digital-payment-option b{display:block;font-size:17px}
+.digital-payment-option small{color:#cbb9dc}
+
+/* صورة البانر تحل محل واجهة الترحيب القديمة بالكامل */
+.hero{
+    display:block;
+    min-height:0;
+    height:auto;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+    overflow:visible;
+}
+.hero:before,
+.hero:after{
+    display:none;
+}
+.hero-banner-image{
+    display:block;
+    width:calc(100% + 30px);
+    max-width:none;
+    height:auto;
+    max-height:none;
+    margin:0 -15px;
+    object-fit:contain;
+    filter:none;
+}
+
+.social-services-card{padding:0;min-height:0;aspect-ratio:1.2 / 1;position:relative;display:block;overflow:hidden;}
+.social-services-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:22px;}
+.social-services-card .arrow{z-index:2;box-shadow:0 0 12px rgba(0,0,0,.45);}
+@media(min-width:700px){.social-services-card{min-height:0;aspect-ratio:1.2 / 1}}
+@media(max-width:370px){.social-services-card{min-height:0;aspect-ratio:1.2 / 1}}
+
+/* واجهة شحن سيريتل - كردو */
+.sy-modal{width:min(100%,560px);padding:22px 15px 18px;border:1px solid #e04cff;background:radial-gradient(ellipse at 50% 0,#31004f 0%,#100719 52%,#05030a 100%);box-shadow:0 0 18px #a000ff,0 0 48px rgba(160,0,255,.35),inset 0 0 30px rgba(115,0,180,.18)}
+.sy-head{padding:7px 4px 16px;text-align:center}.sy-logo{width:76px;height:76px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 48%,#f4eaff 49% 58%,#a000ff 60% 64%,#21002f 66%);color:#171019;font-size:28px;box-shadow:0 0 22px #c000ff}.sy-head h2{margin:0;color:#fff;font-size:27px;font-weight:900;text-shadow:0 0 13px #b000ff}.sy-head p{margin:4px 0 0;color:#d7c3e9;font-size:13px}.sy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;direction:ltr}.sy-option{position:relative;min-width:0;min-height:116px;padding:12px 9px;border:1px solid #9c35d6;border-radius:17px;background:radial-gradient(ellipse at 20% 100%,rgba(122,0,190,.32),transparent 65%),linear-gradient(145deg,#21102f,#0c0714);box-shadow:inset 0 0 16px rgba(132,0,207,.18),0 0 9px rgba(150,0,255,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:.2s;direction:rtl}.sy-option strong{font-size:clamp(23px,6vw,31px);line-height:1.3;color:#fff;font-weight:900;direction:ltr}.sy-option small{font-size:12px;color:#e4d5f1}.sy-option b{margin-top:6px;display:inline-block;min-width:105px;padding:4px 12px;border-radius:20px;background:linear-gradient(100deg,#ffe89a,#d99a24,#fff0a9);color:#170d04;font-size:19px;font-weight:900;box-shadow:0 0 12px rgba(255,195,61,.38);direction:ltr}.sy-option .sy-check{position:absolute;top:7px;right:8px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#13e875;color:#03150a;font-size:13px;opacity:0;transform:scale(.5);transition:.2s}.sy-option.selected{border:2px solid #e5a5ff;box-shadow:0 0 8px #b000ff,0 0 22px rgba(194,0,255,.65),inset 0 0 20px rgba(174,0,255,.25);transform:translateY(-2px)}.sy-option.selected .sy-check{opacity:1;transform:scale(1)}.sy-phone-label{display:block;margin:17px 2px 6px;text-align:right;color:#fff;font-weight:800;font-size:14px}.sy-phone{width:100%;height:53px;padding:0 15px;border:1px solid #a43bd4;border-radius:30px;background:#090510;color:#fff;text-align:center;direction:ltr;font-size:19px;letter-spacing:1px;box-shadow:inset 0 0 12px rgba(139,0,211,.18)}.sy-phone::placeholder{color:#8d7b9d}.sy-send{width:100%;margin-top:15px;padding:14px 12px;border:1px solid #ffe5a1;border-radius:35px;background:linear-gradient(100deg,#7200c9,#b000ff 48%,#7100c5);color:white;font-size:20px;font-weight:900;box-shadow:0 0 13px #a000ff,0 0 23px rgba(255,183,54,.24)}.sy-send:disabled{opacity:.45;filter:grayscale(.4);cursor:not-allowed}.sy-foot{margin:13px 0 0;color:#c9b4da;font-size:11px;text-align:center}.sy-option:focus-visible{outline:2px solid #ffe39a;outline-offset:3px}
+@media(max-width:390px){.sy-grid{gap:7px}.sy-option{min-height:108px;padding:9px 5px}.sy-option b{min-width:90px;font-size:17px}.sy-modal{padding-inline:11px}}
+
+</style>
+</head>
+<body>
+
+<!-- شاشة شعار متجر كردو الافتتاحية -->
+<div class="kirdu-splash" id="kirduSplash">
+ <img src="logo.png" alt="شعار متجر كردو">
+</div>
+
+<header class="topbar">
+<button class="menu-btn" aria-label="القائمة" onclick="message('القائمة قيد التجهيز')"><i class="fa-solid fa-bars"></i></button>
+<div class="brand"><div class="brand-icon"><i class="fa-solid fa-cart-shopping"></i></div><div><div class="brand-name">Matjar <span>Kirdu</span></div><small>متجر كردو</small></div></div>
+<button class="login-top" id="topLogin" onclick="openAccount()">تسجيل الدخول</button>
+<button class="bell" aria-label="الإشعارات" onclick="openNotifications()"><i class="fa-solid fa-bell"></i><span class="count" id="topNotificationCount" hidden>0</span></button>
+<button class="wallet" onclick="openRecharge()"><i class="fa-solid fa-wallet"></i> <b id="balance">$ 0.00</b></button>
+</header>
+<main class="page">
+<section class="hero">
+<img src="hero-banner.png" alt="متجر كردو" class="hero-banner-image">
+</section>
+<form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة"><button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></form>
+<section class="categories" id="categories">
+<button class="category-card gaming-recharge-card" onclick="openCategory('شحن الألعاب')" aria-label="شحن الألعاب - Free Fire وPUBG وغيرها"><img class="gaming-recharge-image" src="kirdu-gaming-recharge.webp" alt="شحن الألعاب Free Fire وPUBG وغيرها"><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card mobile-recharge-card" onclick="openCategory('شحن الرصيد')" aria-label="شحن الرصيد - جميع الشبكات"><img class="mobile-recharge-image" src="kirdu-mobile-recharge.png" alt="شحن الرصيد لشبكتي MTN وسيريتل"><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card social-services-card" onclick="openCategory('خدمات سورية')" aria-label="خدمات سورية - كل الخدمات المحلية"><img class="social-services-image" src="kirdu-social-media-services.png" alt="خدمات سوشال ميديا - تيك توك وإنستغرام وفيسبوك وواتساب"><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card digital-category-card" onclick="openCategory('بطاقات رقمية')" aria-label="سحب الرصيد - بطاقات رقمية"><img class="digital-category-image" src="kirdu-withdraw-banner.png" alt="سحب الرصيد عبر شام كاش وباينانس"><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card" onclick="openCategory('خدمات صيانة')"><div class="category-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><div class="category-info"><strong>خدمات صيانة</strong><small>بأسعار مناسبة</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card vip" onclick="openCategory('خدمات مميزة')"><div class="category-icon"><i class="fa-solid fa-crown"></i></div><div class="category-info"><strong>خدمات مميزة</strong><small>عروض خاصة</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+</section>
+<section class="offer"><div class="gift"><i class="fa-solid fa-gift"></i></div><div><h2>عروض حصرية</h2><p>لا تفوت الفرصة!</p></div><button onclick="message('سيتم إضافة العروض قريباً')">عرض العروض ←</button></section>
+<p class="notice" id="notice" role="status">مرحباً بك في متجر كردو</p>
+</main>
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+<button onclick="openAccount()"><span><i class="fa-solid fa-user"></i></span>حسابي</button><button onclick="showMyOrders()"><span><i class="fa-solid fa-clipboard-list"></i></span>طلباتي</button><button class="nav-wallet" onclick="openRecharge()"><span><i class="fa-solid fa-wallet"></i></span>شحن</button><button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span><i class="fa-solid fa-house"></i></span>الرئيسية</button><button onclick="openNotifications()"><span><i class="fa-solid fa-bell"></i></span>الإشعارات<span class="count" id="bottomNotificationCount" hidden>0</span></button>
+</nav>
+
+<div class="overlay" id="accountModal" role="dialog" aria-modal="true"><div class="modal"><button class="close" onclick="closeModal('accountModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-user"></i></div><h2>حسابي في متجر كردو</h2><p class="muted">سجّل الدخول لحفظ طلباتك ومتابعتها</p><div id="loggedOut"><button class="google-btn" id="googleLoginButton" onclick="loginWithGoogle()"><i class="fa-brands fa-google"></i> تسجيل الدخول باستخدام Google</button></div><div id="loggedIn" style="display:none"><div class="user-profile"><img id="userPhoto" src="https://www.gravatar.com/avatar/?d=mp" alt="صورة المستخدم"><div style="text-align:right"><b id="userName"></b><small id="userEmail" style="display:block;color:#cbb9dc"></small></div></div><button class="submit-btn" onclick="showMyOrders()">طلباتي</button><button class="submit-btn" id="adminOpenButton" style="display:none" onclick="showAdminOrders()">لوحة إدارة الطلبات</button><button class="payment-card" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button></div></div></div>
+<div class="overlay" id="ordersModal" role="dialog" aria-modal="true"><div class="modal"><button class="close" onclick="closeModal('ordersModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-clipboard-list"></i></div><h2>طلباتي</h2><p class="muted">طلبات الشحن المرتبطة بحسابك</p><div id="ordersList">جارٍ تحميل الطلبات...</div></div></div>
+<div class="overlay" id="adminModal" role="dialog" aria-modal="true"><div class="modal wide"><button class="close" onclick="closeModal('adminModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-user-shield"></i></div><h2>إدارة طلبات الشحن</h2><p class="muted">تظهر هنا طلبات جميع الزبائن. راجعي التحويل بنفسك قبل الموافقة.</p><div id="adminOrdersList">جارٍ تحميل الطلبات...</div></div></div>
+<div class="overlay" id="notificationsModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'notificationsModal')"><div class="modal wide"><button class="close" onclick="closeModal('notificationsModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-bell"></i></div><h2>الإشعارات</h2><p class="muted">آخر التحديثات والتنبيهات الخاصة بحسابك</p><div id="notificationsList"><div class="notification-empty">جارٍ تحميل الإشعارات...</div></div></div></div>
+<div class="overlay" id="rechargeModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'rechargeModal')"><div class="modal"><button class="close" onclick="closeModal('rechargeModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-wallet"></i></div><h2>شحن المحفظة</h2><p class="muted">اختر وسيلة الدفع المناسبة لك</p><button class="payment-card" onclick="showShamForm()"><i class="fa-solid fa-money-bill-transfer"></i><span><b>شام كاش</b><br><small>الدفع عبر Sham Cash</small></span></button><button class="payment-card" onclick="showBinanceForm()"><i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i><span><b>Binance Pay</b><br><small>الدفع عبر Binance Pay - USDT</small></span></button><p class="small-note">سيتم إرسال طلب الشحن للمراجعة، ولن يضاف الرصيد قبل التأكد من التحويل.</p></div></div>
+<div class="overlay" id="shamModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'shamModal')"><div class="modal"><button class="close" type="button" onclick="closeModal('shamModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-money-bill-transfer"></i></div><h2>شحن عبر شام كاش</h2><p class="muted">اختر العملة، ثم أدخل المبلغ ورقم العملية.</p><div class="address-title">اسم صاحب حساب شام كاش</div><div class="payment-address" id="shamOwner">Sabri Mohammad Mohammad</div><div class="address-title">عنوان شام كاش</div><div class="account"><code id="shamAddress">23f1f2ddf2725dd30eb4f7b9c376c32e</code><button class="copy-btn" type="button" onclick="copyText('shamAddress')">نسخ</button></div>
+<form id="shamForm"><label class="field">اختر عملة الشحن<select id="shamCurrency" required><option value="USD">الدولار الأمريكي (USD)</option><option value="SYP">الليرة السورية الجديدة (SYP)</option></select></label><label class="field">المبلغ الذي تريد شحنه<input id="shamAmount" type="number" min="1" step="0.01" placeholder="أدخل المبلغ" required><small id="shamMinimum" class="small-note">الحد الأدنى: 1 دولار</small></label><label class="field">رقم العملية<input id="shamTransaction" type="text" placeholder="أدخل رقم العملية" required></label><button class="submit-btn" type="submit">إرسال طلب الشحن</button></form></div></div>
+<div class="overlay" id="binanceModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'binanceModal')"><div class="modal"><button class="close" type="button" onclick="closeModal('binanceModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-brands fa-bitcoin"></i></div><h2>شحن عبر Binance Pay</h2><p class="muted">الحد الأدنى للشحن هو 1 دولار.</p><div class="address-title">Binance Pay ID</div><div class="account"><code id="binanceAddress">948735630</code><button class="copy-btn" type="button" onclick="copyText('binanceAddress')">نسخ</button></div><form id="binanceForm"><label class="field">المبلغ بالدولار<input id="binanceAmount" type="number" min="1" step="0.01" placeholder="مثلاً 1.00" required></label><label class="field">رقم العملية TXID<input id="binanceTxid" type="text" placeholder="أدخل TXID" required></label><label class="field">Binance ID الخاص بك<input id="binanceUser" type="text" placeholder="أدخل Binance ID" required></label><button class="submit-btn" type="submit">إرسال طلب الشحن</button></form></div></div>
+<div class="overlay" id="syriatelModal" role="dialog" aria-modal="true" aria-labelledby="syriatelTitle" onclick="closeOutside(event,'syriatelModal')"><div class="modal sy-modal"><button class="close" type="button" onclick="closeModal('syriatelModal')" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button><div class="sy-head"><div class="sy-logo"><i class="fa-solid fa-signal"></i></div><h2 id="syriatelTitle">رصيد سيريتل</h2><p>اختر فئة الرصيد التي تريدها</p></div><div class="sy-grid" id="syriatelOptions"><button class="sy-option" type="button" data-amount="40.38" data-price="0.33" onclick="selectSyriatel(this)"><span class="sy-check"><i class="fa-solid fa-check"></i></span><strong>40.38</strong><small>رصيد سيريتل</small><b>$0.33</b></button><button class="sy-option" type="button" data-amount="52.88" data-price="0.40" onclick="selectSyriatel(this)"><span class="sy-check"><i class="fa-solid fa-check"></i></span><strong>52.88</strong><small>رصيد سيريتل</small><b>$0.40</b></button><button class="sy-option" type="button" data-amount="100.96" data-price="0.85" onclick="selectSyriatel(this)"><span class="sy-check"><i class="fa-solid fa-check"></i></span><strong>100.96</strong><small>رصيد سيريتل</small><b>$0.85</b></button><button class="sy-option" type="button" data-amount="211.53" data-price="1.75" onclick="selectSyriatel(this)"><span class="sy-check"><i class="fa-solid fa-check"></i></span><strong>211.53</strong><small>رصيد سيريتل</small><b>$1.75</b></button><button class="sy-option" type="button" data-amount="576.92" data-price="4.95" onclick="selectSyriatel(this)" style="grid-column:1/-1"><span class="sy-check"><i class="fa-solid fa-check"></i></span><strong>576.92</strong><small>رصيد سيريتل</small><b>$4.95</b></button></div><label class="sy-phone-label" for="syriatelPhone">رقم الهاتف المراد شحنه</label><input class="sy-phone" id="syriatelPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="09XXXXXXXX" aria-label="رقم الهاتف المراد شحنه"><button class="sy-send" id="syriatelSend" type="button" onclick="sendSyriatelOrder()" disabled>متابعة الشحن <i class="fa-solid fa-bolt"></i></button><p class="sy-foot">تأكد من فئة الرصيد ورقم الهاتف قبل إرسال الطلب</p></div></div>
+<div class="overlay" id="categoryModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'categoryModal')"><div class="modal"><button class="close" onclick="closeModal('categoryModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon" id="categoryModalIcon"><i class="fa-solid fa-store"></i></div><h2 id="categoryTitle">الخدمات</h2><p class="muted" id="categoryDescription">اختر الخدمة التي تريدها.</p><div id="categoryProducts"></div></div></div>
+<div class="overlay" id="digitalPaymentModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'digitalPaymentModal')"><div class="modal"><button class="close" type="button" onclick="closeModal('digitalPaymentModal')"><i class="fa-solid fa-xmark"></i></button><h2>سحب الرصيد</h2><p class="muted">اختر طريقة الدفع المناسبة لك</p><button class="digital-payment-option" type="button" onclick="showShamForm()"><i class="fa-solid fa-money-bill-transfer"></i><span><b>شام كاش</b><small>الدفع عبر Sham Cash</small></span></button><button class="digital-payment-option" type="button" onclick="showBinanceForm()"><i class="fa-brands fa-bitcoin"></i><span><b>Binance Pay</b><small>الدفع عبر Binance Pay - USDT</small></span></button></div></div>
+<div class="overlay" id="messageModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'messageModal')"><div class="modal"><button class="close" onclick="closeModal('messageModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-circle-info"></i></div><h2>متجر كردو</h2><p class="muted" id="messageText"></p><button class="submit-btn" type="button" onclick="closeModal('messageModal')">حسناً</button></div></div>
+
+<script>
+"use strict";
+const firebaseConfig={apiKey:"AIzaSyAV3eOAOtZv0f3Xw9b-rcnR5AVUlH1tStg",authDomain:"matjar-kirdu.firebaseapp.com",projectId:"matjar-kirdu",storageBucket:"matjar-kirdu.firebasestorage.app",messagingSenderId:"1012639212457",appId:"1:1012639212457:web:55c8d3f2fbad3ec0a65ab8",measurementId:"G-S02BGB8P6X"};
+firebase.initializeApp(firebaseConfig);
+const firebaseAuth=firebase.auth();
+const db=firebase.firestore();
+const googleProvider=new firebase.auth.GoogleAuthProvider();
+googleProvider.setCustomParameters({prompt:"select_account"});
+const ADMIN_UID="pWMN1CqlGFcDGZbe1lb4NUvzDbs1";
+const SYRIATEL_WHATSAPP_NUMBER=""; // أضف رقم واتساب مع رمز الدولة، أرقام فقط، بدون + أو مسافات
+const PAYMENT_SETTINGS={shamCashAddress:"23f1f2ddf2725dd30eb4f7b9c376c32e",shamCashOwner:"Sabri Mohammad Mohammad",binanceAddress:"948735630"};
+const STORAGE={user:"kirdu_user"};
+let currentUser=null;
+let currentBalance=0;
+let notificationTimer=null;
+let notificationContext=null;
+let notificationBusy=false;
+const NOTIFICATION_POLL_MS=15000;
+const categoryData={
+"شحن الألعاب":{icon:'<i class="fa-solid fa-gamepad"></i>',description:"اختر لعبة لشحن الرصيد أو العملات.",products:["Free Fire","PUBG Mobile","Call of Duty Mobile","Mobile Legends"]},
+"شحن الرصيد":{icon:'<i class="fa-solid fa-mobile-screen-button"></i>',description:"خدمات شحن رصيد الهاتف.",products:["سيريتل","MTN","باقات الإنترنت"]},
+"خدمات سورية":{icon:"🇸🇾",description:"الخدمات الرقمية والمحلية السورية.",products:["خدمات إلكترونية","شحن محلي","بطاقات سورية"]},
+"بطاقات رقمية":{icon:'<i class="fa-solid fa-credit-card"></i>',description:"بطاقات رقمية وخدمات إلكترونية.",products:["Google Play","Amazon","Apple Gift Card","Steam"]},
+"خدمات صيانة":{icon:'<i class="fa-solid fa-screwdriver-wrench"></i>',description:"خدمات صيانة ودعم.",products:["صيانة برمجية","تثبيت برامج","دعم فني"]},
+"خدمات مميزة":{icon:'<i class="fa-solid fa-crown"></i>',description:"عروض وخدمات خاصة.",products:["عضوية VIP","عروض خاصة","خدمات سريعة"]}
+};
+function message(text){document.getElementById("messageText").textContent=text;document.getElementById("messageModal").classList.add("show")}
+function closeModal(id){const el=document.getElementById(id);if(el)el.classList.remove("show")}
+function closeOutside(e,id){if(e.target.id===id)closeModal(id)}
+function closeAllModals(){document.querySelectorAll(".overlay").forEach(x=>x.classList.remove("show"))}
+function escapeHTML(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
+function updateBalance(){document.getElementById("balance").textContent="$ "+Number(currentBalance||0).toFixed(2)}
+function getUser(){return currentUser}
+function requireLogin(){if(!currentUser){message("يرجى تسجيل الدخول أولاً قبل إرسال طلب الشحن.");openAccount();return false}return true}
+async function copyText(id){const value=document.getElementById(id).textContent.trim();try{await navigator.clipboard.writeText(value);message("تم نسخ البيانات بنجاح.")}catch{const t=document.createElement("textarea");t.value=value;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();message("تم نسخ البيانات.")}}
+function openAccount(){closeAllModals();syncAccountUI();document.getElementById("accountModal").classList.add("show")}
+function syncAccountUI(){
+ const logged=!!currentUser;
+ document.getElementById("loggedOut").style.display=logged?"none":"block";
+ document.getElementById("loggedIn").style.display=logged?"block":"none";
+ document.getElementById("topLogin").textContent=logged?"حسابي":"تسجيل الدخول";
+ if(logged){document.getElementById("userName").textContent=currentUser.displayName||"مستخدم متجر كردو";document.getElementById("userEmail").textContent=currentUser.email||"";document.getElementById("userPhoto").src=currentUser.photoURL||"https://www.gravatar.com/avatar/?d=mp";document.getElementById("adminOpenButton").style.display=currentUser.uid===ADMIN_UID?"block":"none"}
+}
+async function loginWithGoogle(){
+ const b=document.getElementById("googleLoginButton");b.disabled=true;b.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جارٍ تسجيل الدخول...';
+ try{await firebaseAuth.signInWithPopup(googleProvider);closeModal("accountModal");message("تم تسجيل الدخول بنجاح.")}
+ catch(e){console.error(e);if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"){try{await firebaseAuth.signInWithRedirect(googleProvider);return}catch(re){showFirebaseError(re)}}else showFirebaseError(e)}
+ finally{b.disabled=false;b.innerHTML='<i class="fa-brands fa-google"></i> تسجيل الدخول باستخدام Google'}
+}
+function showFirebaseError(e){let t="تعذّر إكمال العملية. حاول مرة ثانية.";if(e.code==="auth/unauthorized-domain")t="رابط الموقع غير مضاف إلى النطاقات المسموحة في Firebase Authentication.";else if(e.code==="auth/popup-closed-by-user")t="أغلقت نافذة تسجيل الدخول قبل إكمال العملية.";else if(e.code==="auth/network-request-failed")t="تحقق من اتصال الإنترنت.";else if(e.code==="auth/operation-not-allowed")t="تسجيل الدخول عبر Google غير مفعّل في Firebase.";else if(e.code==="permission-denied")t="ليس لديك صلاحية لهذه العملية. تحققي من قواعد Firestore.";message(t)}
+
+/* نظام الإشعارات المحلي */
+function notificationStorageKey(){if(!currentUser)return null;const role=currentUser.uid===ADMIN_UID?"admin":"customer";return "kirdu_notifications_v1_"+role+"_"+currentUser.uid}
+function notificationStateKey(){if(!currentUser)return null;const role=currentUser.uid===ADMIN_UID?"admin":"customer";return "kirdu_notification_state_v1_"+role+"_"+currentUser.uid}
+function readJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(e){console.warn("تعذرت قراءة بيانات الإشعارات المحفوظة",e);return fallback}}
+function getNotifications(){return readJSON(notificationStorageKey(),[])}
+function saveNotifications(items){const key=notificationStorageKey();if(!key)return;try{localStorage.setItem(key,JSON.stringify(items.slice(0,100)))}catch(e){console.warn("تعذر حفظ الإشعارات",e)}updateNotificationCounters()}
+function updateNotificationCounters(){const unread=getNotifications().filter(n=>!n.read).length;["topNotificationCount","bottomNotificationCount"].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.textContent=unread>99?"99+":String(unread);el.hidden=unread===0})}
+function addLocalNotification(id,title,body){const items=getNotifications();if(items.some(n=>n.id===id))return;items.unshift({id,title,body,createdAt:Date.now(),read:false});saveNotifications(items)}
+function formatNotificationDate(value){try{return new Date(value).toLocaleString("ar-SY")}catch(e){return ""}}
+function renderNotifications(){const list=document.getElementById("notificationsList"),items=getNotifications();if(!items.length){list.innerHTML='<div class="notification-empty">لا توجد إشعارات حتى الآن.</div>';return}list.innerHTML=items.map(n=>`<div class="notification-item ${n.read?"":"unread"}"><b>${escapeHTML(n.title||"إشعار من متجر كردو")}</b><p>${escapeHTML(n.body||"")}</p><small>${escapeHTML(formatNotificationDate(n.createdAt))}${n.read?" · مقروء":" · جديد"}</small></div>`).join("")}
+function openNotifications(){if(!requireLogin())return;const items=getNotifications().map(n=>({...n,read:true}));saveNotifications(items);renderNotifications();closeAllModals();document.getElementById("notificationsModal").classList.add("show")}
+function orderDateValue(o){if(o.createdAt?.toMillis)return o.createdAt.toMillis();if(o.createdAt?.seconds)return o.createdAt.seconds*1000;if(typeof o.createdAt==="number")return o.createdAt;return 0}
+function notificationOrderSnapshot(orders){const result={};orders.forEach(o=>{result[o.id]={status:o.status||"pending",createdAt:orderDateValue(o)}});return result}
+async function fetchOrdersForNotifications(){if(!currentUser)return [];let snap;if(currentUser.uid===ADMIN_UID)snap=await db.collection("orders").get();else snap=await db.collection("orders").where("uid","==",currentUser.uid).get();return snap.docs.map(d=>({id:d.id,...d.data()}))}
+async function checkNotifications(){
+ if(!currentUser||notificationBusy)return;const context=currentUser.uid;notificationBusy=true;
+ try{const orders=await fetchOrdersForNotifications();if(!currentUser||currentUser.uid!==context)return;const stateKey=notificationStateKey(),previous=readJSON(stateKey,null),current=notificationOrderSnapshot(orders);if(!previous){localStorage.setItem(stateKey,JSON.stringify(current));updateNotificationCounters();return}const isAdmin=currentUser.uid===ADMIN_UID;
+ if(isAdmin){for(const o of orders){if(!previous[o.id]){const who=o.userName||o.email||"زبون";const amount=Number(o.amount||0),currency=o.currency==="SYP"?" ليرة سورية جديدة":" دولار";addLocalNotification("new-order-"+o.id,"طلب شحن جديد",`وصل طلب شحن جديد من ${who} بقيمة ${amount.toLocaleString("en-US")}${currency}.`)}}}
+ else{for(const o of orders){const old=previous[o.id],status=o.status||"pending";if(old&&old.status!==status&&(status==="approved"||status==="rejected")){const title=status==="approved"?"تم قبول طلب الشحن":"تم رفض طلب الشحن";const body=status==="approved"?`تمت الموافقة على طلبك${o.creditUSD!=null?" وإضافة $"+Number(o.creditUSD).toFixed(2)+" إلى محفظتك":""}.`:"نعتذر، تم رفض طلب الشحن الخاص بك. يمكنك التواصل مع الإدارة للاستفسار.";addLocalNotification("order-status-"+o.id+"-"+status,title,body)}}}
+ localStorage.setItem(stateKey,JSON.stringify(current));
+ }catch(e){console.warn("Notification check failed:",e)}finally{notificationBusy=false}
+}
+function startNotificationChecks(){if(notificationTimer){clearInterval(notificationTimer);notificationTimer=null}notificationContext=currentUser?.uid||null;if(!currentUser){updateNotificationCounters();return}updateNotificationCounters();checkNotifications();notificationTimer=setInterval(()=>{if(currentUser&&currentUser.uid===notificationContext)checkNotifications()},NOTIFICATION_POLL_MS)}
+firebaseAuth.onAuthStateChanged(async user=>{if(notificationTimer){clearInterval(notificationTimer);notificationTimer=null}currentUser=user||null;if(user){localStorage.setItem(STORAGE.user,JSON.stringify({name:user.displayName||"",email:user.email||"",photo:user.photoURL||"",uid:user.uid}));await loadMyBalance()}else{localStorage.removeItem(STORAGE.user);currentBalance=0;updateBalance()}syncAccountUI();startNotificationChecks()});
+async function loadMyBalance(){if(!currentUser)return;try{const snap=await db.collection("balances").doc(currentUser.uid).get();currentBalance=snap.exists?Number(snap.data().balance||0):0;updateBalance()}catch(e){console.error("Balance read:",e);message("تعذّر تحميل رصيد المحفظة. راجعي صلاحيات Firestore.")}}
+async function logoutUser(){try{await firebaseAuth.signOut();closeModal("accountModal");message("تم تسجيل الخروج بنجاح.")}catch(e){console.error(e);message("تعذّر تسجيل الخروج.")}}
+async function showMyOrders(){closeAllModals();const list=document.getElementById("ordersList");list.textContent="جارٍ تحميل الطلبات...";if(!requireLogin())return;document.getElementById("ordersModal").classList.add("show");try{const snap=await db.collection("orders").where("uid","==",currentUser.uid).get();const orders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>orderDateValue(b)-orderDateValue(a));if(!orders.length){list.innerHTML='<div class="order-item">لا توجد طلبات حتى الآن.</div>';return}list.innerHTML=orders.map(o=>renderOrder(o,false)).join("")}catch(e){console.error(e);list.innerHTML='<div class="order-item">تعذّر تحميل الطلبات. حاولي مرة أخرى.</div>'}}
+function statusArabic(s){return s==="approved"?"مقبول":s==="rejected"?"مرفوض":"قيد المراجعة"}
+function renderOrder(o,admin){const amount=Number(o.amount||0),currency=o.currency||"USD";const amountText=currency==="SYP"?amount.toLocaleString("en-US")+" ليرة سورية جديدة":"$"+amount.toFixed(2);const date=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("ar-SY"):"";let html=`<div class="order-item"><b>${escapeHTML(o.title||"طلب شحن")}</b><br>الزبون: ${escapeHTML(o.userName||"")}<br>البريد: ${escapeHTML(o.email||"")}<br>المبلغ: ${escapeHTML(amountText)}<br>طريقة الدفع: ${escapeHTML(o.method||"")}<br>رقم العملية: ${escapeHTML(o.transaction||"")}<br>${o.binanceUser?"Binance ID: "+escapeHTML(o.binanceUser)+"<br":""}الحالة: <span class="status">${statusArabic(o.status)}</span>${o.creditUSD!=null?"<br>المبلغ المضاف: $"+Number(o.creditUSD).toFixed(2):""}<br><small>${escapeHTML(date)}</small>`;if(admin&&o.status==="pending")html+=`<div class="admin-actions"><button class="approve" onclick="approveOrder('${o.id}')">قبول الطلب</button><button class="reject" onclick="rejectOrder('${o.id}')">رفض الطلب</button></div>`;return html+"</div>"}
+async function showAdminOrders(){if(!currentUser||currentUser.uid!==ADMIN_UID){message("هذه الصفحة مخصصة للإدارة فقط.");return}closeAllModals();const list=document.getElementById("adminOrdersList");list.textContent="جارٍ تحميل الطلبات...";document.getElementById("adminModal").classList.add("show");try{const snap=await db.collection("orders").get();const orders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>orderDateValue(b)-orderDateValue(a));list.innerHTML=orders.length?orders.map(o=>renderOrder(o,true)).join(""):'<div class="order-item">لا توجد طلبات حتى الآن.</div>'}catch(e){console.error(e);list.innerHTML='<div class="order-item">تعذّر تحميل الطلبات. تحققي من قواعد Firestore.</div>'}}
+async function approveOrder(orderId){if(!currentUser||currentUser.uid!==ADMIN_UID){message("غير مسموح.");return}try{const ref=db.collection("orders").doc(orderId);const snap=await ref.get();if(!snap.exists){message("الطلب غير موجود.");return}const o=snap.data();if(o.status!=="pending"){message("تمت معالجة هذا الطلب مسبقاً.");await showAdminOrders();return}let credit=Number(o.amount);if(o.currency==="SYP"){const answer=prompt("أدخلي مبلغ الدولار الذي تريدين إضافته إلى رصيد الزبون:");if(answer===null)return;credit=Number(answer);if(!Number.isFinite(credit)||credit<=0){message("أدخلي مبلغ دولار صحيحاً أكبر من صفر.");return}}if(!Number.isFinite(credit)||credit<=0){message("قيمة الرصيد غير صحيحة.");return}const balanceRef=db.collection("balances").doc(o.uid);await db.runTransaction(async tx=>{const orderSnap=await tx.get(ref);if(!orderSnap.exists||orderSnap.data().status!=="pending")throw new Error("ORDER_ALREADY_PROCESSED");const balSnap=await tx.get(balanceRef);const oldBalance=balSnap.exists?Number(balSnap.data().balance||0):0;tx.set(balanceRef,{uid:o.uid,balance:oldBalance+credit,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});tx.update(ref,{status:"approved",creditUSD:credit,reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:currentUser.uid})});message("تم قبول الطلب وإضافة $"+credit.toFixed(2)+" إلى رصيد الزبون.");await showAdminOrders()}catch(e){console.error(e);message(e.message==="ORDER_ALREADY_PROCESSED"?"هذا الطلب تمت معالجته مسبقاً.":"تعذّرت الموافقة. تحققي من الاتصال وصلاحيات Firestore.")}}
+async function rejectOrder(orderId){if(!currentUser||currentUser.uid!==ADMIN_UID){message("غير مسموح.");return}if(!confirm("هل أنت متأكدة من رفض هذا الطلب؟"))return;try{const ref=db.collection("orders").doc(orderId);await db.runTransaction(async tx=>{const s=await tx.get(ref);if(!s.exists||s.data().status!=="pending")throw new Error("ORDER_ALREADY_PROCESSED");tx.update(ref,{status:"rejected",reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:currentUser.uid})});message("تم رفض الطلب.");await showAdminOrders()}catch(e){console.error(e);message("تعذّر رفض الطلب أو أنه تمت معالجته مسبقاً.")}}
+function addOrder(data){if(!requireLogin())return Promise.reject(new Error("LOGIN_REQUIRED"));return db.collection("orders").add({...data,uid:currentUser.uid,userName:currentUser.displayName||"مستخدم متجر كردو",email:currentUser.email||"",status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()})}
+function openRecharge(){if(!requireLogin())return;closeAllModals();document.getElementById("rechargeModal").classList.add("show")}
+function showShamForm(){if(!requireLogin())return;closeAllModals();document.getElementById("shamAddress").textContent=PAYMENT_SETTINGS.shamCashAddress;document.getElementById("shamOwner").textContent=PAYMENT_SETTINGS.shamCashOwner;document.getElementById("shamModal").classList.add("show");updateShamCurrency()}
+function showBinanceForm(){if(!requireLogin())return;closeAllModals();document.getElementById("binanceAddress").textContent=PAYMENT_SETTINGS.binanceAddress;document.getElementById("binanceModal").classList.add("show")}
+function updateShamCurrency(){const c=document.getElementById("shamCurrency").value,a=document.getElementById("shamAmount"),m=document.getElementById("shamMinimum");a.min="1";if(c==="USD"){a.step="0.01";a.placeholder="مثلاً 1.00";m.textContent="الحد الأدنى: 1 دولار أمريكي"}else{a.step="1";a.placeholder="أدخل المبلغ بالليرة السورية الجديدة";m.textContent="أدخل المبلغ بالليرة السورية الجديدة"}a.value=""}
+function goToCategories(){document.getElementById("categories").scrollIntoView({behavior:"smooth"})}
+function openCategory(category){if(category==="سيريتل"){openSyriatelRecharge();return}if(category==="بطاقات رقمية"){closeAllModals();document.getElementById("digitalPaymentModal").classList.add("show");return}const d=categoryData[category];if(!d){message("الخدمة غير متوفرة حالياً.");return}closeAllModals();document.getElementById("categoryTitle").textContent=category;document.getElementById("categoryDescription").textContent=d.description;document.getElementById("categoryModalIcon").innerHTML=d.icon;document.getElementById("categoryProducts").innerHTML=d.products.map(p=>`<button type="button" class="payment-card" onclick="selectService('${escapeHTML(p)}')"><i class="fa-solid fa-circle-check" style="color:#d52cff"></i><span><b>${escapeHTML(p)}</b><br><small>اضغط لاختيار هذه الخدمة</small></span></button>`).join("");document.getElementById("categoryModal").classList.add("show")}
+
+function openSyriatelRecharge(){closeAllModals();document.querySelectorAll(".sy-option").forEach(x=>x.classList.remove("selected"));document.getElementById("syriatelPhone").value="";document.getElementById("syriatelSend").disabled=true;document.getElementById("syriatelModal").classList.add("show")}
+function selectSyriatel(button){document.querySelectorAll(".sy-option").forEach(x=>x.classList.remove("selected"));button.classList.add("selected");validateSyriatelForm()}
+function validateSyriatelForm(){const selected=document.querySelector(".sy-option.selected"),phone=document.getElementById("syriatelPhone").value.replace(/\s+/g,"");document.getElementById("syriatelSend").disabled=!(selected&&/^09\d{8}$/.test(phone))}
+function sendSyriatelOrder(){const selected=document.querySelector(".sy-option.selected"),phone=document.getElementById("syriatelPhone").value.replace(/\s+/g,"");if(!selected){message("يرجى اختيار فئة الرصيد أولاً.");return}if(!/^09\d{8}$/.test(phone)){message("يرجى إدخال رقم سيريتل صحيح يبدأ بـ 09 ويتكون من 10 أرقام.");return}if(!/^\d{8,15}$/.test(SYRIATEL_WHATSAPP_NUMBER)){message("بقي إضافة رقم واتساب استقبال الطلبات في إعدادات الكود حتى تصل الرسائل إليك.");return}const amount=selected.dataset.amount,price=selected.dataset.price;const text=`طلب شحن جديد - متجر كردو%0Aالشبكة: سيريتل%0Aفئة الرصيد: ${amount}%0Aالسعر: $${price}%0Aرقم الهاتف: ${phone}`;const url=`https://wa.me/${SYRIATEL_WHATSAPP_NUMBER}?text=${text}`;window.open(url,"_blank","noopener,noreferrer")}
+
+function selectService(s){closeModal("categoryModal");message("تم اختيار: "+s)}
+function searchServices(q){const v=q.trim().toLowerCase();if(!v){message("اكتب اسم الخدمة التي تبحث عنها.");return}for(const c in categoryData){const d=categoryData[c];if(c.toLowerCase().includes(v)||d.products.some(p=>p.toLowerCase().includes(v))){openCategory(c);return}}message("لم نجد خدمة مطابقة للبحث.")}
+
+document.addEventListener("DOMContentLoaded",()=>{
+ document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();searchServices(document.getElementById("searchInput").value)});
+ document.getElementById("syriatelPhone").addEventListener("input",validateSyriatelForm);
+ document.getElementById("shamCurrency").addEventListener("change",updateShamCurrency);
+ firebaseAuth.getRedirectResult().catch(showFirebaseError);
+ document.getElementById("shamForm").addEventListener("submit",async function(e){e.preventDefault();if(!requireLogin())return;const currency=document.getElementById("shamCurrency").value,amount=Number(document.getElementById("shamAmount").value),transaction=document.getElementById("shamTransaction").value.trim();if(!Number.isFinite(amount)||amount<1){message(currency==="USD"?"أقل مبلغ للشحن هو 1 دولار.":"أدخل مبلغاً صحيحاً بالليرة السورية الجديدة.");return}if(!transaction){message("يرجى إدخال رقم العملية.");return}const btn=this.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="جارٍ إرسال الطلب...";try{await addOrder({title:"شحن المحفظة - شام كاش",amount,currency,method:"شام كاش",transaction});this.reset();updateShamCurrency();closeModal("shamModal");message("تم إرسال طلب شام كاش إلى الإدارة بنجاح.")}catch(err){console.error(err);if(err.message!=="LOGIN_REQUIRED")message("تعذّر إرسال الطلب. تأكدي من تسجيل الدخول واتصال الإنترنت.")}finally{btn.disabled=false;btn.textContent="إرسال طلب الشحن"}});
+ document.getElementById("binanceForm").addEventListener("submit",async function(e){e.preventDefault();if(!requireLogin())return;const amount=Number(document.getElementById("binanceAmount").value),txid=document.getElementById("binanceTxid").value.trim(),binanceUser=document.getElementById("binanceUser").value.trim();if(!Number.isFinite(amount)||amount<1){message("أقل مبلغ للشحن عبر Binance هو 1 دولار.");return}if(!txid||!binanceUser){message("يرجى إدخال رقم العملية وBinance ID.");return}const btn=this.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="جارٍ إرسال الطلب...";try{await addOrder({title:"شحن المحفظة - Binance Pay",amount,currency:"USD",method:"Binance Pay",transaction:txid,binanceUser});this.reset();closeModal("binanceModal");message("تم إرسال طلب Binance إلى الإدارة بنجاح.")}catch(err){console.error(err);if(err.message!=="LOGIN_REQUIRED")message("تعذّر إرسال الطلب. تأكدي من تسجيل الدخول واتصال الإنترنت.")}finally{btn.disabled=false;btn.textContent="إرسال طلب الشحن"}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAllModals()});
+});
+
+/* إخفاء شاشة الشعار بعد 3 ثوانٍ */
+setTimeout(()=>{const splash=document.getElementById("kirduSplash");if(splash)splash.classList.add("hide")},3000);
+</script>
+
+<script src="menu.js"></script>
+</body>
+</html>
