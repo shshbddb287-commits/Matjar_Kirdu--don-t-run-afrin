@@ -123,11 +123,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  border-radius:17px;border:1px solid #a000ff;
  box-shadow:0 0 17px rgba(160,0,255,.35);
 }
-.digital-category-card{padding:0;min-height:145px;position:relative;display:block;overflow:hidden;}
+
+.mobile-recharge-card{padding:0;min-height:0;aspect-ratio:1.2 / 1;position:relative;display:block;overflow:hidden;}
+.mobile-recharge-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:22px;}
+.mobile-recharge-card .arrow{z-index:2;box-shadow:0 0 12px rgba(0,0,0,.45);}
+@media(min-width:700px){.mobile-recharge-card{min-height:0;aspect-ratio:1.2 / 1}}
+@media(max-width:370px){.mobile-recharge-card{min-height:0;aspect-ratio:1.2 / 1}}
+.digital-category-card{padding:0;min-height:0;aspect-ratio:1.2 / 1;position:relative;display:block;overflow:hidden;}
 .digital-category-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:22px;}
 .digital-category-card .arrow{z-index:2;box-shadow:0 0 12px rgba(0,0,0,.45);}
-@media(min-width:700px){.digital-category-card{min-height:180px}}
-@media(max-width:370px){.digital-category-card{min-height:130px}}
+@media(min-width:700px){.digital-category-card{min-height:0;aspect-ratio:1.2 / 1}}
+@media(max-width:370px){.digital-category-card{min-height:0;aspect-ratio:1.2 / 1}}
 .digital-payment-option{
  width:100%;display:flex;align-items:center;gap:13px;margin:12px 0;
  padding:16px;border:1px solid #a000ff;border-radius:16px;
@@ -187,7 +193,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة"><button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></form>
 <section class="categories" id="categories">
 <button class="category-card" onclick="openCategory('شحن الألعاب')"><div class="category-icon"><i class="fa-solid fa-gamepad"></i></div><div class="category-info"><strong>شحن الألعاب</strong><small>Free Fire - PUBG وغيرها</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
-<button class="category-card" onclick="openCategory('شحن الرصيد')"><div class="category-icon"><i class="fa-solid fa-mobile-screen-button"></i></div><div class="category-info"><strong>شحن الرصيد</strong><small>جميع الشبكات</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card mobile-recharge-card" onclick="openCategory('شحن الرصيد')" aria-label="شحن الرصيد - جميع الشبكات"><img class="mobile-recharge-image" src="kirdu-mobile-recharge-new.png" alt="شحن الرصيد لشبكتي MTN وسيريتل"><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
 <button class="category-card" onclick="openCategory('خدمات سورية')"><div class="category-icon">🇸🇾</div><div class="category-info"><strong>خدمات سورية</strong><small>كل الخدمات المحلية</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
 <button class="category-card digital-category-card" onclick="openCategory('بطاقات رقمية')" aria-label="سحب الرصيد - بطاقات رقمية"><img class="digital-category-image" src="kirdu-withdraw-banner.png" alt="سحب الرصيد عبر شام كاش وباينانس"><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
 <button class="category-card" onclick="openCategory('خدمات صيانة')"><div class="category-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><div class="category-info"><strong>خدمات صيانة</strong><small>بأسعار مناسبة</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
