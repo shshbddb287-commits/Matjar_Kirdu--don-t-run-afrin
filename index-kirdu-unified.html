@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080313">
+<title>Matjar Kirdu | متجر كردو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#07040e;--panel:#10091e;--purple:#a000ff;--pink:#d52cff;--white:#fff;--muted:#d3c6e5}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#19052c,#080511 55%,#030207);color:white;font-family:'Cairo',Arial,sans-serif;padding-bottom:110px;overflow-x:hidden}
+button,input,select{font:inherit}button{color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e58aff;outline-offset:3px}
+
+/* شاشة افتتاحية متجر كردو */
+.kirdu-splash{
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:radial-gradient(ellipse at center,rgba(91,0,145,.42),transparent 65%),#030106;
+ opacity:1;
+ visibility:visible;
+ transition:opacity .9s ease,visibility .9s ease;
+}
+.kirdu-splash img{display:block;width:min(92vw,650px);max-height:85vh;object-fit:contain;filter:drop-shadow(0 0 25px rgba(174,0,255,.55));animation:kirduLogoAppear 1s ease both}
+.kirdu-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes kirduLogoAppear{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+
+.topbar{width:100%;max-width:1100px;height:115px;padding:12px 18px;margin:auto;display:flex;direction:ltr;align-items:center;justify-content:space-between;gap:10px}
+.menu-btn,.bell{position:relative;flex-shrink:0;border:0;background:transparent;font-size:29px}
+.brand{display:flex;direction:ltr;align-items:center;gap:9px;min-width:0}
+.brand-icon{font-size:55px;color:#d000ff;filter:drop-shadow(0 0 12px #a000ff)}
+.brand-name{direction:ltr;font-size:clamp(17px,4vw,29px);font-weight:900;white-space:nowrap}
+.brand-name span{color:#c000ff}.brand small{display:block;direction:rtl;text-align:center;font-size:15px;color:#eee}
+.count{position:absolute;top:-5px;right:-7px;background:#ed174a;border-radius:50%;min-width:25px;height:25px;padding:0 5px;display:grid;place-items:center;font-size:13px}
+.count[hidden]{display:none}
+.wallet{flex-shrink:0;background:linear-gradient(120deg,#29004f,#7600dc);border:1px solid #e050ff;border-radius:19px;padding:13px 15px;box-shadow:0 0 18px #9700ff;font-size:18px;white-space:nowrap}
+.login-top{border:1px solid #e8a0ff;background:linear-gradient(110deg,#8500eb,#d000ff);border-radius:25px;padding:9px 12px;font-size:12px;font-weight:900;white-space:nowrap}
+.page{width:min(calc(100% - 36px),1000px);margin:auto}
+.hero{direction:ltr;min-height:390px;position:relative;overflow:hidden;display:flex;align-items:center;border:2px solid #d02aff;border-radius:31px;background:radial-gradient(ellipse at 75% 45%,#37006c,#160025 45%,#080311 80%);box-shadow:0 0 20px #a000ff,inset 0 0 35px #6500a8;padding:20px}
+.hero:before,.hero:after{content:"";position:absolute;width:260px;height:500px;border:15px solid #a000ff;transform:rotate(40deg);filter:blur(4px);opacity:.28;pointer-events:none}
+.hero:before{left:-190px;top:-180px}.hero:after{right:-210px;bottom:-230px}
+.hero-copy{direction:rtl;position:relative;z-index:4;width:56%;text-align:center}
+/* صورة البانر الجديدة مكان عبارة الترحيب واسم المتجر */
+.hero-banner-image{display:block;width:100%;max-width:450px;height:auto;margin:0 auto 10px;object-fit:contain;filter:drop-shadow(0 0 12px #a000ff)}
+.hero-copy h3{font-size:clamp(14px,3vw,20px);line-height:1.8;margin:10px 0 23px}
+.primary-btn{max-width:100%;border:1px solid #f3b0ff;background:linear-gradient(110deg,#8500eb,#d000ff);border-radius:45px;padding:13px 19px;font-size:clamp(14px,3vw,19px);font-weight:900;box-shadow:0 0 20px #b000ff}
+.hero-art{position:absolute;right:0;bottom:0;width:44%;height:100%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.gamer-svg{width:100%;max-width:380px;height:96%;filter:drop-shadow(0 0 17px #a000ff)}
+.crown{position:absolute;top:8%;left:4%;color:#e83bff;font-size:55px;transform:rotate(-15deg)}
+.platforms{position:absolute;top:29%;left:0;font-size:33px;display:flex;flex-direction:column;gap:12px;color:#19aaff}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:5}
+.dots span{width:19px;height:19px;border-radius:50%;background:#61566f;border:2px solid #fff}.dots span:first-child{background:#ae00ff}
+.search{direction:ltr;display:flex;margin:25px 0;padding:5px;border:1px solid #8c43c2;border-radius:50px;background:#171224;box-shadow:0 0 15px #6e168e}
+.search input{direction:rtl;flex:1;min-width:0;background:transparent;border:0;color:white;text-align:right;padding:12px 20px;font-size:19px}
+.search button{flex-shrink:0;width:68px;height:68px;border:0;border-radius:50%;background:linear-gradient(135deg,#a000ff,#5100b8);font-size:29px}
+.categories{direction:ltr;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.category-card{direction:rtl;min-width:0;min-height:165px;position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;text-align:right;padding:13px 10px;border:1px solid #c02cff;border-radius:23px;background:radial-gradient(ellipse at 15% 50%,#3c006d,#11091e 70%);box-shadow:inset 0 0 20px #450078,0 0 12px #8500cc}
+.category-icon{width:40%;min-width:55px;display:flex;justify-content:center;align-items:center;font-size:clamp(38px,8vw,75px);filter:drop-shadow(0 0 12px #a000ff)}
+.category-info{flex:1;min-width:0;padding-bottom:23px}.category-info strong{display:block;font-size:clamp(16px,3.8vw,26px);font-weight:900}
+.category-info small{display:block;color:#ded1ed;font-size:clamp(10px,2.6vw,15px);margin-top:6px}
+.arrow{position:absolute;left:10px;bottom:10px;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e000ff,#6700c9);border:1px solid #ed9bff;font-size:23px}
+.vip{border-color:#e8ae46;background:radial-gradient(ellipse at 15% 50%,#593600,#150e16 75%)}
+.offer{direction:ltr;margin:23px 0 15px;min-height:135px;padding:15px 20px;border:1px solid #bd35ff;border-radius:25px;background:radial-gradient(ellipse at 20% 50%,#43006f,#10051d 75%);box-shadow:0 0 15px #8400c2;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.offer>div{direction:rtl}.gift{font-size:clamp(50px,12vw,95px);color:#d82cff}
+.offer h2{font-size:clamp(20px,5vw,33px);margin:0}.offer p{color:#e15bff;font-weight:900;margin:0}
+.offer button{background:linear-gradient(110deg,#8500e8,#d000ff);border:1px solid #ed9cff;border-radius:40px;padding:12px 18px;font-weight:900;white-space:nowrap}
+.notice{text-align:center;color:#cbb9dc;font-size:14px;min-height:22px}
+.bottom-nav{direction:ltr;position:fixed;z-index:20;bottom:0;left:0;right:0;height:94px;padding:7px 3px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;background:rgba(7,4,16,.97);border-top:1px solid #64218d;backdrop-filter:blur(15px)}
+.bottom-nav button{direction:rtl;position:relative;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;min-width:0;font-size:13px;color:#eee}
+.bottom-nav button span{font-size:29px;line-height:1.2}.bottom-nav button.active{color:#d52cff;font-weight:900}
+.nav-wallet span:first-child{width:70px;height:70px;margin-top:-40px;display:grid;place-items:center;border-radius:50%;border:1px solid #e7a0ff;background:radial-gradient(circle,#c000ff,#480080);box-shadow:0 0 20px #b000ff;font-size:32px}
+.bottom-nav .count{top:-5px;right:13px}
+.overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);overflow-y:auto}
+.overlay.show{display:flex}.modal{position:relative;width:min(100%,440px);max-height:92vh;overflow-y:auto;padding:25px 19px 22px;text-align:center;border:1px solid #d02aff;border-radius:27px;background:radial-gradient(ellipse at 50% 0,#39005f,#10091e 70%);box-shadow:0 0 30px #a000ff}
+.modal.wide{width:min(100%,720px)}.close{position:absolute;top:10px;left:12px;width:36px;height:36px;border:1px solid #74349c;border-radius:50%;background:#241035;font-size:19px}
+.modal-icon{width:68px;height:68px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#a000ff,#510080);box-shadow:0 0 20px #a000ff;font-size:30px}
+.modal h2{margin:8px 0 5px;font-size:23px}.muted{margin:0 0 17px;color:#cbb9dc;font-size:13px;line-height:1.8}
+.payment-card,.field{width:100%;margin:9px 0;padding:13px;border:1px solid #8130b0;border-radius:15px;background:#1b1028;color:#fff;text-align:right}
+.payment-card{display:flex;align-items:center;gap:12px}.payment-card i{font-size:27px;color:#22d6a2}
+.field{display:block;font-size:14px}.field input,.field select{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #60327c;border-radius:10px;background:#0d0717;color:#fff;direction:rtl}
+.submit-btn{width:100%;margin-top:12px;padding:13px;border:1px solid #f3b0ff;border-radius:30px;background:linear-gradient(110deg,#8500eb,#d000ff);font-weight:900;box-shadow:0 0 17px #8d00df}
+.submit-btn:disabled{opacity:.55;cursor:not-allowed}
+.google-btn{width:100%;padding:14px;margin-top:12px;border:1px solid #ddd;border-radius:14px;background:white;color:#222;font-weight:900}
+.google-btn i{margin-left:8px;color:#4285f4}.google-btn:disabled{opacity:.6;cursor:wait}
+.user-profile{display:flex;align-items:center;justify-content:center;gap:12px;margin:15px 0}
+.user-profile img{width:55px;height:55px;border-radius:50%;border:2px solid #d52cff;object-fit:cover}
+.account{direction:ltr;display:flex;align-items:center;gap:7px;padding:11px;border:1px dashed #b64be8;border-radius:12px;background:#1b1028;margin:8px 0 13px}
+.account code{font-size:12px;overflow-wrap:anywhere;flex:1;color:#fff}
+.copy-btn{border:0;border-radius:9px;padding:8px 10px;background:#7400bd;font-size:12px;white-space:nowrap}
+.small-note{font-size:11px;color:#bba9ca;line-height:1.8}
+.order-item{padding:12px;margin:9px 0;background:#1b1028;border:1px solid #8130b0;border-radius:13px;text-align:right;font-size:13px;overflow-wrap:anywhere}
+.payment-address{direction:ltr;width:100%;padding:11px;margin:8px 0 5px;border:1px dashed #b64be8;border-radius:12px;background:#0d0717;text-align:left;color:#fff;font-size:12px;overflow-wrap:anywhere}
+.address-title{text-align:right;font-size:12px;color:#cbb9dc;margin-top:10px}
+.admin-actions{display:flex;gap:7px;margin-top:10px}.admin-actions button{flex:1;border:0;border-radius:9px;padding:9px;font-weight:800}
+.approve{background:#087b51}.reject{background:#9c2340}.status{color:#f3ba2f;font-weight:900}
+.notification-item{padding:13px;margin:9px 0;border:1px solid #8130b0;border-radius:14px;background:#1b1028;text-align:right}
+.notification-item.unread{border-color:#d52cff;box-shadow:inset -3px 0 #d52cff}
+.notification-item b{display:block;margin-bottom:4px}
+.notification-item p{margin:0;color:#e0d3ec;font-size:13px;line-height:1.8}
+.notification-item small{display:block;margin-top:7px;color:#bba9ca;font-size:11px}
+.notification-empty{padding:20px;border:1px dashed #8130b0;border-radius:14px;color:#cbb9dc}
+@media(min-width:700px){.hero{min-height:420px}.category-card{min-height:180px}}
+@media(max-width:600px){.topbar{height:105px;padding:8px 10px;gap:6px}.brand-icon{font-size:39px}.brand{gap:5px}.brand-name{font-size:clamp(14px,4vw,19px)}.brand small{font-size:12px}.wallet{font-size:14px;padding:10px 9px}.menu-btn,.bell{font-size:23px}.page{width:calc(100% - 28px)}.hero{min-height:370px;padding:12px}.hero-copy{width:56%}.hero-banner-image{max-width:100%;margin-bottom:8px}.hero-art{width:44%}.hero-copy h3{font-size:14px}.primary-btn{font-size:14px;padding:11px 10px}.crown{font-size:43px}.platforms{font-size:26px}.search button{width:62px;height:62px}.category-card{min-height:145px;padding:9px 6px;gap:4px}.category-icon{min-width:48px}.category-info strong{font-size:clamp(15px,3.8vw,21px)}.category-info small{font-size:11px}.arrow{width:38px;height:38px;font-size:21px}.offer{padding:12px;min-height:120px}.offer button{font-size:12px;padding:10px}.bottom-nav{height:90px}.bottom-nav button{font-size:12px}.bottom-nav button span{font-size:26px}.nav-wallet span:first-child{width:64px;height:64px;font-size:29px}}
+@media(max-width:370px){.topbar{padding:7px;gap:4px}.brand-icon{font-size:31px}.brand-name{font-size:13px}.brand small{font-size:10px}.wallet{font-size:12px;padding:8px 6px}.menu-btn,.bell{font-size:21px}.hero{min-height:340px}.hero-copy{width:57%}.hero-banner-image{max-width:100%}.hero-art{width:43%}.hero-copy h3{font-size:12px}.primary-btn{font-size:12px;padding:10px 7px}.category-card{min-height:130px}.category-icon{min-width:40px;font-size:36px}.category-info strong{font-size:14px}.category-info small{font-size:9px}.arrow{width:33px;height:33px}.bottom-nav button{font-size:10px}.bottom-nav button span{font-size:23px}}
+
+
+/* واجهة بطاقات رقمية - سحب الرصيد */
+.digital-payment-banner{
+ display:block;width:100%;height:auto;margin:10px auto 18px;
+ border-radius:17px;border:1px solid #a000ff;
+ box-shadow:0 0 17px rgba(160,0,255,.35);
+}
+
+.mobile-recharge-card{padding:0;min-height:0;aspect-ratio:1.2 / 1;position:relative;display:block;overflow:hidden;}
+.mobile-recharge-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:22px;}
+.mobile-recharge-card .arrow{z-index:2;box-shadow:0 0 12px rgba(0,0,0,.45);}
+@media(min-width:700px){.mobile-recharge-card{min-height:0;aspect-ratio:1.2 / 1}}
+@media(max-width:370px){.mobile-recharge-card{min-height:0;aspect-ratio:1.2 / 1}}
+
+/* بطاقة شحن الألعاب بصورة كاملة مثل بطاقة شحن الرصيد */
+.gaming-recharge-card{padding:0;min-height:0;aspect-ratio:1.2 / 1;position:relative;display:block;overflow:hidden;}
+.gaming-recharge-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:22px;}
+.gaming-recharge-card .arrow{z-index:2;box-shadow:0 0 12px rgba(0,0,0,.45);}
+@media(min-width:700px){.gaming-recharge-card{min-height:0;aspect-ratio:1.2 / 1}}
+@media(max-width:370px){.gaming-recharge-card{min-height:0;aspect-ratio:1.2 / 1}}
+.digital-category-card{padding:0;min-height:0;aspect-ratio:1.2 / 1;position:relative;display:block;overflow:hidden;}
+.digital-category-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:22px;}
+.digital-category-card .arrow{z-index:2;box-shadow:0 0 12px rgba(0,0,0,.45);}
+@media(min-width:700px){.digital-category-card{min-height:0;aspect-ratio:1.2 / 1}}
+@media(max-width:370px){.digital-category-card{min-height:0;aspect-ratio:1.2 / 1}}
+.digital-payment-option{
+ width:100%;display:flex;align-items:center;gap:13px;margin:12px 0;
+ padding:16px;border:1px solid #a000ff;border-radius:16px;
+ background:linear-gradient(110deg,#241035,#12091e);
+ color:#fff;text-align:right;
+}
+.digital-payment-option i{font-size:29px;color:#d52cff}
+.digital-payment-option b{display:block;font-size:17px}
+.digital-payment-option small{color:#cbb9dc}
+
+/* صورة البانر تحل محل واجهة الترحيب القديمة بالكامل */
+.hero{
+    display:block;
+    min-height:0;
+    height:auto;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+    overflow:visible;
+}
+.hero:before,
+.hero:after{
+    display:none;
+}
+.hero-banner-image{
+    display:block;
+    width:calc(100% + 30px);
+    max-width:none;
+    height:auto;
+    max-height:none;
+    margin:0 -15px;
+    object-fit:contain;
+    filter:none;
+}
+
+.social-services-card{padding:0;min-height:0;aspect-ratio:1.2 / 1;position:relative;display:block;overflow:hidden;}
+.social-services-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border-radius:22px;}
+.social-services-card .arrow{z-index:2;box-shadow:0 0 12px rgba(0,0,0,.45);}
+@media(min-width:700px){.social-services-card{min-height:0;aspect-ratio:1.2 / 1}}
+@media(max-width:370px){.social-services-card{min-height:0;aspect-ratio:1.2 / 1}}
+
+
+/* واجهة شحن سيريتل - تصميم KIRDU STORE */
+.sy-page{width:min(100%,620px);margin:auto;padding:10px 0 5px;background:radial-gradient(ellipse at 50% 30%,#21003b 0%,#08020f 68%);border-radius:18px}
+.sy-head{display:flex;direction:ltr;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.sy-back,.sy-status{border:1px solid #c72aff;border-radius:24px;background:linear-gradient(120deg,#170022,#38005b);padding:8px 13px;box-shadow:0 0 13px #9700ff;font-weight:900}
+.sy-brand{font-size:clamp(20px,6vw,35px);font-weight:900;letter-spacing:1px;text-shadow:0 0 13px #c000ff}
+.sy-brand small{display:block;color:#f5d56b;font-size:12px;letter-spacing:5px;text-align:center}
+.sy-status{font-size:12px;white-space:nowrap}
+.sy-logo{width:78%;max-width:390px;margin:10px auto 0;padding:13px 10px;border:7px solid #f7f3ff;border-right-color:#c90020;border-radius:50%;background:#fff;color:#080808;font-size:clamp(27px,8vw,48px);font-weight:900;line-height:1.25;box-shadow:0 0 22px #a000ff;text-align:center}
+.sy-logo small{display:block;font-size:.55em;font-style:italic;direction:ltr}
+.sy-title{margin:8px 0 0;color:#ffd45a;font-size:clamp(30px,8vw,48px);font-weight:900;text-shadow:0 3px 0 #713600,0 0 15px #ffb000}
+.sy-subtitle{margin:0 auto 12px;padding:5px 12px;border:1px solid #df28ff;border-radius:25px;background:linear-gradient(90deg,#250039,#8b00c9,#250039);font-size:clamp(13px,3.7vw,19px);font-weight:800}
+.sy-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.sy-plan{position:relative;min-width:0;min-height:110px;padding:10px 8px;border:2px solid #d42aff;border-radius:20px;background:radial-gradient(ellipse at 12% 50%,#43006e,#10051c 72%);box-shadow:0 0 12px #a000ff,inset 0 0 14px #570080;color:#fff;text-align:right;transition:.18s}
+.sy-plan:before{content:'▥';position:absolute;left:9px;bottom:10px;font-size:39px;color:#d32aff;transform:rotate(-15deg);text-shadow:0 0 14px #a000ff}
+.sy-plan strong{display:block;font-size:clamp(23px,6vw,38px);line-height:1.15;text-align:center}
+.sy-plan span{display:block;font-size:13px;font-weight:800;text-align:center}
+.sy-plan b{display:block;margin:5px 0 0;padding:2px 8px;border:1px solid #fff0a5;border-radius:20px;background:linear-gradient(90deg,#b87500,#ffe17b,#bd7900);color:#080400;font-size:clamp(18px,5vw,27px);text-align:center;box-shadow:0 0 9px #ffbf36}
+.sy-plan.selected{border-color:#fff17c;background:radial-gradient(ellipse at 12% 50%,#7100b9,#21002e 72%);box-shadow:0 0 20px #ffbd27,inset 0 0 18px #c000ff;transform:scale(.985)}
+.sy-plan.selected:after{content:'✓';position:absolute;top:5px;right:7px;width:22px;height:22px;border-radius:50%;background:#00dc65;color:#001b0b;text-align:center;font-weight:900}
+.sy-plan:last-child{grid-column:1/-1;min-height:105px}
+.sy-phone-label{display:block;margin:15px 0 5px;text-align:right;font-weight:900;font-size:14px}
+.sy-phone-wrap{display:flex;direction:ltr;align-items:center;gap:8px;padding:7px 12px;border:2px solid #b820ff;border-radius:35px;background:#08030f;box-shadow:0 0 12px #8200ce}
+.sy-phone-wrap i{font-size:27px;color:#d9b8ff}
+.sy-phone-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;text-align:center;direction:ltr;font-size:21px;font-weight:800;padding:9px 3px}
+.sy-phone-wrap input::placeholder{color:#8f829e}
+.sy-wallet-line{margin:10px 0;color:#e8d9f5;font-size:13px}
+.sy-wallet-line b{color:#ffe27b}
+.sy-submit{width:94%;margin:10px auto 15px;display:block;padding:13px 12px;border:3px solid #ffe27b;border-radius:45px;background:linear-gradient(100deg,#5200a7,#c000ff,#4a008d);box-shadow:0 0 17px #a000ff,0 0 9px #ffca4a;color:#fff;font-size:clamp(21px,6vw,31px);font-weight:900}
+.sy-submit:disabled{opacity:.55}
+.sy-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px;padding:12px 0 2px;border-top:1px solid #8c35ad}
+.sy-benefits div{font-size:12px;font-weight:800;line-height:1.6}
+.sy-benefits i{display:block;color:#ffd34d;font-size:28px;margin-bottom:3px}
+.sy-help{margin:10px 0 0;color:#bfaaca;font-size:10px;line-height:1.7}
+@media(max-width:370px){.sy-plan{min-height:100px;padding:8px 5px}.sy-plan strong{font-size:22px}.sy-plan b{font-size:17px}.sy-plan span{font-size:11px}.sy-phone-wrap input{font-size:18px}}
+
+
+
+/* شاشة اختيار الخدمات - تصميم بنفسجي وذهبي مطابق للتصور */
+#categoryModal{
+  position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;
+  padding:12px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 8%,rgba(151,0,255,.30),transparent 44%),rgba(2,0,8,.96);
+  backdrop-filter:blur(12px);
+}
+#categoryModal.show{display:flex}
+#categoryModal>.modal{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  width:min(100%,760px);height:calc(100vh - 24px);height:calc(100dvh - 24px);
+  max-height:none;min-height:0;margin:auto;padding:24px clamp(16px,4vw,30px) 18px;
+  overflow-y:auto;overscroll-behavior:contain;border:2px solid #b92aff;border-radius:30px;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 10%,rgba(104,0,160,.35),transparent 43%),linear-gradient(160deg,#10051d 0%,#080311 54%,#120520 100%);
+  box-shadow:inset 0 0 42px rgba(140,0,255,.22),0 0 28px rgba(160,0,255,.48);
+}
+#categoryModal>.modal:before{
+  content:"KIRDU STORE  👑";display:block;flex:0 0 auto;margin:5px auto 20px;
+  color:#fff;font-size:clamp(23px,6vw,34px);font-weight:900;letter-spacing:1.5px;
+  text-shadow:0 0 10px #c000ff,0 0 24px #8700ff;
+}
+#categoryModal .close{
+  position:absolute;top:18px;left:16px;z-index:5;width:48px;height:48px;
+  border:1px solid #e5b94e;border-radius:50%;background:linear-gradient(145deg,#281038,#100719);
+  color:#ffe08a;box-shadow:0 0 15px rgba(160,0,255,.8),0 0 10px rgba(255,198,74,.35);font-size:23px;
+}
+#categoryModal .modal-icon{
+  flex:0 0 auto;width:86px;height:86px;margin:5px auto 10px;border:1px solid #e6bd55;
+  background:radial-gradient(circle at 35% 25%,#d94aff,#8300db 58%,#39005f);
+  box-shadow:0 0 22px #a000ff,0 0 22px rgba(255,190,55,.25),0 0 50px rgba(160,0,255,.3);font-size:38px;
+}
+#categoryModal h2{flex:0 0 auto;margin:7px 0 4px;color:#fff;font-size:clamp(29px,7vw,40px);font-weight:900;text-shadow:0 0 16px #b000ff}
+#categoryModal .muted{flex:0 0 auto;margin:0 auto 20px;color:#d9c6ea;font-size:clamp(14px,3.7vw,18px)}
+#categoryProducts{display:flex;flex:1 0 auto;flex-direction:column;justify-content:center;gap:15px;width:100%;padding:4px 0 16px}
+#categoryProducts .payment-card{
+  direction:ltr;position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  width:100%;min-height:clamp(132px,18vh,165px);margin:0;padding:18px 20px;
+  border:1.5px solid #bd35ff;border-radius:30px;
+  background:radial-gradient(ellipse at 14% 50%,rgba(104,0,160,.35),transparent 55%),linear-gradient(110deg,#1b0928,#0c0615 78%);
+  color:#fff;text-align:right;box-shadow:inset 0 0 24px rgba(119,0,175,.2),0 0 14px rgba(154,0,255,.36),inset 0 0 0 1px rgba(255,201,83,.12);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+#categoryProducts .payment-card:active{transform:scale(.985);border-color:#ffe08a;box-shadow:0 0 24px #a000ff,0 0 14px rgba(255,190,55,.4),inset 0 0 25px rgba(174,0,255,.25)}
+#categoryProducts .service-icon-wrap{
+  flex:0 0 76px;width:76px;height:76px;display:grid;place-items:center;border-radius:22px;
+  border:1px solid #e5bb55;background:linear-gradient(145deg,rgba(255,203,79,.16),rgba(105,0,160,.2));
+  color:#ffd66b;box-shadow:0 0 17px rgba(255,190,55,.22),inset 0 0 16px rgba(160,0,255,.22);
+}
+#categoryProducts .service-icon-wrap i{font-size:39px;color:#ffd66b!important;text-shadow:0 0 12px rgba(255,193,60,.65)}
+#categoryProducts .service-copy{direction:rtl;flex:1;min-width:0;text-align:right}
+#categoryProducts .service-copy b{display:block;color:#fff;font-size:clamp(22px,5.5vw,30px);font-weight:900;line-height:1.35}
+#categoryProducts .service-copy small{display:block;margin-top:7px;color:#d9c6ea;font-size:clamp(13px,3.5vw,16px)}
+#categoryProducts .service-check{
+  flex:0 0 66px;width:66px;height:66px;display:grid;place-items:center;border-radius:50%;
+  border:1.5px solid #f0c968;background:radial-gradient(circle at 35% 25%,#d000ff,#6900b7 75%);
+  color:#fff;box-shadow:0 0 18px #a000ff,0 0 12px rgba(255,190,55,.32);font-size:28px;
+}
+#categoryModal>.modal:after{content:"شحن سريع وآمن  •  متجر كردو";display:block;flex:0 0 auto;padding:13px 5px 2px;border-top:1px solid rgba(220,174,73,.48);color:#e4c98c;font-size:13px;text-shadow:0 0 10px #8d00df}
+@media(max-width:420px){
+ #categoryModal{padding:0}
+ #categoryModal>.modal{width:100%;height:100dvh;border-radius:0;padding: max(22px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));}
+ #categoryModal>.modal:before{margin-bottom:17px}
+ #categoryProducts{gap:13px}
+ #categoryProducts .payment-card{min-height:clamp(125px,17vh,150px);padding:15px 13px;gap:10px;border-radius:27px}
+ #categoryProducts .service-icon-wrap{flex-basis:62px;width:62px;height:62px;border-radius:19px}
+ #categoryProducts .service-icon-wrap i{font-size:32px}
+ #categoryProducts .service-check{flex-basis:58px;width:58px;height:58px;font-size:24px}
+ #categoryProducts .service-copy b{font-size:clamp(19px,5vw,25px)}
+ #categoryProducts .service-copy small{font-size:12px}
+}
+@media(max-height:650px){#categoryModal>.modal{padding-top:12px;padding-bottom:12px}#categoryModal>.modal:before{margin-bottom:10px}#categoryModal .modal-icon{width:64px;height:64px;font-size:29px}#categoryModal .muted{margin-bottom:10px}#categoryProducts{gap:9px}#categoryProducts .payment-card{min-height:100px;padding:11px 13px}}
+
+
+/* تصحيح نهائي للزوايا وشعارات خدمات شحن الرصيد */
+#categoryModal>.modal{border-radius:32px !important;overflow-y:auto !important;}
+#categoryProducts .payment-card{border-radius:34px !important;overflow:hidden !important;clip-path:inset(0 round 34px) !important;}
+#categoryProducts .service-icon-wrap.service-logo-wrap{flex:0 0 96px !important;width:96px !important;height:64px !important;padding:3px !important;border-radius:19px !important;overflow:hidden !important;background:linear-gradient(145deg,#2a123b,#100719) !important;border:1px solid #e8c66c !important;}
+#categoryProducts .service-logo-img{display:block !important;width:100% !important;height:100% !important;object-fit:contain !important;border-radius:10px !important;background:#fff !important;}
+@media(max-width:420px){
+ #categoryModal{padding:10px !important;}
+ #categoryModal>.modal{width:100% !important;height:calc(100dvh - 20px) !important;border-radius:30px !important;padding:22px 13px 16px !important;}
+ #categoryProducts .payment-card{border-radius:32px !important;}
+ #categoryProducts .service-icon-wrap.service-logo-wrap{flex-basis:88px !important;width:88px !important;height:58px !important;padding:3px !important;border-radius:15px !important;}
+}
+
+
+/* ===== واجهة سحب الرصيد الجديدة: شاشة كاملة ولمسات ذهبية ===== */
+#digitalPaymentModal.withdraw-overlay{
+ position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
+ min-height:100dvh!important;padding:0!important;margin:0!important;z-index:9999!important;
+ display:none;align-items:stretch!important;justify-content:stretch!important;
+ background:radial-gradient(ellipse at 50% 28%,rgba(111,0,177,.28),transparent 55%),rgba(4,1,10,.97)!important;
+ backdrop-filter:blur(9px)!important;
+}
+#digitalPaymentModal.withdraw-overlay.show{display:flex!important}
+#digitalPaymentModal .withdraw-modal{
+ position:relative!important;width:100%!important;max-width:none!important;height:100%!important;
+ min-height:100dvh!important;max-height:none!important;margin:0!important;padding:
+ max(72px,calc(env(safe-area-inset-top) + 58px)) 22px max(28px,calc(env(safe-area-inset-bottom) + 20px))!important;
+ border:1.5px solid #b52cff!important;border-radius:0!important;overflow-y:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;box-sizing:border-box!important;
+ background:radial-gradient(ellipse at 50% 18%,rgba(128,0,190,.34),transparent 48%),
+ linear-gradient(155deg,#16051f 0%,#090311 58%,#170622 100%)!important;
+ box-shadow:inset 0 0 45px rgba(150,0,255,.16),0 0 35px rgba(159,0,255,.24)!important;
+ color:#fff!important;
+}
+#digitalPaymentModal .withdraw-modal:before{content:"";position:absolute;inset:12px;border:1px solid rgba(230,190,100,.27);border-radius:0;pointer-events:none}
+#digitalPaymentModal .withdraw-close{
+ position:absolute!important;top:max(22px,env(safe-area-inset-top))!important;left:20px!important;right:auto!important;
+ width:48px!important;height:48px!important;border:1px solid #d6b35f!important;border-radius:50%!important;
+ background:rgba(22,8,31,.95)!important;color:#f6d77d!important;font-size:22px!important;z-index:3!important;
+ box-shadow:0 0 18px rgba(215,171,70,.22)!important;
+}
+#digitalPaymentModal .withdraw-crown{font-size:34px;line-height:1;color:#f1c96a;text-shadow:0 0 17px rgba(255,199,76,.55);margin:0 0 8px}
+#digitalPaymentModal .withdraw-brand{font-size:clamp(19px,5vw,25px);font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 0 15px #a500ff;margin-bottom:25px}
+#digitalPaymentModal .withdraw-brand span{color:#e8c66d}
+#digitalPaymentModal .withdraw-emblem{
+ width:100px;height:100px;flex:0 0 100px;border-radius:50%;display:grid;place-items:center;
+ border:1.5px solid #e6c36a;background:radial-gradient(circle at 35% 25%,#d900ff,#6400a9 75%);
+ color:#fff;font-size:39px;box-shadow:0 0 28px rgba(167,0,255,.6),0 0 16px rgba(234,192,89,.2);margin-bottom:22px;
+}
+#digitalPaymentModal #withdrawTitle{font-size:clamp(30px,8vw,39px);font-weight:900;color:#fff;text-shadow:0 0 17px rgba(183,0,255,.65);margin:0 0 9px;text-align:center}
+#digitalPaymentModal .withdraw-subtitle{color:#d8c7e4;font-size:17px;text-align:center;margin:0 0 23px}
+#digitalPaymentModal .withdraw-balance{
+ width:100%;max-width:520px;box-sizing:border-box;padding:17px 20px;margin:0 0 22px;
+ border:1px solid #d8b65e;border-radius:20px;background:linear-gradient(110deg,rgba(76,40,12,.35),rgba(34,10,48,.8));
+ display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 0 19px rgba(210,164,64,.12)
+}
+#digitalPaymentModal .withdraw-balance span{color:#e8d7aa;font-size:14px}
+#digitalPaymentModal .withdraw-balance strong{font-size:22px;color:#f4d47d;white-space:nowrap;text-shadow:0 0 12px rgba(244,212,125,.28)}
+#digitalPaymentModal .withdraw-methods{width:100%;max-width:520px;display:flex;flex-direction:column;gap:17px}
+#digitalPaymentModal .withdraw-method{
+ width:100%;min-height:142px;box-sizing:border-box;padding:18px 16px;display:flex;align-items:center;gap:15px;
+ text-align:right;color:#fff;border:1.5px solid #b52cff;border-radius:25px;
+ background:linear-gradient(115deg,rgba(40,13,57,.98),rgba(15,7,25,.98));
+ box-shadow:0 0 20px rgba(159,0,255,.19),inset 0 0 20px rgba(146,0,255,.08);
+ transition:transform .18s,border-color .18s;
+}
+#digitalPaymentModal .withdraw-method:active{transform:scale(.985);border-color:#e7c66e}
+#digitalPaymentModal .withdraw-logo{
+ width:88px;height:88px;flex:0 0 88px;display:grid;place-items:center;padding:5px;box-sizing:border-box;
+ border-radius:22px;border:1px solid #e7c66e;background:rgba(255,255,255,.06);
+ box-shadow:0 0 15px rgba(221,181,85,.15)
+}
+#digitalPaymentModal .withdraw-logo svg{display:block;width:100%;height:100%}
+#digitalPaymentModal .withdraw-method-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+#digitalPaymentModal .withdraw-method-copy b{font-size:clamp(21px,5.4vw,27px);font-weight:900;color:#fff}
+#digitalPaymentModal .withdraw-method-copy small{font-size:14px;color:#d7c5e4;line-height:1.5}
+#digitalPaymentModal .withdraw-method-copy em{font-style:normal;color:#e8c66c;font-size:12px}
+#digitalPaymentModal .withdraw-arrow{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;color:#f3d47e;border:1px solid rgba(236,199,111,.65);background:rgba(128,0,185,.38)}
+#digitalPaymentModal .withdraw-secure{max-width:520px;margin-top:24px;text-align:center;color:#d9c99f;font-size:12px;line-height:1.7}
+#digitalPaymentModal .withdraw-secure i{color:#e8c66c;margin-left:6px}
+@media(max-width:390px){
+ #digitalPaymentModal .withdraw-modal{padding-left:16px!important;padding-right:16px!important}
+ #digitalPaymentModal .withdraw-method{min-height:125px;padding:14px 11px;gap:10px}
+ #digitalPaymentModal .withdraw-logo{width:72px;height:72px;flex-basis:72px;border-radius:18px}
+ #digitalPaymentModal .withdraw-method-copy small{font-size:12px}
+ #digitalPaymentModal .withdraw-arrow{width:29px;height:29px;flex-basis:29px}
+}
+@media(max-height:720px){
+ #digitalPaymentModal .withdraw-modal{justify-content:flex-start!important;padding-top:max(70px,calc(env(safe-area-inset-top) + 58px))!important}
+ #digitalPaymentModal .withdraw-crown{font-size:27px;margin-bottom:4px}
+ #digitalPaymentModal .withdraw-brand{margin-bottom:13px}
+ #digitalPaymentModal .withdraw-emblem{width:75px;height:75px;flex-basis:75px;font-size:30px;margin-bottom:12px}
+ #digitalPaymentModal .withdraw-subtitle{margin-bottom:14px}
+ #digitalPaymentModal .withdraw-balance{margin-bottom:14px;padding:12px 15px}
+ #digitalPaymentModal .withdraw-method{min-height:108px}
+ #digitalPaymentModal .withdraw-logo{width:66px;height:66px;flex-basis:66px}
+ #digitalPaymentModal .withdraw-secure{margin-top:15px}
+}
+
+
+
+/* ===== هوية كردو الموحدة للنوافذ والرسائل والحقول ===== */
+:root{
+ --kirdu-violet:#a900ff;
+ --kirdu-pink:#dc20ff;
+ --kirdu-border:rgba(211,91,255,.82);
+ --kirdu-glow:rgba(164,0,255,.42);
+ --kirdu-panel:#10091d;
+}
+.overlay{
+ background:radial-gradient(ellipse at 50% 18%,rgba(125,0,210,.28),transparent 55%),rgba(2,1,8,.84)!important;
+ backdrop-filter:blur(12px) saturate(125%)!important;
+}
+.overlay>.modal{
+ border:1.5px solid var(--kirdu-border)!important;
+ border-radius:30px!important;
+ background:radial-gradient(ellipse at 50% 0%,rgba(119,0,190,.32),transparent 48%),linear-gradient(155deg,#170a25 0%,#0b0613 72%,#13071e 100%)!important;
+ box-shadow:0 0 12px rgba(179,40,255,.28),0 0 34px var(--kirdu-glow),inset 0 0 28px rgba(142,0,220,.12)!important;
+}
+.overlay .close{
+ width:42px!important;height:42px!important;border:1px solid rgba(211,91,255,.65)!important;
+ border-radius:50%!important;background:linear-gradient(145deg,#2b123d,#160b22)!important;
+ color:#fff!important;box-shadow:0 0 13px rgba(164,0,255,.32)!important;
+}
+.overlay .modal-icon{
+ border:1px solid rgba(245,190,255,.65)!important;
+ background:radial-gradient(circle at 35% 25%,#e044ff,#a000ed 58%,#510080)!important;
+ box-shadow:0 0 15px #a900ff,0 0 34px rgba(169,0,255,.45)!important;
+ color:#fff!important;
+}
+.overlay .modal h2{color:#fff;text-shadow:0 0 14px rgba(193,57,255,.42)}
+.overlay .muted,.overlay .small-note,.overlay .address-title{color:#d5c5e4!important}
+.overlay .payment-card,.overlay .field,.overlay .order-item,.overlay .notification-item{
+ border:1px solid rgba(176,75,225,.58)!important;border-radius:19px!important;
+ background:linear-gradient(135deg,rgba(43,20,62,.96),rgba(17,9,29,.98))!important;
+ box-shadow:inset 0 0 16px rgba(151,0,220,.10),0 4px 16px rgba(0,0,0,.16);
+}
+.overlay .field input,.overlay .field select,.overlay input:not([type=checkbox]),.overlay select,.overlay textarea{
+ border:1px solid rgba(177,91,222,.55)!important;border-radius:13px!important;
+ background:#0c0714!important;color:#fff!important;
+}
+.overlay .submit-btn,.overlay .sy-submit,.overlay .primary-btn{
+ border:1px solid #f0b7ff!important;border-radius:40px!important;
+ background:linear-gradient(105deg,#8500e8 0%,#bd00f5 52%,#e020ff 100%)!important;
+ color:#fff!important;box-shadow:0 0 12px rgba(165,0,255,.52),0 0 25px rgba(165,0,255,.24)!important;
+}
+.overlay button:not(.close):not(.sy-plan):not(.google-btn){transition:filter .18s ease,transform .18s ease}
+.overlay button:not(:disabled):active{filter:brightness(1.15);transform:scale(.985)}
+.overlay .copy-btn,.overlay .sy-back,.overlay .sy-status{
+ border:1px solid rgba(199,91,255,.65)!important;border-radius:24px!important;
+ background:linear-gradient(130deg,#35104b,#180a27)!important;color:#fff!important;
+ box-shadow:0 0 12px rgba(164,0,255,.25)!important;
+}
+/* شاشة اختيار الخدمات بنفسجي بالكامل دون تغيير ترتيبها أو سلوكها */
+#categoryModal{background:radial-gradient(ellipse at 50% 8%,rgba(151,0,255,.30),transparent 44%),rgba(2,0,8,.96)!important}
+#categoryModal>.modal{border-color:#c34aff!important;background:radial-gradient(ellipse at 50% 10%,rgba(104,0,160,.35),transparent 43%),linear-gradient(160deg,#10051d 0%,#080311 54%,#120520 100%)!important;box-shadow:inset 0 0 42px rgba(140,0,255,.22),0 0 28px rgba(160,0,255,.48)!important}
+#categoryModal .close{border-color:#c34aff!important;color:#fff!important;background:linear-gradient(145deg,#281038,#100719)!important}
+#categoryModal .modal-icon{border-color:#d58aff!important}
+#categoryProducts .payment-card{border-color:#bd35ff!important;box-shadow:inset 0 0 24px rgba(119,0,175,.2),0 0 14px rgba(154,0,255,.36)!important}
+#categoryProducts .service-icon-wrap{border-color:#c879f4!important;color:#e6b5ff!important}
+#categoryProducts .service-icon-wrap i{color:#e6b5ff!important;text-shadow:0 0 12px rgba(193,91,255,.65)!important}
+#categoryProducts .service-check{border-color:#d58aff!important}
+#categoryModal>.modal:after{border-top-color:rgba(190,105,255,.48)!important;color:#e5c9ff!important}
+/* صفحة سيريتل تحتفظ بتخطيطها مع توحيد ألوانها */
+.sy-page{background:radial-gradient(ellipse at 50% 30%,#21003b 0%,#08020f 68%)!important}
+.sy-logo{box-shadow:0 0 22px #a000ff!important}
+.sy-title{color:#f0c9ff!important;text-shadow:0 0 15px #a000ff!important}
+.sy-subtitle{border-color:#c34aff!important;background:linear-gradient(90deg,#250039,#7900b9,#250039)!important}
+.sy-plan{border-color:#c34aff!important;box-shadow:0 0 12px rgba(160,0,255,.55),inset 0 0 14px #570080!important}
+.sy-plan b{border-color:#d58aff!important;background:linear-gradient(90deg,#6f16a8,#bd65e8,#6f16a8)!important;color:#fff!important;box-shadow:0 0 9px rgba(170,0,255,.45)!important}
+.sy-plan.selected{border-color:#f0b7ff!important;box-shadow:0 0 20px #a900ff,inset 0 0 18px #c000ff!important}
+.sy-plan.selected:after{background:#a900ff!important;color:#fff!important}
+.sy-benefits{border-top-color:#8c35ad!important}
+.sy-benefits i{color:#dc8aff!important}
+@media(prefers-reduced-motion:reduce){.overlay button{transition:none!important}}
+
+</style>
+</head>
+<body>
+
+<!-- شاشة شعار متجر كردو الافتتاحية -->
+<div class="kirdu-splash" id="kirduSplash">
+ <img src="logo.png" alt="شعار متجر كردو">
+</div>
+
+<header class="topbar">
+<button class="menu-btn" aria-label="القائمة" onclick="message('القائمة قيد التجهيز')"><i class="fa-solid fa-bars"></i></button>
+<div class="brand"><div class="brand-icon"><i class="fa-solid fa-cart-shopping"></i></div><div><div class="brand-name">Matjar <span>Kirdu</span></div><small>متجر كردو</small></div></div>
+<button class="login-top" id="topLogin" onclick="openAccount()">تسجيل الدخول</button>
+<button class="bell" aria-label="الإشعارات" onclick="openNotifications()"><i class="fa-solid fa-bell"></i><span class="count" id="topNotificationCount" hidden>0</span></button>
+<button class="wallet" onclick="openRecharge()"><i class="fa-solid fa-wallet"></i> <b id="balance">$ 0.00</b></button>
+</header>
+<main class="page">
+<section class="hero">
+<img src="hero-banner.png" alt="متجر كردو" class="hero-banner-image">
+</section>
+<form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة"><button type="submit" aria-label="بحث"><i class="fa-solid fa-magnifying-glass"></i></button></form>
+<section class="categories" id="categories">
+<button class="category-card gaming-recharge-card" onclick="openCategory('شحن الألعاب')" aria-label="شحن الألعاب - Free Fire وPUBG وغيرها"><img class="gaming-recharge-image" src="kirdu-gaming-recharge.webp" alt="شحن الألعاب Free Fire وPUBG وغيرها"><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card mobile-recharge-card" onclick="openCategory('شحن الرصيد')" aria-label="شحن الرصيد - جميع الشبكات"><img class="mobile-recharge-image" src="kirdu-mobile-recharge.png" alt="شحن الرصيد لشبكتي MTN وسيريتل"><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card social-services-card" onclick="openCategory('خدمات سورية')" aria-label="خدمات سورية - كل الخدمات المحلية"><img class="social-services-image" src="kirdu-social-media-services.png" alt="خدمات سوشال ميديا - تيك توك وإنستغرام وفيسبوك وواتساب"><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card digital-category-card" onclick="openCategory('بطاقات رقمية')" aria-label="سحب الرصيد - بطاقات رقمية"><img class="digital-category-image" src="kirdu-withdraw-banner.png" alt="سحب الرصيد عبر شام كاش وباينانس"><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card" onclick="openCategory('خدمات صيانة')"><div class="category-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><div class="category-info"><strong>خدمات صيانة</strong><small>بأسعار مناسبة</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+<button class="category-card vip" onclick="openCategory('خدمات مميزة')"><div class="category-icon"><i class="fa-solid fa-crown"></i></div><div class="category-info"><strong>خدمات مميزة</strong><small>عروض خاصة</small></div><span class="arrow"><i class="fa-solid fa-chevron-right"></i></span></button>
+</section>
+<section class="offer"><div class="gift"><i class="fa-solid fa-gift"></i></div><div><h2>عروض حصرية</h2><p>لا تفوت الفرصة!</p></div><button onclick="message('سيتم إضافة العروض قريباً')">عرض العروض ←</button></section>
+<p class="notice" id="notice" role="status">مرحباً بك في متجر كردو</p>
+</main>
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+<button onclick="openAccount()"><span><i class="fa-solid fa-user"></i></span>حسابي</button><button onclick="showMyOrders()"><span><i class="fa-solid fa-clipboard-list"></i></span>طلباتي</button><button class="nav-wallet" onclick="openRecharge()"><span><i class="fa-solid fa-wallet"></i></span>شحن</button><button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span><i class="fa-solid fa-house"></i></span>الرئيسية</button><button onclick="openNotifications()"><span><i class="fa-solid fa-bell"></i></span>الإشعارات<span class="count" id="bottomNotificationCount" hidden>0</span></button>
+</nav>
+
+<div class="overlay" id="accountModal" role="dialog" aria-modal="true"><div class="modal"><button class="close" onclick="closeModal('accountModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-user"></i></div><h2>حسابي في متجر كردو</h2><p class="muted">سجّل الدخول لحفظ طلباتك ومتابعتها</p><div id="loggedOut"><button class="google-btn" id="googleLoginButton" onclick="loginWithGoogle()"><i class="fa-brands fa-google"></i> تسجيل الدخول باستخدام Google</button></div><div id="loggedIn" style="display:none"><div class="user-profile"><img id="userPhoto" src="https://www.gravatar.com/avatar/?d=mp" alt="صورة المستخدم"><div style="text-align:right"><b id="userName"></b><small id="userEmail" style="display:block;color:#cbb9dc"></small></div></div><button class="submit-btn" onclick="showMyOrders()">طلباتي</button><button class="submit-btn" id="adminOpenButton" style="display:none" onclick="showAdminOrders()">لوحة إدارة الطلبات</button><button class="payment-card" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button></div></div></div>
+<div class="overlay" id="ordersModal" role="dialog" aria-modal="true"><div class="modal"><button class="close" onclick="closeModal('ordersModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-clipboard-list"></i></div><h2>طلباتي</h2><p class="muted">طلبات الشحن المرتبطة بحسابك</p><div id="ordersList">جارٍ تحميل الطلبات...</div></div></div>
+<div class="overlay" id="adminModal" role="dialog" aria-modal="true"><div class="modal wide"><button class="close" onclick="closeModal('adminModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-user-shield"></i></div><h2>إدارة طلبات الشحن</h2><p class="muted">تظهر هنا طلبات جميع الزبائن. راجعي التحويل بنفسك قبل الموافقة.</p><div id="adminOrdersList">جارٍ تحميل الطلبات...</div></div></div>
+<div class="overlay" id="notificationsModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'notificationsModal')"><div class="modal wide"><button class="close" onclick="closeModal('notificationsModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-bell"></i></div><h2>الإشعارات</h2><p class="muted">آخر التحديثات والتنبيهات الخاصة بحسابك</p><div id="notificationsList"><div class="notification-empty">جارٍ تحميل الإشعارات...</div></div></div></div>
+<div class="overlay" id="rechargeModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'rechargeModal')"><div class="modal"><button class="close" onclick="closeModal('rechargeModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-wallet"></i></div><h2>شحن المحفظة</h2><p class="muted">اختر وسيلة الدفع المناسبة لك</p><button class="payment-card" onclick="showShamForm()"><i class="fa-solid fa-money-bill-transfer"></i><span><b>شام كاش</b><br><small>الدفع عبر Sham Cash</small></span></button><button class="payment-card" onclick="showBinanceForm()"><i class="fa-brands fa-bitcoin" style="color:#f3ba2f"></i><span><b>Binance Pay</b><br><small>الدفع عبر Binance Pay - USDT</small></span></button><p class="small-note">سيتم إرسال طلب الشحن للمراجعة، ولن يضاف الرصيد قبل التأكد من التحويل.</p></div></div>
+<div class="overlay" id="shamModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'shamModal')"><div class="modal"><button class="close" type="button" onclick="closeModal('shamModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-money-bill-transfer"></i></div><h2>شحن عبر شام كاش</h2><p class="muted">اختر العملة، ثم أدخل المبلغ ورقم العملية.</p><div class="address-title">اسم صاحب حساب شام كاش</div><div class="payment-address" id="shamOwner">Sabri Mohammad Mohammad</div><div class="address-title">عنوان شام كاش</div><div class="account"><code id="shamAddress">23f1f2ddf2725dd30eb4f7b9c376c32e</code><button class="copy-btn" type="button" onclick="copyText('shamAddress')">نسخ</button></div>
+<form id="shamForm"><label class="field">اختر عملة الشحن<select id="shamCurrency" required><option value="USD">الدولار الأمريكي (USD)</option><option value="SYP">الليرة السورية الجديدة (SYP)</option></select></label><label class="field">المبلغ الذي تريد شحنه<input id="shamAmount" type="number" min="1" step="0.01" placeholder="أدخل المبلغ" required><small id="shamMinimum" class="small-note">الحد الأدنى: 1 دولار</small></label><label class="field">رقم العملية<input id="shamTransaction" type="text" placeholder="أدخل رقم العملية" required></label><button class="submit-btn" type="submit">إرسال طلب الشحن</button></form></div></div>
+<div class="overlay" id="binanceModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'binanceModal')"><div class="modal"><button class="close" type="button" onclick="closeModal('binanceModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-brands fa-bitcoin"></i></div><h2>شحن عبر Binance Pay</h2><p class="muted">الحد الأدنى للشحن هو 1 دولار.</p><div class="address-title">Binance Pay ID</div><div class="account"><code id="binanceAddress">948735630</code><button class="copy-btn" type="button" onclick="copyText('binanceAddress')">نسخ</button></div><form id="binanceForm"><label class="field">المبلغ بالدولار<input id="binanceAmount" type="number" min="1" step="0.01" placeholder="مثلاً 1.00" required></label><label class="field">رقم العملية TXID<input id="binanceTxid" type="text" placeholder="أدخل TXID" required></label><label class="field">Binance ID الخاص بك<input id="binanceUser" type="text" placeholder="أدخل Binance ID" required></label><button class="submit-btn" type="submit">إرسال طلب الشحن</button></form></div></div>
+<div class="overlay" id="categoryModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'categoryModal')"><div class="modal"><button class="close" onclick="closeModal('categoryModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon" id="categoryModalIcon"><i class="fa-solid fa-store"></i></div><h2 id="categoryTitle">الخدمات</h2><p class="muted" id="categoryDescription">اختر الخدمة التي تريدها.</p><div id="categoryProducts"></div></div></div>
+<div class="overlay withdraw-overlay" id="digitalPaymentModal" role="dialog" aria-modal="true" aria-labelledby="withdrawTitle" onclick="closeOutside(event,'digitalPaymentModal')">
+ <div class="modal withdraw-modal">
+  <button class="close withdraw-close" type="button" aria-label="إغلاق" onclick="closeModal('digitalPaymentModal')"><i class="fa-solid fa-xmark"></i></button>
+  <div class="withdraw-crown">♛</div>
+  <div class="withdraw-brand">KIRDU <span>STORE</span></div>
+  <div class="withdraw-emblem"><i class="fa-solid fa-wallet"></i></div>
+  <h2 id="withdrawTitle">سحب الرصيد</h2>
+  <p class="withdraw-subtitle">اختر طريقة السحب المناسبة لك</p>
+  <div class="withdraw-balance"><span>رصيد محفظتك المتاح</span><strong id="withdrawBalanceValue">$ 0.00</strong></div>
+  <div class="withdraw-methods">
+   <button class="withdraw-method sham-method" type="button" onclick="showShamForm()">
+    <span class="withdraw-logo sham-logo" role="img" aria-label="شام كاش">
+     <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="23" fill="#fff"/><path d="M22 31h43a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10V41a10 10 0 0 1 10-10Z" fill="#f4f4f4"/><path d="M28 59c8-18 17-18 25-5s15 11 24-5" fill="none" stroke="#159b60" stroke-width="9" stroke-linecap="round"/><path d="m67 45 12 4-1 13" fill="none" stroke="#159b60" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="88" text-anchor="middle" font-size="10" font-weight="bold" fill="#333">SHAM CASH</text></svg>
+    </span>
+    <span class="withdraw-method-copy"><b>شام كاش</b><small>السحب عبر محفظة شام كاش</small><em>تحويل محلي سريع</em></span>
+    <span class="withdraw-arrow"><i class="fa-solid fa-chevron-left"></i></span>
+   </button>
+   <button class="withdraw-method binance-method" type="button" onclick="showBinanceForm()">
+    <span class="withdraw-logo binance-logo" role="img" aria-label="Binance Pay">
+     <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="23" fill="#171717"/><g fill="#F0B90B"><path d="M50 17 62 29 50 41 38 29Z"/><path d="M29 38 41 50 29 62 17 50Z"/><path d="M71 38 83 50 71 62 59 50Z"/><path d="M50 59 62 71 50 83 38 71Z"/><path d="M50 39 61 50 50 61 39 50Z"/></g></svg>
+    </span>
+    <span class="withdraw-method-copy"><b>Binance Pay</b><small>السحب عبر Binance Pay - USDT</small><em>تحويل رقمي بالدولار</em></span>
+    <span class="withdraw-arrow"><i class="fa-solid fa-chevron-left"></i></span>
+   </button>
+  </div>
+  <div class="withdraw-secure"><i class="fa-solid fa-shield-halved"></i> معاملاتك تتم مراجعتها بأمان من إدارة متجر كردو</div>
+ </div>
+</div>
+
+<div class="overlay" id="syriatelModal" role="dialog" aria-modal="true" aria-labelledby="syriatelTitle" onclick="closeOutside(event,'syriatelModal')">
+ <div class="modal wide" style="padding:15px 13px 18px;background:#05020a;max-height:94vh">
+  <div class="sy-page">
+   <div class="sy-head"><button class="sy-back" type="button" aria-label="رجوع إلى خدمات شحن الرصيد" onclick="backFromSyriatel()"><i class="fa-solid fa-arrow-right"></i></button><div class="sy-brand">👑 KIRDU<small>STORE</small></div><div class="sy-status">🟢 شحن متاح</div></div>
+   <div class="sy-logo">سيريتل<small>SYRIATEL</small></div>
+   <h2 class="sy-title" id="syriatelTitle">رصيد سيريتل</h2>
+   <p class="sy-subtitle">اختر فئة الرصيد التي تريدها</p>
+   <div class="sy-plans" id="syriatelPlans">
+    <button class="sy-plan" type="button" data-units="40.38" data-price="0.33" onclick="selectSyriatelPlan(this)"><strong>40.38</strong><span>رصيد سيريتل</span><b>$ 0.33</b></button>
+    <button class="sy-plan" type="button" data-units="52.88" data-price="0.40" onclick="selectSyriatelPlan(this)"><strong>52.88</strong><span>رصيد سيريتل</span><b>$ 0.40</b></button>
+    <button class="sy-plan" type="button" data-units="100.96" data-price="0.85" onclick="selectSyriatelPlan(this)"><strong>100.96</strong><span>رصيد سيريتل</span><b>$ 0.85</b></button>
+    <button class="sy-plan" type="button" data-units="211.53" data-price="1.75" onclick="selectSyriatelPlan(this)"><strong>211.53</strong><span>رصيد سيريتل</span><b>$ 1.75</b></button>
+    <button class="sy-plan" type="button" data-units="576.92" data-price="4.95" onclick="selectSyriatelPlan(this)"><strong>576.92</strong><span>رصيد سيريتل</span><b>$ 4.95</b></button>
+   </div>
+   <label class="sy-phone-label" for="syriatelPhone">رقم الهاتف المراد شحنه</label>
+   <div class="sy-phone-wrap"><i class="fa-regular fa-user"></i><input id="syriatelPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="09XXXXXXXX" aria-label="رقم هاتف سيريتل" required></div>
+   <div class="sy-wallet-line">رصيد محفظتك الحالي: <b id="syriatelWalletBalance">$ 0.00</b></div>
+   <button class="sy-submit" id="syriatelSubmit" type="button" onclick="submitSyriatelOrder()">متابعة الشحن　⚡</button>
+   <div class="sy-benefits"><div><i class="fa-solid fa-shield-halved"></i>أمان وموثوقية<br>100%</div><div><i class="fa-solid fa-headset"></i>دعم فني<br>على مدار الساعة</div><div><i class="fa-solid fa-bolt"></i>شحن سريع<br>وفوري</div></div>
+   <p class="sy-help">سيتم خصم قيمة الفئة من محفظتك عند تأكيد الطلب. ثم يظهر الطلب في «طلباتي» لمتابعة تنفيذه.</p>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="messageModal" role="dialog" aria-modal="true" onclick="closeOutside(event,'messageModal')"><div class="modal"><button class="close" onclick="closeModal('messageModal')"><i class="fa-solid fa-xmark"></i></button><div class="modal-icon"><i class="fa-solid fa-circle-info"></i></div><h2>متجر كردو</h2><p class="muted" id="messageText"></p><button class="submit-btn" type="button" onclick="closeModal('messageModal')">حسناً</button></div></div>
+
+<script>
+"use strict";
+const firebaseConfig={apiKey:"AIzaSyAV3eOAOtZv0f3Xw9b-rcnR5AVUlH1tStg",authDomain:"matjar-kirdu.firebaseapp.com",projectId:"matjar-kirdu",storageBucket:"matjar-kirdu.firebasestorage.app",messagingSenderId:"1012639212457",appId:"1:1012639212457:web:55c8d3f2fbad3ec0a65ab8",measurementId:"G-S02BGB8P6X"};
+firebase.initializeApp(firebaseConfig);
+const firebaseAuth=firebase.auth();
+const db=firebase.firestore();
+const googleProvider=new firebase.auth.GoogleAuthProvider();
+googleProvider.setCustomParameters({prompt:"select_account"});
+const ADMIN_UID="pWMN1CqlGFcDGZbe1lb4NUvzDbs1";
+const PAYMENT_SETTINGS={shamCashAddress:"23f1f2ddf2725dd30eb4f7b9c376c32e",shamCashOwner:"Sabri Mohammad Mohammad",binanceAddress:"948735630"};
+const STORAGE={user:"kirdu_user"};
+let currentUser=null;
+let currentBalance=0;
+let notificationTimer=null;
+let notificationContext=null;
+let notificationBusy=false;
+const NOTIFICATION_POLL_MS=15000;
+const categoryData={
+"شحن الألعاب":{icon:'<i class="fa-solid fa-gamepad"></i>',description:"اختر لعبة لشحن الرصيد أو العملات.",products:["Free Fire","PUBG Mobile","Call of Duty Mobile","Mobile Legends"]},
+"شحن الرصيد":{icon:'<i class="fa-solid fa-mobile-screen-button"></i>',description:"خدمات شحن رصيد الهاتف.",products:["سيريتل","MTN","باقات الإنترنت"]},
+"خدمات سورية":{icon:"🇸🇾",description:"الخدمات الرقمية والمحلية السورية.",products:["خدمات إلكترونية","شحن محلي","بطاقات سورية"]},
+"بطاقات رقمية":{icon:'<i class="fa-solid fa-credit-card"></i>',description:"بطاقات رقمية وخدمات إلكترونية.",products:["Google Play","Amazon","Apple Gift Card","Steam"]},
+"خدمات صيانة":{icon:'<i class="fa-solid fa-screwdriver-wrench"></i>',description:"خدمات صيانة ودعم.",products:["صيانة برمجية","تثبيت برامج","دعم فني"]},
+"خدمات مميزة":{icon:'<i class="fa-solid fa-crown"></i>',description:"عروض وخدمات خاصة.",products:["عضوية VIP","عروض خاصة","خدمات سريعة"]}
+};
+function message(text){const messageModal=document.getElementById("messageModal");document.getElementById("messageText").textContent=text;messageModal.classList.add("show")}
+function closeModal(id){const el=document.getElementById(id);if(el)el.classList.remove("show");/* إغلاق النافذة الحالية فقط دون إعادة تحميل الصفحة أو الرجوع للرئيسية */}
+function closeOutside(e,id){if(e.target.id===id)closeModal(id)}
+function closeAllModals(){document.querySelectorAll(".overlay").forEach(x=>x.classList.remove("show"))}
+function escapeHTML(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
+function updateBalance(){document.getElementById("balance").textContent="$ "+Number(currentBalance||0).toFixed(2)}
+function getUser(){return currentUser}
+function requireLogin(){if(!currentUser){message("يرجى تسجيل الدخول أولاً قبل إرسال طلب الشحن.");openAccount();return false}return true}
+async function copyText(id){const value=document.getElementById(id).textContent.trim();try{await navigator.clipboard.writeText(value);message("تم نسخ البيانات بنجاح.")}catch{const t=document.createElement("textarea");t.value=value;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();message("تم نسخ البيانات.")}}
+function openAccount(){closeAllModals();syncAccountUI();document.getElementById("accountModal").classList.add("show")}
+function syncAccountUI(){
+ const logged=!!currentUser;
+ document.getElementById("loggedOut").style.display=logged?"none":"block";
+ document.getElementById("loggedIn").style.display=logged?"block":"none";
+ document.getElementById("topLogin").textContent=logged?"حسابي":"تسجيل الدخول";
+ if(logged){document.getElementById("userName").textContent=currentUser.displayName||"مستخدم متجر كردو";document.getElementById("userEmail").textContent=currentUser.email||"";document.getElementById("userPhoto").src=currentUser.photoURL||"https://www.gravatar.com/avatar/?d=mp";document.getElementById("adminOpenButton").style.display=currentUser.uid===ADMIN_UID?"block":"none"}
+}
+async function loginWithGoogle(){
+ const b=document.getElementById("googleLoginButton");b.disabled=true;b.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> جارٍ تسجيل الدخول...';
+ try{await firebaseAuth.signInWithPopup(googleProvider);closeModal("accountModal");message("تم تسجيل الدخول بنجاح.")}
+ catch(e){console.error(e);if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"){try{await firebaseAuth.signInWithRedirect(googleProvider);return}catch(re){showFirebaseError(re)}}else showFirebaseError(e)}
+ finally{b.disabled=false;b.innerHTML='<i class="fa-brands fa-google"></i> تسجيل الدخول باستخدام Google'}
+}
+function showFirebaseError(e){let t="تعذّر إكمال العملية. حاول مرة ثانية.";if(e.code==="auth/unauthorized-domain")t="رابط الموقع غير مضاف إلى النطاقات المسموحة في Firebase Authentication.";else if(e.code==="auth/popup-closed-by-user")t="أغلقت نافذة تسجيل الدخول قبل إكمال العملية.";else if(e.code==="auth/network-request-failed")t="تحقق من اتصال الإنترنت.";else if(e.code==="auth/operation-not-allowed")t="تسجيل الدخول عبر Google غير مفعّل في Firebase.";else if(e.code==="permission-denied")t="ليس لديك صلاحية لهذه العملية. تحققي من قواعد Firestore.";message(t)}
+
+/* نظام الإشعارات المحلي */
+function notificationStorageKey(){if(!currentUser)return null;const role=currentUser.uid===ADMIN_UID?"admin":"customer";return "kirdu_notifications_v1_"+role+"_"+currentUser.uid}
+function notificationStateKey(){if(!currentUser)return null;const role=currentUser.uid===ADMIN_UID?"admin":"customer";return "kirdu_notification_state_v1_"+role+"_"+currentUser.uid}
+function readJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(e){console.warn("تعذرت قراءة بيانات الإشعارات المحفوظة",e);return fallback}}
+function getNotifications(){return readJSON(notificationStorageKey(),[])}
+function saveNotifications(items){const key=notificationStorageKey();if(!key)return;try{localStorage.setItem(key,JSON.stringify(items.slice(0,100)))}catch(e){console.warn("تعذر حفظ الإشعارات",e)}updateNotificationCounters()}
+function updateNotificationCounters(){const unread=getNotifications().filter(n=>!n.read).length;["topNotificationCount","bottomNotificationCount"].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.textContent=unread>99?"99+":String(unread);el.hidden=unread===0})}
+function addLocalNotification(id,title,body){const items=getNotifications();if(items.some(n=>n.id===id))return;items.unshift({id,title,body,createdAt:Date.now(),read:false});saveNotifications(items)}
+function formatNotificationDate(value){try{return new Date(value).toLocaleString("ar-SY")}catch(e){return ""}}
+function renderNotifications(){const list=document.getElementById("notificationsList"),items=getNotifications();if(!items.length){list.innerHTML='<div class="notification-empty">لا توجد إشعارات حتى الآن.</div>';return}list.innerHTML=items.map(n=>`<div class="notification-item ${n.read?"":"unread"}"><b>${escapeHTML(n.title||"إشعار من متجر كردو")}</b><p>${escapeHTML(n.body||"")}</p><small>${escapeHTML(formatNotificationDate(n.createdAt))}${n.read?" · مقروء":" · جديد"}</small></div>`).join("")}
+function openNotifications(){if(!requireLogin())return;const items=getNotifications().map(n=>({...n,read:true}));saveNotifications(items);renderNotifications();closeAllModals();document.getElementById("notificationsModal").classList.add("show")}
+function orderDateValue(o){if(o.createdAt?.toMillis)return o.createdAt.toMillis();if(o.createdAt?.seconds)return o.createdAt.seconds*1000;if(typeof o.createdAt==="number")return o.createdAt;return 0}
+function notificationOrderSnapshot(orders){const result={};orders.forEach(o=>{result[o.id]={status:o.status||"pending",createdAt:orderDateValue(o)}});return result}
+async function fetchOrdersForNotifications(){if(!currentUser)return [];let snap;if(currentUser.uid===ADMIN_UID)snap=await db.collection("orders").get();else snap=await db.collection("orders").where("uid","==",currentUser.uid).get();return snap.docs.map(d=>({id:d.id,...d.data()}))}
+async function checkNotifications(){
+ if(!currentUser||notificationBusy)return;const context=currentUser.uid;notificationBusy=true;
+ try{const orders=await fetchOrdersForNotifications();if(!currentUser||currentUser.uid!==context)return;const stateKey=notificationStateKey(),previous=readJSON(stateKey,null),current=notificationOrderSnapshot(orders);if(!previous){localStorage.setItem(stateKey,JSON.stringify(current));updateNotificationCounters();return}const isAdmin=currentUser.uid===ADMIN_UID;
+ if(isAdmin){for(const o of orders){if(!previous[o.id]){const who=o.userName||o.email||"زبون";const amount=Number(o.amount||0),currency=o.currency==="SYP"?" ليرة سورية جديدة":" دولار";addLocalNotification("new-order-"+o.id,"طلب شحن جديد",`وصل طلب شحن جديد من ${who} بقيمة ${amount.toLocaleString("en-US")}${currency}.`)}}}
+ else{for(const o of orders){const old=previous[o.id],status=o.status||"pending";if(old&&old.status!==status&&(status==="approved"||status==="rejected")){const title=status==="approved"?"تم قبول طلب الشحن":"تم رفض طلب الشحن";const body=status==="approved"?`تمت الموافقة على طلبك${o.creditUSD!=null?" وإضافة $"+Number(o.creditUSD).toFixed(2)+" إلى محفظتك":""}.`:"نعتذر، تم رفض طلب الشحن الخاص بك. يمكنك التواصل مع الإدارة للاستفسار.";addLocalNotification("order-status-"+o.id+"-"+status,title,body)}}}
+ localStorage.setItem(stateKey,JSON.stringify(current));
+ }catch(e){console.warn("Notification check failed:",e)}finally{notificationBusy=false}
+}
+function startNotificationChecks(){if(notificationTimer){clearInterval(notificationTimer);notificationTimer=null}notificationContext=currentUser?.uid||null;if(!currentUser){updateNotificationCounters();return}updateNotificationCounters();checkNotifications();notificationTimer=setInterval(()=>{if(currentUser&&currentUser.uid===notificationContext)checkNotifications()},NOTIFICATION_POLL_MS)}
+firebaseAuth.onAuthStateChanged(async user=>{if(notificationTimer){clearInterval(notificationTimer);notificationTimer=null}currentUser=user||null;if(user){localStorage.setItem(STORAGE.user,JSON.stringify({name:user.displayName||"",email:user.email||"",photo:user.photoURL||"",uid:user.uid}));await loadMyBalance()}else{localStorage.removeItem(STORAGE.user);currentBalance=0;updateBalance()}syncAccountUI();startNotificationChecks()});
+async function loadMyBalance(){if(!currentUser)return;try{const snap=await db.collection("balances").doc(currentUser.uid).get();currentBalance=snap.exists?Number(snap.data().balance||0):0;updateBalance()}catch(e){console.error("Balance read:",e);message("تعذّر تحميل رصيد المحفظة. راجعي صلاحيات Firestore.")}}
+async function logoutUser(){try{await firebaseAuth.signOut();closeModal("accountModal");message("تم تسجيل الخروج بنجاح.")}catch(e){console.error(e);message("تعذّر تسجيل الخروج.")}}
+async function showMyOrders(){closeAllModals();const list=document.getElementById("ordersList");list.textContent="جارٍ تحميل الطلبات...";if(!requireLogin())return;document.getElementById("ordersModal").classList.add("show");try{const snap=await db.collection("orders").where("uid","==",currentUser.uid).get();const orders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>orderDateValue(b)-orderDateValue(a));if(!orders.length){list.innerHTML='<div class="order-item">لا توجد طلبات حتى الآن.</div>';return}list.innerHTML=orders.map(o=>renderOrder(o,false)).join("")}catch(e){console.error(e);list.innerHTML='<div class="order-item">تعذّر تحميل الطلبات. حاولي مرة أخرى.</div>'}}
+function statusArabic(s){return s==="approved"?"مقبول":s==="rejected"?"مرفوض":"قيد المراجعة"}
+function renderOrder(o,admin){const amount=Number(o.amount||0),currency=o.currency||"USD";const amountText=currency==="SYP"?amount.toLocaleString("en-US")+" ليرة سورية جديدة":"$"+amount.toFixed(2);const date=o.createdAt?.toDate?o.createdAt.toDate().toLocaleString("ar-SY"):"";let html=`<div class="order-item"><b>${escapeHTML(o.title||"طلب شحن")}</b><br>الزبون: ${escapeHTML(o.userName||"")}<br>البريد: ${escapeHTML(o.email||"")}<br>${o.phone?"رقم الهاتف: "+escapeHTML(o.phone)+"<br>":""}${o.rechargeUnits?"الرصيد المطلوب: "+escapeHTML(o.rechargeUnits)+" ليرة سيريتل<br>":""}المبلغ: ${escapeHTML(amountText)}<br>طريقة الدفع: ${escapeHTML(o.method||"")}<br>رقم العملية: ${escapeHTML(o.transaction||"")}<br>${o.binanceUser?"Binance ID: "+escapeHTML(o.binanceUser)+"<br":""}الحالة: <span class="status">${statusArabic(o.status)}</span>${o.creditUSD!=null?"<br>المبلغ المضاف: $"+Number(o.creditUSD).toFixed(2):""}<br><small>${escapeHTML(date)}</small>`;if(admin&&o.status==="pending")html+=`<div class="admin-actions"><button class="approve" onclick="approveOrder('${o.id}')">قبول الطلب</button><button class="reject" onclick="rejectOrder('${o.id}')">رفض الطلب</button></div>`;return html+"</div>"}
+async function showAdminOrders(){if(!currentUser||currentUser.uid!==ADMIN_UID){message("هذه الصفحة مخصصة للإدارة فقط.");return}closeAllModals();const list=document.getElementById("adminOrdersList");list.textContent="جارٍ تحميل الطلبات...";document.getElementById("adminModal").classList.add("show");try{const snap=await db.collection("orders").get();const orders=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>orderDateValue(b)-orderDateValue(a));list.innerHTML=orders.length?orders.map(o=>renderOrder(o,true)).join(""):'<div class="order-item">لا توجد طلبات حتى الآن.</div>'}catch(e){console.error(e);list.innerHTML='<div class="order-item">تعذّر تحميل الطلبات. تحققي من قواعد Firestore.</div>'}}
+async function approveOrder(orderId){if(!currentUser||currentUser.uid!==ADMIN_UID){message("غير مسموح.");return}try{const ref=db.collection("orders").doc(orderId);const snap=await ref.get();if(!snap.exists){message("الطلب غير موجود.");return}const o=snap.data();if(o.status!=="pending"){message("تمت معالجة هذا الطلب مسبقاً.");await showAdminOrders();return}if(o.orderType==="syriatel_recharge"){await db.runTransaction(async tx=>{const orderSnap=await tx.get(ref);if(!orderSnap.exists||orderSnap.data().status!=="pending")throw new Error("ORDER_ALREADY_PROCESSED");tx.update(ref,{status:"approved",fulfilledAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:currentUser.uid})});message("تم تحديث طلب شحن سيريتل إلى مكتمل.");await showAdminOrders();return}let credit=Number(o.amount);if(o.currency==="SYP"){const answer=prompt("أدخلي مبلغ الدولار الذي تريدين إضافته إلى رصيد الزبون:");if(answer===null)return;credit=Number(answer);if(!Number.isFinite(credit)||credit<=0){message("أدخلي مبلغ دولار صحيحاً أكبر من صفر.");return}}if(!Number.isFinite(credit)||credit<=0){message("قيمة الرصيد غير صحيحة.");return}const balanceRef=db.collection("balances").doc(o.uid);await db.runTransaction(async tx=>{const orderSnap=await tx.get(ref);if(!orderSnap.exists||orderSnap.data().status!=="pending")throw new Error("ORDER_ALREADY_PROCESSED");const balSnap=await tx.get(balanceRef);const oldBalance=balSnap.exists?Number(balSnap.data().balance||0):0;tx.set(balanceRef,{uid:o.uid,balance:oldBalance+credit,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});tx.update(ref,{status:"approved",creditUSD:credit,reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:currentUser.uid})});message("تم قبول الطلب وإضافة $"+credit.toFixed(2)+" إلى رصيد الزبون.");await showAdminOrders()}catch(e){console.error(e);message(e.message==="ORDER_ALREADY_PROCESSED"?"هذا الطلب تمت معالجته مسبقاً.":"تعذّرت الموافقة. تحققي من الاتصال وصلاحيات Firestore.")}}
+async function rejectOrder(orderId){if(!currentUser||currentUser.uid!==ADMIN_UID){message("غير مسموح.");return}if(!confirm("هل أنت متأكدة من رفض هذا الطلب؟"))return;try{const ref=db.collection("orders").doc(orderId);await db.runTransaction(async tx=>{const s=await tx.get(ref);if(!s.exists||s.data().status!=="pending")throw new Error("ORDER_ALREADY_PROCESSED");const o=s.data();if(o.orderType==="syriatel_recharge"){const balanceRef=db.collection("balances").doc(o.uid);const bal=await tx.get(balanceRef);const old=bal.exists?Number(bal.data().balance||0):0;tx.set(balanceRef,{uid:o.uid,balance:old+Number(o.amount||0),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}tx.update(ref,{status:"rejected",reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:currentUser.uid})});message("تم رفض الطلب"+(" وإعادة المبلغ إلى محفظة الزبون.").trim());await showAdminOrders()}catch(e){console.error(e);message("تعذّر رفض الطلب أو أنه تمت معالجته مسبقاً.")}}
+function addOrder(data){if(!requireLogin())return Promise.reject(new Error("LOGIN_REQUIRED"));return db.collection("orders").add({...data,uid:currentUser.uid,userName:currentUser.displayName||"مستخدم متجر كردو",email:currentUser.email||"",status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()})}
+function openRecharge(){if(!requireLogin())return;closeAllModals();document.getElementById("rechargeModal").classList.add("show")}
+function showShamForm(){if(!requireLogin())return;closeAllModals();document.getElementById("shamAddress").textContent=PAYMENT_SETTINGS.shamCashAddress;document.getElementById("shamOwner").textContent=PAYMENT_SETTINGS.shamCashOwner;document.getElementById("shamModal").classList.add("show");updateShamCurrency()}
+function showBinanceForm(){if(!requireLogin())return;closeAllModals();document.getElementById("binanceAddress").textContent=PAYMENT_SETTINGS.binanceAddress;document.getElementById("binanceModal").classList.add("show")}
+function updateShamCurrency(){const c=document.getElementById("shamCurrency").value,a=document.getElementById("shamAmount"),m=document.getElementById("shamMinimum");a.min="1";if(c==="USD"){a.step="0.01";a.placeholder="مثلاً 1.00";m.textContent="الحد الأدنى: 1 دولار أمريكي"}else{a.step="1";a.placeholder="أدخل المبلغ بالليرة السورية الجديدة";m.textContent="أدخل المبلغ بالليرة السورية الجديدة"}a.value=""}
+function goToCategories(){document.getElementById("categories").scrollIntoView({behavior:"smooth"})}
+function serviceIcon(category,product){
+ const logos={
+  "سيريتل":`<img class="service-logo-img syriatel-original-logo" src="data:image/webp;base64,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" alt="شعار سيرياتيل الأصلي">`,
+  "MTN":`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect x="3" y="3" width="154" height="114" rx="25" fill="#ffcc00"/><ellipse cx="80" cy="55" rx="65" ry="38" fill="#fff"/><text x="80" y="68" font-family="Arial,sans-serif" font-size="43" font-weight="900" font-style="italic" text-anchor="middle" fill="#17458b">MTN</text></svg>`,
+  "باقات الإنترنت":`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#f9d77a"/><stop offset="1" stop-color="#a96a13"/></linearGradient></defs><rect x="3" y="3" width="154" height="114" rx="25" fill="#170b28"/><path d="M28 47c29-27 75-27 104 0M44 64c20-19 52-19 72 0M60 81c11-10 29-10 40 0" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"/><circle cx="80" cy="99" r="6" fill="#f9d77a"/></svg>`
+ };
+ if(product==="سيريتل")return `<span class="service-icon-wrap service-logo-wrap">${logos[product]}</span>`;
+ if(logos[product])return `<span class="service-icon-wrap service-logo-wrap"><img class="service-logo-img" src="data:image/svg+xml;charset=UTF-8,${encodeURIComponent(logos[product])}" alt="شعار ${escapeHTML(product)}"></span>`;
+ const icons={"Free Fire":"fa-fire","PUBG Mobile":"fa-gamepad","Call of Duty Mobile":"fa-crosshairs","Mobile Legends":"fa-gamepad","Google Play":"fa-google-play","Amazon":"fa-amazon","Apple Gift Card":"fa-apple","Steam":"fa-steam","عضوية VIP":"fa-crown","خدمات إلكترونية":"fa-globe","شحن محلي":"fa-mobile-screen-button","بطاقات سورية":"fa-credit-card","صيانة برمجية":"fa-screwdriver-wrench","تثبيت برامج":"fa-download","دعم فني":"fa-headset"};
+ return `<span class="service-icon-wrap"><i class="fa-solid ${icons[product]||"fa-star"}" aria-hidden="true"></i></span>`;
+}
+function openCategory(category){if(category==="بطاقات رقمية"){closeAllModals();const balanceLabel=document.getElementById("withdrawBalanceValue");if(balanceLabel)balanceLabel.textContent="$ "+Number(currentBalance||0).toFixed(2);document.getElementById("digitalPaymentModal").classList.add("show");return}const d=categoryData[category];if(!d){message("الخدمة غير متوفرة حالياً.");return}closeAllModals();document.getElementById("categoryTitle").textContent=category;document.getElementById("categoryDescription").textContent=d.description;document.getElementById("categoryModalIcon").innerHTML=d.icon;document.getElementById("categoryProducts").innerHTML=d.products.map(p=>`<button type="button" class="payment-card" onclick="selectService('${escapeHTML(p)}')">${serviceIcon(category,p)}<span class="service-copy"><b>${escapeHTML(p)}</b><small>اضغط لاختيار هذه الخدمة</small></span><span class="service-check"><i class="fa-solid fa-check" aria-hidden="true"></i></span></button>`).join("");document.getElementById("categoryModal").classList.add("show")}
+function selectService(s){closeModal("categoryModal");if(s==="سيريتل"){openSyriatelRecharge();return}message("تم اختيار: "+s)}
+let selectedSyriatelPlan=null;
+function openSyriatelRecharge(){closeAllModals();selectedSyriatelPlan=null;document.querySelectorAll(".sy-plan").forEach(b=>b.classList.remove("selected"));document.getElementById("syriatelPhone").value="";document.getElementById("syriatelWalletBalance").textContent="$ "+Number(currentBalance||0).toFixed(2);document.getElementById("syriatelModal").classList.add("show")}
+function backFromSyriatel(){
+ const syriatel=document.getElementById("syriatelModal");
+ const category=document.getElementById("categoryModal");
+ if(syriatel)syriatel.classList.remove("show");
+ if(category)category.classList.add("show");
+}
+function selectSyriatelPlan(button){document.querySelectorAll(".sy-plan").forEach(b=>b.classList.remove("selected"));button.classList.add("selected");selectedSyriatelPlan={units:Number(button.dataset.units),price:Number(button.dataset.price)};}
+async function submitSyriatelOrder(){if(!requireLogin())return;if(!selectedSyriatelPlan){message("يرجى اختيار فئة رصيد سيريتل أولاً.");return}const phone=document.getElementById("syriatelPhone").value.replace(/\s+/g,"").trim();if(!/^09[0-9]{8}$/.test(phone)){message("يرجى إدخال رقم سيريتل صحيح يبدأ بـ 09 ويتكون من 10 أرقام.");return}const {units,price}=selectedSyriatelPlan;const btn=document.getElementById("syriatelSubmit");btn.disabled=true;btn.textContent="جارٍ تأكيد الطلب...";try{const balanceRef=db.collection("balances").doc(currentUser.uid);const orderRef=db.collection("orders").doc();await db.runTransaction(async tx=>{const balSnap=await tx.get(balanceRef);const balance=balSnap.exists?Number(balSnap.data().balance||0):0;if(!Number.isFinite(balance)||balance<price)throw new Error("INSUFFICIENT_BALANCE");tx.set(balanceRef,{uid:currentUser.uid,balance:Number((balance-price).toFixed(2)),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});tx.set(orderRef,{orderType:"syriatel_recharge",title:"شحن رصيد سيريتل",method:"محفظة متجر كردو",phone,rechargeUnits:units,amount:price,currency:"USD",uid:currentUser.uid,userName:currentUser.displayName||"مستخدم متجر كردو",email:currentUser.email||"",status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()})});currentBalance=Number((currentBalance-price).toFixed(2));updateBalance();document.getElementById("syriatelWalletBalance").textContent="$ "+currentBalance.toFixed(2);closeModal("syriatelModal");message("تم تسجيل طلب شحن سيريتل بنجاح، وتم خصم $"+price.toFixed(2)+" من محفظتك. يمكنك متابعة الطلب من قسم طلباتي.")}catch(e){console.error("Syriatel recharge:",e);if(e.message==="INSUFFICIENT_BALANCE"){message("رصيد محفظتك غير كافٍ لهذه الفئة. يرجى شحن المحفظة أولاً.")}else{message("تعذّر تسجيل الطلب وخصم المبلغ. لم يتم خصم أي رصيد. تحقّق من اتصال الإنترنت وصلاحيات Firestore.")}}finally{btn.disabled=false;btn.textContent="متابعة الشحن　⚡"}}
+function searchServices(q){const v=q.trim().toLowerCase();if(!v){message("اكتب اسم الخدمة التي تبحث عنها.");return}for(const c in categoryData){const d=categoryData[c];if(c.toLowerCase().includes(v)||d.products.some(p=>p.toLowerCase().includes(v))){openCategory(c);return}}message("لم نجد خدمة مطابقة للبحث.")}
+
+document.addEventListener("DOMContentLoaded",()=>{
+ document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();searchServices(document.getElementById("searchInput").value)});
+ document.getElementById("shamCurrency").addEventListener("change",updateShamCurrency);
+ firebaseAuth.getRedirectResult().catch(showFirebaseError);
+ document.getElementById("shamForm").addEventListener("submit",async function(e){e.preventDefault();if(!requireLogin())return;const currency=document.getElementById("shamCurrency").value,amount=Number(document.getElementById("shamAmount").value),transaction=document.getElementById("shamTransaction").value.trim();if(!Number.isFinite(amount)||amount<1){message(currency==="USD"?"أقل مبلغ للشحن هو 1 دولار.":"أدخل مبلغاً صحيحاً بالليرة السورية الجديدة.");return}if(!transaction){message("يرجى إدخال رقم العملية.");return}const btn=this.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="جارٍ إرسال الطلب...";try{await addOrder({title:"شحن المحفظة - شام كاش",amount,currency,method:"شام كاش",transaction});this.reset();updateShamCurrency();closeModal("shamModal");message("تم إرسال طلب شام كاش إلى الإدارة بنجاح.")}catch(err){console.error(err);if(err.message!=="LOGIN_REQUIRED")message("تعذّر إرسال الطلب. تأكدي من تسجيل الدخول واتصال الإنترنت.")}finally{btn.disabled=false;btn.textContent="إرسال طلب الشحن"}});
+ document.getElementById("binanceForm").addEventListener("submit",async function(e){e.preventDefault();if(!requireLogin())return;const amount=Number(document.getElementById("binanceAmount").value),txid=document.getElementById("binanceTxid").value.trim(),binanceUser=document.getElementById("binanceUser").value.trim();if(!Number.isFinite(amount)||amount<1){message("أقل مبلغ للشحن عبر Binance هو 1 دولار.");return}if(!txid||!binanceUser){message("يرجى إدخال رقم العملية وBinance ID.");return}const btn=this.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="جارٍ إرسال الطلب...";try{await addOrder({title:"شحن المحفظة - Binance Pay",amount,currency:"USD",method:"Binance Pay",transaction:txid,binanceUser});this.reset();closeModal("binanceModal");message("تم إرسال طلب Binance إلى الإدارة بنجاح.")}catch(err){console.error(err);if(err.message!=="LOGIN_REQUIRED")message("تعذّر إرسال الطلب. تأكدي من تسجيل الدخول واتصال الإنترنت.")}finally{btn.disabled=false;btn.textContent="إرسال طلب الشحن"}});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAllModals()});
+});
+
+/* إخفاء شاشة الشعار بعد 3 ثوانٍ */
+setTimeout(()=>{const splash=document.getElementById("kirduSplash");if(splash)splash.classList.add("hide")},3000);
+</script>
+
+<script src="menu.js"></script>
+</body>
+</html>
